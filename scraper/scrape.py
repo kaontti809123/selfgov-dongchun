@@ -36,7 +36,7 @@ KEEP_ENDED_DAYS = 30      # 교육기간이 끝난 지 이 일수 이내면 목�
 DELAY = 1.2               # 요청 간 간격(초) - 구청 서버 배려
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; dongchun-timetable/1.0; daily sync for 동춘1동 주민자치위원회)",
+    "User-Agent": "Mozilla/5.0 (compatible; dongchun-timetable/1.0; daily sync for Dongchun-1-dong resident committee)",
     "Accept-Language": "ko-KR,ko;q=0.9",
 }
 
@@ -136,6 +136,9 @@ def list_period_end(txt):
 
 def collect_list():
     first_html = get(BASE, {"team_idx": TEAM_IDX})
+    os.makedirs(DEBUG, exist_ok=True)
+    with open(os.path.join(DEBUG, "list_page1.html"), "w", encoding="utf-8") as f:
+        f.write(first_html)
     soup, _ = parse_list(first_html)
     fname, fval = find_dong_filter(soup)
     base_params = {"team_idx": TEAM_IDX}
