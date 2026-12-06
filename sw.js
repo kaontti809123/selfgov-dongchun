@@ -1,5 +1,5 @@
 // 앱 화면은 저장해 두고(오프라인에서도 열림), 강좌 데이터는 항상 최신을 먼저 받아온다.
-const VERSION = "v15";
+const VERSION = "v16";
 const SHELL = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
