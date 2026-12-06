@@ -143,6 +143,19 @@ function setTheme(t) {
   if (S.ui.tab === "settings") renderSettings();
 }
 
+/* ================= 사이드 메뉴 접기 ================= */
+function setRail(min, save = true) {
+  $("#app").classList.toggle("rail-min", min);
+  const b = $("#railToggle");
+  b.setAttribute("aria-expanded", String(!min));
+  b.setAttribute("aria-label", min ? "메뉴 펼치기" : "메뉴 접기");
+  b.title = min ? "메뉴 펼치기" : "메뉴 접기";
+  if (save) ls.set("railMin", min);
+  // 폭이 바뀌면 시간표·목록 배치를 다시 계산
+  if (save && ["tt", "list", "dash"].includes(S.ui.tab)) setTimeout(() => keepScroll(render), 230);
+}
+setRail(ls.get("railMin", false), false);
+
 /* ================= 로그인 ================= */
 function showLogin() {
   $("#app").hidden = true;
@@ -294,7 +307,7 @@ function filtered({ withGone = S.ui.gone } = {}) {
 
 /* ================= 화면 틀 ================= */
 function renderTabs() {
-  const btn = t => `<button type="button" data-tab="${t.id}" ${S.ui.tab === t.id ? 'aria-current="page"' : ""}><svg aria-hidden="true" viewBox="0 0 24 24">${t.icon}</svg><span>${t.name}</span>${t.id === "propose" && S.proposals.length ? `<span class="count num">${S.proposals.length}</span>` : ""}</button>`;
+  const btn = t => `<button type="button" data-tab="${t.id}" title="${t.name}" ${S.ui.tab === t.id ? 'aria-current="page"' : ""}><svg aria-hidden="true" viewBox="0 0 24 24">${t.icon}</svg><span>${t.name}</span>${t.id === "propose" && S.proposals.length ? `<span class="count num">${S.proposals.length}</span>` : ""}</button>`;
   $("#tabs").innerHTML = TABS.map(btn).join("");
   $("#bottomTabs").innerHTML = TABS.map(t => btn(t).replace(/<span class="count[^>]*>\d+<\/span>/, "")).join("");
 }
@@ -338,12 +351,12 @@ function statsHTML() {
   const cap = ps.reduce((a, p) => a + (p.capacity || 0), 0);
   const freeTotal = rooms().reduce((a, r) => a + DAYS.slice(0, 5).reduce((b, d) => b + freeSlots(r, d).reduce((c, [x, y]) => c + y - x, 0), 0), 0);
   return `<div class="stats-box">${[
-    [ps.length + "개", "운영 프로그램"],
+    [ps.length + "개", `운영 중 (전체 ${S.programs.length}개)`],
+    [cancelled().length + "개", cancelled().length ? "폐강 (기본 화면에서 숨김)" : "폐강"],
     [open + "개", "지금 접수중"],
     [cap ? Math.round(applied / cap * 100) + "%" : "-", `신청률 ${nf.format(applied)}/${nf.format(cap)}명`],
     [Math.round(freeTotal / 60) + "시간", "주중 공강 (장소 합계)"],
     [S.proposals.length + "건", "제안한 프로그램"],
-    ...(cancelled().length ? [[cancelled().length + "개", "폐강 (숨김)"]] : []),
   ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("")}</div>`;
 }
 
@@ -1058,6 +1071,7 @@ document.addEventListener("click", e => {
   if (ts) return setTheme(ts.dataset.themeSet);
   if (t.closest("#themeBtn")) return setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
   if (t.closest("#printBtn")) return openPrintForm();
+  if (t.closest("#railToggle")) return setRail(!$("#app").classList.contains("rail-min"));
   if (t.closest("#clearProg")) { S.ui.program = ""; return renderTT(); }
   if (t.closest("#installBtn") && installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; renderSettings(); }); return; }
   if (t.closest("#logoutBtn") || t.closest("#logoutRail")) { if (confirm("로그아웃할까요?")) signOut(auth); return; }

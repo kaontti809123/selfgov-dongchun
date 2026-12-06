@@ -503,3 +503,22 @@ main{padding:8px 16px calc(96px + env(safe-area-inset-bottom));outline:none}
 .mr-v{display:flex;gap:6px 14px;flex-wrap:wrap;color:var(--sub)}
 .mr-v .lead{color:var(--ink);font-weight:700}
 .mr-v small{font-weight:500;color:var(--sub)}
+
+/* ---------- 사이드 메뉴 접기 ---------- */
+.rail-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rail-toggle{width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:inherit;opacity:.7;display:grid;place-items:center;cursor:pointer;transition:opacity .15s,background-color .15s;flex:none}
+.rail-toggle:hover{opacity:1;background:rgb(255 255 255/.1)}
+@media (min-width:900px){
+  .app{transition:grid-template-columns .22s ease}
+  .app.rail-min{grid-template-columns:76px 1fr}
+  .app.rail-min .rail{padding:22px 12px;align-items:center}
+  .app.rail-min .rail-top{flex-direction:column;gap:14px}
+  .app.rail-min .rail-brand{padding:0}
+  .app.rail-min .rail-brand span,.app.rail-min .tabs button>span:not(.count),.app.rail-min .rail-logout span{display:none}
+  .app.rail-min .tabs{align-items:center}
+  .app.rail-min .tabs button,.app.rail-min .rail-logout{width:48px;justify-content:center;padding:0;position:relative}
+  .app.rail-min .tabs button[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--lime)}
+  .app.rail-min .tabs .count{position:absolute;top:4px;right:2px;font-size:10px;padding:0 5px;margin:0}
+  .app.rail-min .rail-toggle svg{transform:scaleX(-1)}
+}
+@media (prefers-reduced-motion:reduce){.app{transition:none}}

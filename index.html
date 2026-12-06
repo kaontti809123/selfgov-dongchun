@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="app.css?v=9">
+<link rel="stylesheet" href="app.css?v=11">
 <script>
   // 깜빡임 없이 테마 먼저 적용
   try {
@@ -44,9 +44,12 @@
 <!-- 앱 -->
 <div id="app" class="app" hidden>
   <aside class="rail" aria-label="주 메뉴">
-    <div class="rail-brand"><img src="icons/icon-192.png" alt="" width="36" height="36"><span>동춘1동<br><b>시간표</b></span></div>
+    <div class="rail-top">
+      <div class="rail-brand"><img src="icons/icon-192.png" alt="" width="36" height="36"><span>동춘1동<br><b>시간표</b></span></div>
+      <button class="rail-toggle" id="railToggle" type="button" aria-label="메뉴 접기" aria-expanded="true" title="메뉴 접기"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M9.5 4v16M15.5 10l-2 2 2 2"/></svg></button>
+    </div>
     <nav class="tabs" id="tabs"></nav>
-    <button class="rail-logout" id="logoutRail" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg><span>로그아웃</span></button>
+    <button class="rail-logout" id="logoutRail" type="button" title="로그아웃"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg><span>로그아웃</span></button>
   </aside>
 
   <div class="main-col">
@@ -85,6 +88,6 @@
 <!-- 인쇄용 회의 자료 -->
 <div id="print" class="print-doc" aria-hidden="true"></div>
 
-<script type="module" src="app.js?v=9"></script>
+<script type="module" src="app.js?v=11"></script>
 </body>
 </html>
