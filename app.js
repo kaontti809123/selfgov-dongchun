@@ -53,7 +53,7 @@ const S = {
   proposals: [], propMode: "cloud",
   ui: {
     tab: "tt", mode: ls.get("ttMode", null), day: null,
-    place: "", program: "", status: "", q: "", gone: true, showProps: true,
+    place: "", program: "", status: "", q: "", gone: true, showProps: true, detail: "",
   },
   hours: ls.get("hours", { open: "09:00", close: "22:00", min: 50 }),
 };
@@ -83,6 +83,29 @@ function state(p) {
   if (full) return "full";
   return "closed";
 }
+const seatInfo = p => {
+  if (!p.capacity) return { left: null, level: "none", text: "정원 정보 없음" };
+  const left = Math.max(0, p.capacity - (p.applied || 0));
+  const level = left === 0 ? "full" : (left <= 3 || p.applied / p.capacity >= 0.85) ? "hot" : "ok";
+  return { left, level, text: left === 0 ? "정원 마감" : `${left}자리 남음` };
+};
+const IC = {
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+  users: '<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.3a6.5 6.5 0 0 1 3.5 5.7"/>',
+  won: '<path d="M4 7l3 10 3-8 2 0 3 8 3-10M3 11h18M3 14h18"/>',
+  check: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+  phone: '<path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/>',
+  tag: '<path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.5"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V7.5A1.5 1.5 0 0 1 5.5 6H10"/>',
+};
+const svg = (k, cls = "") => `<svg class="${cls}" aria-hidden="true" viewBox="0 0 24 24">${IC[k]}</svg>`;
+const wide = () => matchMedia("(min-width: 1100px)").matches;
 const STATE_NAME = { open: "접수중", full: "정원 마감", closed: "신청 마감", gone: "폐지" };
 const chipState = p => { const s = state(p); return `<span class="chip st-${s}"><span class="dot"></span>${STATE_NAME[s]}</span>`; };
 const groupSlots = slots => {
@@ -103,7 +126,7 @@ function toast(msg) {
 function applyTheme(t) {
   const mode = t === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : t;
   document.documentElement.dataset.theme = mode;
-  $("#themeColor").content = mode === "dark" ? "#0f1514" : "#eef2f1";
+  $("#themeColor").content = mode === "dark" ? "#0B0F14" : "#f3f5fb";
   $("#themeBtn").setAttribute("aria-label", mode === "dark" ? "라이트 모드로 바꾸기" : "다크 모드로 바꾸기");
 }
 let themePref = ls.get("themePref", "system");
@@ -315,9 +338,11 @@ function renderTT() {
       <button type="button" data-mode="day" aria-pressed="${mode === "day"}">하루씩</button>
       <button type="button" data-mode="week" aria-pressed="${mode === "week"}">주간</button>
     </div>
-    <div class="legend" aria-label="분류 색">${Object.entries(CATS).filter(([k]) => active().some(p => catOf(p) === k)).map(([k, c]) => `<span class="chip cat cat-${k}">${c.name}</span>`).join("")}<span class="chip" style="color:var(--accent);background:var(--accent-soft)">제안</span></div>
+    <div class="legend" aria-label="분류 색">${Object.entries(CATS).filter(([k]) => active().some(p => catOf(p) === k)).map(([k, c]) => `<span class="chip cat cat-${k}">${c.name}</span>`).join("")}<span class="chip" style="color:var(--ink);background:color-mix(in srgb,var(--lime) 30%,transparent);box-shadow:inset 0 0 0 1px var(--accent-line)">제안</span></div>
   </div>`;
-  html += mode === "day" ? dayView(days) : weekView(days);
+  const body = mode === "day" ? dayView(days) : weekView(days);
+  const dp = wide() && S.ui.detail ? active().concat(S.removed).find(x => x.id === S.ui.detail) : null;
+  html += dp ? `<div class="split tt-split"><div style="min-width:0">${body}</div><aside class="detail-pane" aria-label="강좌 상세">${detailHTML(dp, { closable: true })}</aside></div>` : body;
   $("#view-tt").innerHTML = html;
 }
 
@@ -367,16 +392,16 @@ function dayView(days) {
 function pcard(p, { dim = false } = {}) {
   const c = catOf(p), st = state(p);
   const pct = p.capacity ? Math.min(100, Math.round(p.applied / p.capacity * 100)) : 0;
-  return `<button type="button" class="pcard cat-${c} ${st === "gone" ? "gone" : ""} ${dim ? "dim" : ""}" data-open="${esc(p.id)}">
-    <div class="tags">${chipState(p)}<span class="chip">${CATS[c].name}</span>${isNew(p) ? `<span class="chip" style="color:var(--accent)">신규</span>` : ""}</div>
+  return `<button type="button" class="pcard cat-${c} ${st === "gone" ? "gone" : ""} ${dim ? "dim" : ""}" data-open="${esc(p.id)}" ${S.ui.detail === p.id ? 'aria-current="true"' : ""}>
+    <div class="tags">${chipState(p)}<span class="chip">${CATS[c].name}</span>${isNew(p) ? `<span class="chip" style="color:var(--brand)">신규</span>` : ""}</div>
     <h3>${esc(shortTitle(p.title))}</h3>
-    <div class="meta"><span>${esc(p.place || "장소 미정")}</span><span>${esc(p.instructor || "")}</span><span class="num">${won(p.fee)}</span>${p.capacity ? `<span class="num">${p.applied}/${p.capacity}명</span>` : ""}</div>
+    <div class="meta"><span>${esc(p.place || "장소 미정")}</span><span>${esc(p.instructor || "")}</span><span class="num">${won(p.fee)}</span>${p.capacity && st !== "gone" ? `<span class="num" style="font-weight:700;color:${seatInfo(p).level === "hot" ? "var(--hot)" : seatInfo(p).level === "full" ? "var(--muted)" : "var(--brand)"}">${seatInfo(p).text} · ${p.applied}/${p.capacity}명</span>` : ""}</div>
     ${p.capacity && st !== "gone" ? `<div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>` : ""}
   </button>`;
 }
 function propCardSmall(p) {
-  return `<button type="button" class="pcard" style="--cbg:var(--accent-soft);--cfg:var(--accent);border:1.5px dashed var(--accent)" data-editprop="${esc(p.id)}">
-    <div class="tags"><span class="chip" style="color:var(--accent)">제안 · ${esc(p.state || "검토중")}</span></div>
+  return `<button type="button" class="pcard" style="--cbg:color-mix(in srgb,var(--lime) 20%,transparent);--cfg:var(--ink);border:1.5px dashed var(--accent-line)" data-editprop="${esc(p.id)}">
+    <div class="tags"><span class="chip">제안 · ${esc(p.state || "검토중")}</span></div>
     <h3>${esc(p.title)}</h3><div class="meta"><span>${esc(p.place || "")}</span><span>${esc(p.target || "")}</span></div></button>`;
 }
 function isNew(p) {
@@ -399,7 +424,7 @@ function weekView(days) {
   const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
 
   let html = `<div class="tt-wrap"><div class="tt" style="grid-template-columns:52px repeat(${days.length},minmax(118px,1fr))" data-lo="${lo}">`;
-  html += `<div class="hd corner"></div>` + days.map(d => `<div class="hd ${d === today ? "today" : ""}">${d}${d === today ? "<small>오늘</small>" : ""}</div>`).join("");
+  html += `<div class="hd corner"></div>` + days.map(d => `<div class="hd ${d === today ? "today" : ""}"><span>${d}</span>${d === today ? "<small>오늘</small>" : ""}</div>`).join("");
   html += `<div class="times" aria-hidden="true">` + Array.from({ length: (hi - lo) / 60 }, (_, i) => `<div>${hm(lo + i * 60)}</div>`).join("") + `</div>`;
   days.forEach(d => {
     const ds = slots.filter(s => s.day === d).sort((x, y) => x.a - y.a || y.b - x.b);
@@ -413,10 +438,12 @@ function weekView(days) {
       if (s.prop) return `<button type="button" class="blk prop" data-editprop="${esc(s.p.id)}" style="${pos}"><span class="t">${esc(s.p.title)}</span><span class="s">제안 · ${s.start}~${s.end}</span></button>`;
       const c = catOf(s.p), st = state(s.p);
       const dim = false;
-      return `<button type="button" class="blk cat-${c} ${st === "gone" ? "gone" : ""} ${dim ? "dim" : ""}" data-open="${esc(s.p.id)}" style="${pos}" aria-label="${esc(shortTitle(s.p.title))}, ${d}요일 ${s.start}부터 ${s.end}까지, ${STATE_NAME[st]}">
-        <span class="t">${esc(shortTitle(s.p.title))}</span><span class="s">${s.start}~${s.end} · ${esc(s.p.place || "")}</span></button>`;
+      const si = seatInfo(s.p);
+      const tall = px(s.b) - px(s.a) >= 58 && s.n === 1 && st !== "gone" && si.left != null;
+      return `<button type="button" class="blk cat-${c} ${st === "gone" ? "gone" : ""} ${dim ? "dim" : ""}" data-open="${esc(s.p.id)}" ${S.ui.detail === s.p.id ? 'aria-current="true"' : ""} style="${pos}" aria-label="${esc(shortTitle(s.p.title))}, ${d}요일 ${s.start}부터 ${s.end}까지, ${si.text}">
+        <span class="t">${esc(shortTitle(s.p.title))}</span><span class="s">${s.start}~${s.end} · ${esc(s.p.place || "")}</span>${tall ? `<span class="seat ${si.level}">${si.left === 0 ? "마감" : si.left + "자리"}</span>` : ""}</button>`;
     }).join("");
-    if (d === today && nowMin > lo && nowMin < hi) html += `<div class="now-line" style="top:${px(nowMin)}px" aria-hidden="true"></div>`;
+    if (d === today && nowMin > lo && nowMin < hi) html += `<div class="now-line" data-t="${hm(nowMin)}" style="top:${px(nowMin)}px" aria-hidden="true"></div>`;
     html += `</div>`;
   });
   html += `</div></div><p class="hint">빈 칸을 누르면 그 시간에 들어갈 프로그램을 제안할 수 있어요. 줄무늬는 폐지된 강좌, 코럴 점선은 제안이에요.</p>`;
@@ -424,18 +451,29 @@ function weekView(days) {
 }
 
 /* ================= 프로그램 목록 ================= */
+function lrow(p) {
+  const c = catOf(p), si = seatInfo(p), gone = p._gone;
+  return `<button type="button" class="lrow cat-${c} ${gone ? "gone" : ""}" data-open="${esc(p.id)}" ${S.ui.detail === p.id ? 'aria-current="true"' : ""}>
+    <h3>${esc(shortTitle(p.title))}</h3>
+    <span class="left ${si.level}">${gone ? `<small>폐지</small>` : si.left == null ? `<small>-</small>` : si.left === 0 ? `<b>마감</b><small>${p.applied}/${p.capacity}명</small>` : `<b>${si.left}</b><small>자리 남음</small>`}</span>
+    <span class="meta"><span>${esc(groupSlots(p.slots) || "시간 미정")}</span><span>${esc(p.place || "")}</span></span>
+  </button>`;
+}
 function renderList() {
   const items = filtered().sort((a, b) => (a._gone ? 1 : 0) - (b._gone ? 1 : 0) || a.title.localeCompare(b.title, "ko"));
-  let html = filtersHTML({ program: false });
-  if (!items.length) html += `<div class="empty">조건에 맞는 프로그램이 없어요. 검색어나 장소를 바꿔 보세요.</div>`;
+  if (wide() && (!S.ui.detail || !items.some(p => p.id === S.ui.detail)) && items.length) S.ui.detail = items[0].id;
+  let list = "";
+  if (!items.length) list += `<div class="empty">조건에 맞는 프로그램이 없어요. 검색어나 장소를 바꿔 보세요.</div>`;
   Object.entries(CATS).forEach(([k, c]) => {
     const g = items.filter(p => catOf(p) === k && !p._gone);
     if (!g.length) return;
-    html += `<h2 class="section-title"><span class="chip cat cat-${k}">${c.name}</span><span class="num" style="color:var(--sub);font-size:14px">${g.length}개</span></h2><div class="grid-cards">${g.map(p => pcard(p)).join("")}</div>`;
+    list += `<h2 class="list-group-title"><span class="chip cat cat-${k}">${c.name}</span><span class="num">${g.length}개</span></h2><div class="list-rows">${g.map(lrow).join("")}</div>`;
   });
   const gone = items.filter(p => p._gone);
-  if (gone.length) html += `<h2 class="section-title">최근 폐지 <span class="chip num">${gone.length}</span></h2><div class="grid-cards">${gone.map(p => pcard(p)).join("")}</div>`;
-  $("#view-list").innerHTML = html;
+  if (gone.length) list += `<h2 class="list-group-title">최근 폐지 <span class="chip num">${gone.length}</span></h2><div class="list-rows">${gone.map(lrow).join("")}</div>`;
+  const dp = S.ui.detail ? active().concat(S.removed).find(x => x.id === S.ui.detail) : null;
+  $("#view-list").innerHTML = filtersHTML({ program: false }) +
+    `<div class="split"><div class="list-col" aria-label="강좌 목록">${list}</div><aside class="detail-pane" aria-label="강좌 상세" aria-live="polite">${dp ? detailHTML(dp) : `<div class="detail-empty">왼쪽에서 강좌를 고르면<br>여기에 자세히 보여요.</div>`}</aside></div>`;
 }
 
 /* ================= 공강 제안 ================= */
@@ -452,7 +490,7 @@ function renderPropose() {
     const c = p.category || "etc";
     const cf = p.day ? conflicts(p.day, p.start, p.end, p.place, p.id) : [];
     return `<article class="card prop-card">
-      <div class="tags" style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" style="color:var(--accent);background:var(--accent-soft)">${esc(p.state || "검토중")}</span><span class="chip cat cat-${c}">${CATS[c]?.name || "기타"}</span>${p.priority ? `<span class="chip">우선순위 ${esc(p.priority)}</span>` : ""}</div>
+      <div class="tags" style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" style="color:var(--ink);background:color-mix(in srgb,var(--lime) 35%,transparent)">${esc(p.state || "검토중")}</span><span class="chip cat cat-${c}">${CATS[c]?.name || "기타"}</span>${p.priority ? `<span class="chip">우선순위 ${esc(p.priority)}</span>` : ""}</div>
       <h3>${esc(p.title)}</h3>
       <p class="num">${p.day ? `${esc(p.day)} ${esc(p.start)}~${esc(p.end)}` : "시간 미정"} · ${esc(p.place || "장소 미정")}</p>
       <p>${esc([p.target, p.fee !== "" && p.fee != null ? won(p.fee) : "", p.capacity ? p.capacity + "명" : ""].filter(Boolean).join(" · "))}</p>
@@ -480,7 +518,7 @@ function renderLog() {
   const df = new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "short" });
   $("#view-log").innerHTML = S.changes.length ? `<div class="card log">${S.changes.map(c => `
     <div class="day"><h3>${df.format(new Date(c.date))} <span class="chip num">${c.count}개 운영</span></h3>
-    ${c.changes.length ? `<ul>${c.changes.map(x => `<li><span class="chip" style="${x.type === "신규" ? "color:var(--accent)" : ""}">${esc(x.type)}</span><b>${esc(shortTitle(x.title))}</b>${x.fields ? `<span>${x.fields.map(f => `${names[f] || f} ${esc(fmt(x.before[f]))} → ${esc(fmt(x.after[f]))}`).join(", ")}</span>` : ""}</li>`).join("")}</ul>` : `<p style="margin:0;color:var(--sub);font-size:14px">${c === S.changes[S.changes.length - 1] ? "첫 수집 (이날부터 변경을 기록해요)" : "바뀐 것 없음"}</p>`}
+    ${c.changes.length ? `<ul>${c.changes.map(x => `<li><span class="chip" style="${x.type === "신규" ? "color:var(--brand)" : x.type === "폐지" ? "color:var(--hot)" : ""}">${esc(x.type)}</span><b>${esc(shortTitle(x.title))}</b>${x.fields ? `<span>${x.fields.map(f => `${names[f] || f} ${esc(fmt(x.before[f]))} → ${esc(fmt(x.after[f]))}`).join(", ")}</span>` : ""}</li>`).join("")}</ul>` : `<p style="margin:0;color:var(--sub);font-size:14px">${c === S.changes[S.changes.length - 1] ? "첫 수집 (이날부터 변경을 기록해요)" : "바뀐 것 없음"}</p>`}
     </div>`).join("")}</div>` : `<div class="empty">아직 변경 기록이 없어요.</div>`;
 }
 
@@ -579,32 +617,86 @@ function closeSheet() {
   lastFocus?.focus?.({ preventScroll: true });
 }
 
+function detailHTML(p, { closable = false } = {}) {
+  const c = catOf(p), st = state(p), si = seatInfo(p);
+  const pct = p.capacity ? Math.min(1, (p.applied || 0) / p.capacity) : 0;
+  const R = 38, L = 2 * Math.PI * R;
+  const chans = Object.entries(p.counts || {}).map(([k, v]) => {
+    const nm = ({ online: "인터넷", visit: "방문", total: "전체" })[k] || k;
+    const w = v.capacity ? Math.min(100, v.applied / v.capacity * 100) : 0;
+    return `<div class="chan ${v.applied >= v.capacity ? "full" : ""}"><span>${nm}</span><span class="t"><i style="width:${w}%"></i></span><span>${v.applied}/${v.capacity}${v.applied >= v.capacity ? " 마감" : ` · ${v.capacity - v.applied}자리`}</span></div>`;
+  }).join("");
+  const info = (ic, label, val, sub = "", full = false) => `<div class="info ${full ? "full" : ""}"><span class="ic">${svg(ic)}</span><dl><dt>${label}</dt><dd>${val}${sub ? `<small>${sub}</small>` : ""}</dd></dl></div>`;
+  const tel = p.phone ? `<a href="tel:${esc(p.phone.replace(/[^\d]/g, ""))}" style="color:var(--brand)">${esc(p.phone)}</a>` : "-";
+  const feeMain = won(p.fee);
+  const feeSub = (p.fee_text || "").replace(/^[\d,]+\s*원\s*/, "").replace(/^\(\s*|\s*\)$/g, "");
+  return `<article class="detail">
+    <header class="dhero cat-${c}">
+      ${closable ? `<button class="icon-btn dclose" type="button" data-closedetail aria-label="상세 닫기">${svg("x")}</button>` : ""}
+      <div class="tags">${chipState(p)}<span class="chip">${CATS[c].name}</span>${p.term ? `<span class="chip">${esc(p.term)}</span>` : ""}${isNew(p) ? `<span class="chip" style="color:var(--brand)">신규</span>` : ""}</div>
+      <h2>${esc(shortTitle(p.title))}</h2>
+      <p class="when">${esc(groupSlots(p.slots) || "시간 정보 없음")}</p>
+    </header>
+    <div class="dbody">
+      ${p._gone ? `<div class="seats full"><div></div><div><h3>폐지된 강좌</h3><p>${esc(p.removed_on || "")}에 연수구청 목록에서 사라졌어요.</p></div></div>` : si.left == null ? "" : `
+      <div class="seats ${si.level}">
+        <div class="ring" role="img" aria-label="정원 ${p.capacity}명 중 ${p.applied}명 신청, ${si.text}">
+          <svg viewBox="0 0 92 92"><circle class="track" cx="46" cy="46" r="${R}"/><circle class="val" cx="46" cy="46" r="${R}" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - pct)}"/></svg>
+          <div class="in"><b>${si.left === 0 ? "0" : si.left}</b><small>자리 남음</small></div>
+        </div>
+        <div style="min-width:0"><h3>${si.left === 0 ? "정원이 다 찼어요" : si.level === "hot" ? `마감 임박 · ${si.left}자리` : `${si.left}자리 남았어요`}</h3>
+          <p class="num">정원 ${p.capacity}명 중 ${p.applied}명 신청 (${Math.round(pct * 100)}%)</p>${chans}</div>
+      </div>`}
+      <div class="info-grid">
+        ${info("clock", "요일·시간", esc(groupSlots(p.slots) || "-"), p.sessions ? `총 ${p.sessions}회` : "")}
+        ${info("pin", "장소", esc(p.place || "-"), esc(p.institution || ""))}
+        ${info("user", "강사", esc(p.instructor || "-"))}
+        ${info("won", "수강료", esc(feeMain), esc(feeSub))}
+        ${info("cal", "교육기간", esc(p.edu_start ? `${p.edu_start.slice(5).replace("-", ".")} ~ ${p.edu_end.slice(5).replace("-", ".")}` : "-"), esc(p.edu_start ? p.edu_start.slice(0, 4) + "년" : ""))}
+        ${info("users", "대상", esc(p.target || "-"))}
+        ${info("check", "신청기간", esc(p.apply_start ? `${p.apply_start.slice(5).replace("-", ".")} ~ ${p.apply_end.slice(5).replace("-", ".")}` : "-"), esc(p.status || ""))}
+        ${info("list", "모집 방식", esc(p.limit_method || "-"))}
+        ${info("phone", "문의", tel, "", true)}
+      </div>
+      ${p.description ? `<section class="dsec"><h4>강좌 소개</h4><p class="desc">${esc(p.description)}</p></section>` : ""}
+      <div class="dacts">
+        ${S.ui.tab !== "tt" ? `<button class="btn btn-ghost" type="button" data-showprog="${esc(p.id)}">${svg("cal")}시간표에서 보기</button>` : ""}
+        <a class="btn btn-dark" href="${esc(p.url)}" target="_blank" rel="noopener">연수구청에서 보기${svg("ext")}</a>
+      </div>
+    </div>
+  </article>`;
+}
+
 function openDetail(id) {
   const p = active().concat(S.removed).find(x => x.id === id);
   if (!p) return;
-  const counts = Object.entries(p.counts || {}).map(([k, v]) => `${({ online: "인터넷", visit: "방문", total: "전체" })[k] || k} ${v.applied}/${v.capacity}`).join(" · ");
-  const rows = [
-    ["상태", chipState(p) + (p.status ? ` <span style="color:var(--sub)">${esc(p.status)}</span>` : "")],
-    ["분류", `<span class="chip cat cat-${catOf(p)}">${CATS[catOf(p)].name}</span>`],
-    ["요일·시간", esc(groupSlots(p.slots) || "정보 없음")],
-    ["교육기간", esc(p.edu_start ? `${p.edu_start} ~ ${p.edu_end}` : p.edu_period_text || "-") + (p.sessions ? ` · ${p.sessions}회` : "")],
-    ["신청현황", p.capacity ? `<span class="num">${p.applied} / ${p.capacity}명</span> <span style="color:var(--sub)">${esc(counts)}</span>` : "-"],
-    ["수강료", esc(p.fee_text || won(p.fee))],
-    ["장소", esc(p.place || "-")],
-    ["강사", esc(p.instructor || "-")],
-    ["대상", esc(p.target || "-")],
-    ["기수", esc(p.term || "-")],
-    ["신청기간", esc(p.apply_start ? `${p.apply_start} ~ ${p.apply_end}` : "-")],
-    ["모집 방식", esc(p.limit_method || "-")],
-    ["문의", p.phone ? `<a href="tel:${esc(p.phone.replace(/[^\d]/g, ""))}">${esc(p.phone)}</a>` : "-"],
-  ];
-  if (p._gone) rows.unshift(["폐지 확인일", esc(p.removed_on || "-")]);
-  openSheet(`<dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
-    ${p.description ? `<div class="desc">${esc(p.description)}</div>` : ""}
-    <div class="acts">
-      <button class="btn btn-ghost" type="button" data-showprog="${esc(p.id)}">시간표에서 보기</button>
-      <a class="btn btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener">연수구청에서 보기</a>
-    </div>`, esc(shortTitle(p.title)));
+  S.ui.detail = id;
+  if (wide()) {
+    if (S.ui.tab === "tt") return renderTT();
+    if (S.ui.tab !== "list") return go("list");
+    return renderList();
+  }
+  // 휴대폰·태블릿: 전체 화면 상세 페이지
+  lastFocus = document.activeElement;
+  let pg = $("#dpage");
+  if (!pg) { pg = document.createElement("div"); pg.id = "dpage"; pg.className = "dpage"; pg.setAttribute("role", "dialog"); pg.setAttribute("aria-modal", "true"); pg.setAttribute("aria-label", "강좌 상세"); document.body.appendChild(pg); }
+  pg.innerHTML = `<div class="dpage-bar"><button class="icon-btn" type="button" data-closedetail aria-label="뒤로">${svg("back")}</button><span>강좌 상세</span></div>${detailHTML(p)}`;
+  pg.hidden = false;
+  requestAnimationFrame(() => pg.classList.add("on"));
+  history.pushState({ detail: id }, "", location.hash);
+  setTimeout(() => pg.querySelector("[data-closedetail]").focus({ preventScroll: true }), 60);
+}
+function closeDetail({ fromPop = false } = {}) {
+  const pg = $("#dpage");
+  if (pg && !pg.hidden && pg.classList.contains("on")) {
+    pg.classList.remove("on");
+    setTimeout(() => { pg.hidden = true; }, 260);
+    if (!fromPop && history.state?.detail) history.back();
+    lastFocus?.focus?.({ preventScroll: true });
+    return true;
+  }
+  if (wide() && S.ui.detail && S.ui.tab === "tt") { S.ui.detail = ""; renderTT(); return true; }
+  return false;
 }
 
 function openPropForm(pre = {}, editId = null) {
@@ -733,6 +825,7 @@ document.addEventListener("click", e => {
   const t = e.target;
   const tab = t.closest("[data-tab]");
   if (tab) return go(tab.dataset.tab);
+  if (t.closest("[data-closedetail]")) return closeDetail();
   const open = t.closest("[data-open]");
   if (open) return openDetail(open.dataset.open);
   if (t.closest("[data-close]") || t.id === "scrim") return closeSheet();
@@ -754,7 +847,7 @@ document.addEventListener("click", e => {
     return;
   }
   const sp = t.closest("[data-showprog]");
-  if (sp) { S.ui.program = sp.dataset.showprog; closeSheet(); return go("tt"); }
+  if (sp) { S.ui.program = sp.dataset.showprog; S.ui.detail = ""; closeDetail(); closeSheet(); return go("tt"); }
   const ts = t.closest("[data-theme-set]");
   if (ts) return setTheme(ts.dataset.themeSet);
   if (t.closest("#themeBtn")) return setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
@@ -805,7 +898,7 @@ document.addEventListener("submit", e => {
   }
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") closeSheet();
+  if (e.key === "Escape") { if ($("#sheet").hidden) closeDetail(); else closeSheet(); }
   if (e.key === "Tab" && !$("#sheet").hidden) {
     const f = [...$("#sheet").querySelectorAll("button,input,select,textarea,a[href]")].filter(x => !x.disabled && !x.hidden && x.offsetParent);
     if (!f.length) return;
@@ -814,8 +907,12 @@ document.addEventListener("keydown", e => {
   }
 });
 addEventListener("hashchange", () => go(location.hash.slice(1), { push: false }));
+addEventListener("popstate", () => closeDetail({ fromPop: true }));
 let lastMobile = isMobile();
-addEventListener("resize", () => { if (isMobile() !== lastMobile) { lastMobile = isMobile(); if (S.ui.tab === "tt" && !S.ui.mode) renderTT(); } });
+let lastWide = wide();
+addEventListener("resize", () => {
+  if (isMobile() !== lastMobile || wide() !== lastWide) { lastMobile = isMobile(); lastWide = wide(); if (["tt", "list"].includes(S.ui.tab)) render(); }
+});
 addEventListener("beforeunload", e => { if ($("#sheet").dataset.dirty === "1") { e.preventDefault(); e.returnValue = ""; } });
 
 /* ================= 시작 ================= */
