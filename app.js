@@ -680,6 +680,7 @@ function renderPropose() {
 
   const order = { "채택": 0, "검토중": 1, "보류": 2 };
   const props = S.proposals.slice().sort((a, b) => (order[a.state] ?? 1) - (order[b.state] ?? 1) || DAYS.indexOf(a.day) - DAYS.indexOf(b.day) || String(a.start).localeCompare(String(b.start)));
+  html += freeVizHTML();
   html += `<h2 class="section-title">제안한 프로그램 <span class="chip num">${props.length}</span></h2>`;
   html += props.length ? `<div class="rows">${props.map(p => {
     const cf = p.day ? conflicts(p.day, p.start, p.end, p.place, p.id) : [];
@@ -692,15 +693,56 @@ function renderPropose() {
     </article>`;
   }).join("")}</div>` : `<div class="empty">아직 제안이 없어요. 아래 공강 시간에서 "제안"을 누르거나 시간표의 빈 칸을 눌러 시작하세요.</div>`;
 
-  html += `<h2 class="section-title">장소별 공강 시간</h2><p style="margin:-4px 0 12px;color:var(--sub);font-size:13px">운영시간 ${esc(S.hours.open)}~${esc(S.hours.close)}, ${esc(S.hours.min)}분 이상 비는 시간 기준 (설정에서 바꿀 수 있어요)</p><div class="rows">`;
-  rooms().forEach(r => {
-    const list = usedDays().flatMap(d => freeSlots(r, d).map(([a, b]) => ({ d, a, b })));
-    const total = list.reduce((x, s) => x + s.b - s.a, 0);
-    html += `<div><div class="room-head"><span>${esc(r)}</span><span class="num" style="color:var(--sub);font-weight:600;font-size:13px">주 ${Math.round(total / 60)}시간 비어 있음</span></div>${list.map(({ d, a, b }) =>
-      `<div class="free-row" style="border-top:1px solid var(--line)"><span><span class="t">${d} ${hm(a)}~${hm(b)}</span>${dur(b - a)}</span><button class="btn btn-ghost" type="button" data-propose="${d}|${hm(a)}|${hm(Math.min(b, a + 110))}|${esc(r)}" aria-label="${esc(r)} ${d}요일 ${hm(a)}에 제안">제안</button></div>`).join("") || `<div class="free-row" style="border-top:1px solid var(--line)">빈 시간이 없어요</div>`}</div>`;
-  });
-  html += `</div>`;
   $("#view-propose").innerHTML = html;
+}
+
+/** 장소별 주간 타임라인: 채워진 시간(강좌)·빈 시간(공강)·제안을 한눈에 */
+function freeVizHTML() {
+  const open = toMin(S.hours.open), close = toMin(S.hours.close), span = close - open;
+  const days = usedDays();
+  const x = m => ((Math.max(open, Math.min(close, m)) - open) / span * 100).toFixed(3);
+  const w = (a, b) => ((Math.min(close, b) - Math.max(open, a)) / span * 100).toFixed(3);
+  const rs = rooms();
+  const freeBy = rs.map(r => ({ r, list: days.flatMap(d => freeSlots(r, d).map(([a, b]) => ({ d, a, b }))) }));
+  const sum = l => l.reduce((t, s) => t + s.b - s.a, 0);
+  const total = freeBy.reduce((t, o) => t + sum(o.list), 0);
+  const roomTop = freeBy.slice().sort((a, b) => sum(b.list) - sum(a.list))[0];
+  const dayTot = days.map(d => ({ d, m: freeBy.reduce((t, o) => t + sum(o.list.filter(s => s.d === d)), 0) })).sort((a, b) => b.m - a.m);
+  const evening = freeBy.reduce((t, o) => t + o.list.reduce((u, s) => u + Math.max(0, s.b - Math.max(s.a, 18 * 60)), 0), 0);
+  const hours = [];
+  for (let m = Math.ceil(open / 60) * 60; m <= close; m += 60) hours.push(m);
+
+  let h = `<div class="stats-box">${[
+    [Math.round(total / 60) + "시간", "주간 공강 (장소 합계)"],
+    [roomTop ? esc(roomTop.r) : "-", roomTop ? `가장 많이 빔 · 주 ${Math.round(sum(roomTop.list) / 60)}시간` : ""],
+    [dayTot[0] ? dayTot[0].d + "요일" : "-", dayTot[0] ? `가장 많이 비는 요일 · ${Math.round(dayTot[0].m / 60)}시간` : ""],
+    [Math.round(evening / 60) + "시간", "저녁 (18시 이후) 공강"],
+    [S.proposals.length + "건", "제안한 프로그램"],
+  ].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("")}</div>`;
+
+  h += `<div class="row-between" style="margin-top:4px"><h2 class="section-title" style="margin:0">장소별 주간 공강</h2>
+    <div class="legend"><span class="lg"><i style="background:color-mix(in srgb,var(--brand) 12%,transparent);border-color:color-mix(in srgb,var(--brand) 30%,transparent)"></i>강좌</span><span class="lg"><i style="background:transparent;border-color:color-mix(in srgb,var(--sub) 55%,transparent);border-style:dashed"></i>공강 (누르면 제안)</span><span class="lg"><i style="background:color-mix(in srgb,var(--lime) 40%,transparent);border-color:var(--accent-line)"></i>제안</span></div></div>
+    <p class="dash-note" style="margin:0 0 10px">운영시간 ${esc(S.hours.open)}~${esc(S.hours.close)}, ${esc(S.hours.min)}분 이상 비는 시간 기준 · 설정에서 바꿀 수 있어요</p>`;
+
+  freeBy.forEach(({ r, list }) => {
+    h += `<section class="panel gantt-panel" aria-label="${esc(r)} 주간 타임라인">
+      <h3 class="g-title">${esc(r)} <small class="num">주 ${Math.round(sum(list) / 60)}시간 비어 있음 · 공강 ${list.length}칸</small></h3>
+      <div class="g-scroll"><div class="gantt">
+        <div class="g-row g-axis" aria-hidden="true"><span class="g-day"></span><div class="g-track">${hours.map(m => `<span style="left:${x(m)}%">${m / 60}</span>`).join("")}</div></div>`;
+    days.forEach(d => {
+      const busy = [];
+      active().filter(p => p.place === r).forEach(p => (p.slots || []).filter(s => s.day === d).forEach(s => busy.push({ p, a: toMin(s.start), b: toMin(s.end) })));
+      const props = S.proposals.filter(p => p.place === r && p.day === d && p.start && p.end);
+      const frees = list.filter(s => s.d === d);
+      h += `<div class="g-row"><span class="g-day">${d}</span><div class="g-track" style="background-size:${(60 / span * 100).toFixed(3)}% 100%;background-position:${x(hours[0])}% 0">
+        ${frees.map(f => `<button type="button" class="g-seg g-free" style="left:${x(f.a)}%;width:${w(f.a, f.b)}%" data-propose="${d}|${hm(f.a)}|${hm(Math.min(f.b, f.a + 110))}|${esc(r)}" title="${d} ${hm(f.a)}~${hm(f.b)} · ${dur(f.b - f.a)} 비어 있음 · 눌러서 제안" aria-label="${esc(r)} ${d}요일 ${hm(f.a)}부터 ${hm(f.b)}까지 비어 있음, 제안하기"><span>${dur(f.b - f.a)}</span></button>`).join("")}
+        ${busy.map(o => `<button type="button" class="g-seg g-busy s-${state(o.p)}" style="left:${x(o.a)}%;width:${w(o.a, o.b)}%" data-open="${esc(o.p.id)}" title="${esc(shortTitle(o.p.title))} · ${hm(o.a)}~${hm(o.b)}"><span>${esc(shortTitle(o.p.title))}</span></button>`).join("")}
+        ${props.map(p => `<button type="button" class="g-seg g-prop" style="left:${x(toMin(p.start))}%;width:${w(toMin(p.start), toMin(p.end))}%" data-editprop="${esc(p.id)}" title="제안: ${esc(p.title)} · ${esc(p.start)}~${esc(p.end)}"><span>${esc(p.title)}</span></button>`).join("")}
+      </div></div>`;
+    });
+    h += `</div></div></section>`;
+  });
+  return h;
 }
 
 /* ================= 변경 기록 ================= */

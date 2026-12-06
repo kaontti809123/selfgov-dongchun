@@ -522,3 +522,28 @@ main{padding:8px 16px calc(96px + env(safe-area-inset-bottom));outline:none}
   .app.rail-min .rail-toggle svg{transform:scaleX(-1)}
 }
 @media (prefers-reduced-motion:reduce){.app{transition:none}}
+
+/* ---------- 공강 타임라인 ---------- */
+.gantt-panel{margin-bottom:12px;padding:14px 16px 12px}
+.g-title{font-size:15px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.g-title small{font-size:12px;font-weight:500;color:var(--sub)}
+.g-scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+.gantt{min-width:640px;display:flex;flex-direction:column;gap:6px}
+.g-row{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center}
+.g-day{font-size:13px;font-weight:700;color:var(--sub);text-align:center}
+.g-track{position:relative;height:38px;border-radius:var(--r-s);background-color:var(--surface-2);background-image:linear-gradient(90deg,color-mix(in srgb,var(--line) 90%,transparent) 1px,transparent 1px);background-repeat:repeat-x}
+.g-axis .g-track{height:16px;background:none}
+.g-axis .g-track span{position:absolute;top:0;transform:translateX(-50%);font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums}
+.g-axis .g-track span:first-child{transform:none}
+.g-axis .g-track span:last-child{transform:translateX(-100%)}
+.g-seg{position:absolute;top:3px;bottom:3px;border-radius:6px;font-size:11.5px;font-weight:600;padding:0 6px;overflow:hidden;cursor:pointer;display:flex;align-items:center;min-width:0;transition:transform .12s,box-shadow .12s,background-color .12s;color:var(--ink)}
+.g-seg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-busy{background:color-mix(in srgb,var(--brand) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--brand) 26%,transparent)}
+.g-busy.s-full,.g-busy.s-closed{background:color-mix(in srgb,var(--sub) 12%,var(--surface));border-color:color-mix(in srgb,var(--sub) 24%,transparent)}
+.g-free{background:transparent;border:1.5px dashed color-mix(in srgb,var(--sub) 50%,transparent);color:var(--sub);justify-content:center;font-variant-numeric:tabular-nums}
+.g-free:hover{background:color-mix(in srgb,var(--lime) 22%,transparent);border-color:var(--accent-line);color:var(--ink)}
+.g-free:hover span::before{content:"+ 제안 · "}
+.g-prop{background:color-mix(in srgb,var(--lime) 42%,var(--surface));border:1.5px solid var(--accent-line);z-index:2}
+.g-seg:hover{transform:translateY(-1px);box-shadow:var(--shadow);z-index:3}
+.g-day{position:sticky;left:0;z-index:4;background:var(--surface);align-self:stretch;display:flex;align-items:center;justify-content:center}
+@media (hover:none){.g-free:hover{background:transparent;border-color:color-mix(in srgb,var(--sub) 50%,transparent);color:var(--sub)}.g-free:hover span::before{content:none}}
