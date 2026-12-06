@@ -1,790 +1,1305 @@
 {
- "updated_at": "2026-12-06T15:17:41+09:00",
+ "updated_at": "2026-12-06T15:19:47+09:00",
  "source": "https://www.yeonsu.go.kr/edu/sub/apply.asp?team_idx=24",
  "dong": "동춘1동",
  "count": 29,
  "programs": [
   {
-   "id": "45316",
-   "title": "[야간] 다이어트댄스저녁반",
-   "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 실내운동화 개인준비)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-09-18",
-   "apply_end": "2026-09-30",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ [야간] 다이어트댄스저녁반 (성인) 신청마감",
-   "slots": [],
-   "sessions": 24,
-   "place": "3층 다목적실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "정선임",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45316&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45320",
-   "title": "[야간] 어반스케치 - 풍경스케치",
-   "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 재료비 20,000원(스케치북, 물감 등 개인준비 가능))",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-09-18",
-   "apply_end": "2026-12-14",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ [야간] 어반스케치 - 풍경스케치(성인) 신청마감",
-   "slots": [],
-   "sessions": 12,
-   "place": "2층 강의실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "김혜은",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45320&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45313",
-   "title": "[야간] 줌바댄스 저녁반",
-   "status": "방문접수중",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 90000,
-   "fee_text": "90,000 원 ( 실내운동화 개인준비)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-09-18",
-   "apply_end": "2026-12-11",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ [야간] 줌바댄스 저녁반(성인) 방문접수중",
-   "slots": [],
-   "sessions": 36,
-   "place": "3층 다목적실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "이윤정",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45313&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45317",
-   "title": "[야간] 줌바댄스화목저녁반",
-   "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 실내운동화 개인준비)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-12-11",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ [야간] 줌바댄스화목저녁반(성인) 신청마감",
-   "slots": [],
-   "sessions": 24,
-   "place": "3층 다목적실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "정선임",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45317&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45318",
-   "title": "[야간] 캘리그라피 저녁반",
-   "status": "방문접수중",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 신규 재료비 35,000원)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-12-11",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ [야간] 캘리그라피 저녁반(성인) 방문접수중",
-   "slots": [],
-   "sessions": 12,
-   "place": "2층 강의실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "김미란",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45318&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45314",
-   "title": "[야간] 힐링요가 저녁반",
-   "status": "방문접수중",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 90000,
-   "fee_text": "90,000 원 ( 요가매트 개인준비)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-09-18",
-   "apply_end": "2026-12-11",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ [야간] 힐링요가 저녁반(성인) 방문접수중",
-   "slots": [],
-   "sessions": 36,
-   "place": "3층 다목적실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "노은희",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45314&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45537",
-   "title": "〔신규/야간〕AI활용교실",
-   "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 개인용 노트북 필수)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-10-31",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 〔신규/야간〕AI활용교실(성인) 신청마감",
-   "slots": [],
-   "sessions": 12,
-   "place": "2층 강의실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "장성욱",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45537&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45539",
-   "title": "〔신규/야간〕수채화취미반",
-   "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 약 68,000원(물감, 붓, 용지 등))",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-12-11",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 〔신규/야간〕수채화취미반(성인) 신청마감",
-   "slots": [],
-   "sessions": 12,
-   "place": "2층 강의실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "김혜은",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45539&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45533",
-   "title": "〔신규〕타로카드배우기(취미반)",
-   "status": "방문접수중",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 타로카드 21,000원)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-12-11",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 〔신규〕타로카드배우기(취미반)(성인) 방문접수중",
-   "slots": [],
-   "sessions": 12,
-   "place": "2층 강의실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "김도영",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45533&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45327",
-   "title": "〔신규〕파크골프취미반",
-   "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 외부파크장 사용시 개인부담)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-10-31",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 〔신규〕파크골프취미반(성인) 신청마감",
-   "slots": [],
-   "sessions": 12,
-   "place": "2층 회의실, 외부파크장",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "이수진",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45327&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45305",
-   "title": "감성 캘리그라피",
-   "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 신규 재료비 35,000원)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-09-18",
-   "apply_end": "2026-09-30",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 감성 캘리그라피(성인) 신청마감",
-   "slots": [],
-   "sessions": 12,
-   "place": "2층 강의실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "김미란",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45305&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45325",
-   "title": "근력스트레칭",
-   "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 0,
-   "fee_text": "무료 ( 요가매트/덤벨 개인준비)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-12-02",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 근력스트레칭(70세미만 성인) 신청마감",
-   "slots": [],
-   "sessions": 23,
-   "place": "3층 다목적실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "허희윤",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45325&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45326",
-   "title": "근력스트레칭 시니어반",
-   "status": "방문접수중",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 45000,
-   "fee_text": "45,000 원 ( 요가매트 개인준비)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-12-11",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 근력스트레칭 시니어반(65세이상 어르신) 방문접수중",
-   "slots": [],
-   "sessions": 24,
-   "place": "3층 다목적실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "강기웅",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45326&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45322",
-   "title": "라인댄스(중급)",
-   "status": "방문접수중",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 댄스화 개인준비)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-12-11",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 라인댄스(중급)(성인) 방문접수중",
-   "slots": [],
-   "sessions": 24,
-   "place": "3층 다목적실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "윤희정",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45322&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45323",
-   "title": "라인댄스(초급)",
-   "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 댄스화 개인준비)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-09-11",
-   "apply_end": "2026-12-13",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 라인댄스(초급)(성인) 신청마감",
-   "slots": [],
-   "sessions": 24,
-   "place": "3층 다목적실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "윤희정",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45323&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45310",
-   "title": "보태니컬 아트 - 색연필 꽃그림",
-   "status": "방문접수중",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 재료비 36,000(교재비 포함, 색연필 별도))",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-12-11",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 보태니컬 아트 - 색연필 꽃그림(성인) 방문접수중",
-   "slots": [],
-   "sessions": 12,
-   "place": "2층 강의실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "이현미",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45310&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
    "id": "45304",
-   "title": "부동산경매(심화)",
+   "title": "부동산경매(심화)(성인)",
    "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
+   "target": "일반",
    "term": "2026년 4기",
    "fee": 66000,
    "fee_text": "66,000 원 ( 교재비 10,000원)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
+   "counts": {
+    "online": {
+     "applied": 5,
+     "capacity": 5
+    },
+    "visit": {
+     "applied": 2,
+     "capacity": 15
+    }
+   },
+   "applied": 7,
+   "capacity": 20,
    "apply_start": "2026-10-01",
    "apply_end": "2026-11-13",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 부동산경매(심화)(성인) 신청마감",
-   "slots": [],
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 금 10:00-11:50 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "금",
+     "start": "10:00",
+     "end": "11:50"
+    }
+   ],
    "sessions": 12,
    "place": "2층 강의실",
    "institution": "동춘1동 주민자치센터",
    "phone": "032-749-6387",
    "instructor": "김인성",
    "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
+   "description": "부동산매매 및 임대차의 주요내용과 부동산경매과정 배우기 강좌소개문서 강좌소개문서 받기 강사 정보",
    "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45304&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
    "first_seen": "2026-12-06"
   },
   {
-   "id": "45237",
-   "title": "사교댄스(자유반)-남성",
-   "status": "방문접수중",
-   "target": "전체 대상 일반 어르신",
+   "id": "45305",
+   "title": "에 도달하면 새로고침(F5 버튼)을 해 주시기 바랍니다.",
+   "status": "신청마감",
+   "target": "일반",
    "term": "2026년 4기",
    "fee": 66000,
-   "fee_text": "66,000 원 ( 댄스화 개인준비)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
+   "fee_text": "66,000 원 ( 신규 재료비 35,000원)",
+   "counts": {
+    "online": {
+     "applied": 13,
+     "capacity": 13
+    },
+    "visit": {
+     "applied": 7,
+     "capacity": 7
+    }
+   },
+   "applied": 20,
+   "capacity": 20,
    "apply_start": "2026-09-18",
-   "apply_end": "2026-12-11",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 사교댄스(자유반)-남성(성인-남성) 방문접수중",
-   "slots": [],
-   "sessions": 12,
-   "place": "3층 다목적실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "정효숙",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45237&gotopage=3&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45236",
-   "title": "사교댄스(자유반)-여성",
-   "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 댄스화 개인준비)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-10-31",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 사교댄스(자유반)-여성(성인-여성) 신청마감",
-   "slots": [],
-   "sessions": 12,
-   "place": "3층 다목적실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "정효숙",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45236&gotopage=3&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45309",
-   "title": "세대공감 스마트폰 교실",
-   "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 0,
-   "fee_text": "무료 ( 스마트폰(안드로이드폰))",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-10-31",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 세대공감 스마트폰 교실(65세이상 어르신) 신청마감",
-   "slots": [],
+   "apply_end": "2026-09-30",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 금 13:00-14:50 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "금",
+     "start": "13:00",
+     "end": "14:50"
+    }
+   ],
    "sessions": 12,
    "place": "2층 강의실",
    "institution": "동춘1동 주민자치센터",
    "phone": "032-749-6387",
-   "instructor": "변혜숙",
+   "instructor": "김미란",
    "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45309&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "description": "마음을 담은 아름다운 글씨를 예술적으로 표현하며 힐링하기 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45305&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45236",
+   "title": "사교댄스(자유반)-여성(성인-여성)",
+   "status": "신청마감",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 댄스화 개인준비)",
+   "counts": {
+    "online": {
+     "applied": 20,
+     "capacity": 20
+    },
+    "visit": {
+     "applied": 4,
+     "capacity": 4
+    }
+   },
+   "applied": 24,
+   "capacity": 24,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-10-31",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 금 14:30-16:20 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "금",
+     "start": "14:30",
+     "end": "16:20"
+    }
+   ],
+   "sessions": 12,
+   "place": "3층 다목적실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "정효숙",
+   "limit_method": "선착순 목록 TOP",
+   "description": "몸도 마음도 건강하게 즐기는 댄스 (중급이상) 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45236&gotopage=3&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45237",
+   "title": "에 도달하면 새로고침(F5 버튼)을 해 주시기 바랍니다.",
+   "status": "방문접수중",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 댄스화 개인준비)",
+   "counts": {
+    "online": {
+     "applied": 16,
+     "capacity": 16
+    },
+    "visit": {
+     "applied": 4,
+     "capacity": 6
+    }
+   },
+   "applied": 20,
+   "capacity": 22,
+   "apply_start": "2026-09-18",
+   "apply_end": "2026-12-11",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 금 14:30-16:20 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "금",
+     "start": "14:30",
+     "end": "16:20"
+    }
+   ],
+   "sessions": 12,
+   "place": "3층 다목적실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "정효숙",
+   "limit_method": "선착순 목록 TOP",
+   "description": "몸도 마음도 건강하게 즐기는 댄스 (중급이상) 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45237&gotopage=3&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45318",
+   "title": "[야간] 캘리그라피 저녁반(성인)",
+   "status": "방문접수중",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 신규 재료비 35,000원)",
+   "counts": {
+    "online": {
+     "applied": 5,
+     "capacity": 5
+    },
+    "visit": {
+     "applied": 9,
+     "capacity": 15
+    }
+   },
+   "applied": 14,
+   "capacity": 20,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-12-11",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 금 18:00-19:50 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "금",
+     "start": "18:00",
+     "end": "19:50"
+    }
+   ],
+   "sessions": 12,
+   "place": "2층 강의실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "김미란",
+   "limit_method": "선착순 목록 TOP",
+   "description": "마음을 담은 아름다운 글씨를 예술적으로 표현하며 힐링하기 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45318&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45308",
+   "title": "원어민표현으로 함께하는 생활영어(심화)(성인)",
+   "status": "신청마감",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 교재비 6,500원)",
+   "counts": {
+    "online": {
+     "applied": 7,
+     "capacity": 7
+    },
+    "visit": {
+     "applied": 4,
+     "capacity": 13
+    }
+   },
+   "applied": 11,
+   "capacity": 20,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-11-13",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 목 10:00-11:50 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "목",
+     "start": "10:00",
+     "end": "11:50"
+    }
+   ],
+   "sessions": 12,
+   "place": "2층 강의실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "이유정",
+   "limit_method": "선착순 목록 TOP",
+   "description": "실생활에서 시용빈도가 높은 표현들을 바탕으로 스피킹 능력을 키우는 고급영어 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45308&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45307",
+   "title": "원어민표현으로 함께하는 생활영어(중급)(성인)",
+   "status": "신청마감",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 교재비 6,500원)",
+   "counts": {
+    "online": {
+     "applied": 4,
+     "capacity": 4
+    },
+    "visit": {
+     "applied": 1,
+     "capacity": 16
+    }
+   },
+   "applied": 5,
+   "capacity": 20,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-11-13",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 목 12:00-13:50 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "목",
+     "start": "12:00",
+     "end": "13:50"
+    }
+   ],
+   "sessions": 12,
+   "place": "2층 강의실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "이유정",
+   "limit_method": "선착순 목록 TOP",
+   "description": "실생활에서 사용빈도가 높은 표현들을 바탕으로 스피킹 능력 향상 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45307&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45306",
+   "title": "원어민표현으로 함께하는 생활영어(초급)(성인)",
+   "status": "신청마감",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 교재비 6,500원)",
+   "counts": {
+    "online": {
+     "applied": 6,
+     "capacity": 6
+    },
+    "visit": {
+     "applied": 2,
+     "capacity": 14
+    }
+   },
+   "applied": 8,
+   "capacity": 20,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-11-13",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 목 14:30-16:20 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "목",
+     "start": "14:30",
+     "end": "16:20"
+    }
+   ],
+   "sessions": 12,
+   "place": "2층 강의실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "이유정",
+   "limit_method": "선착순 목록 TOP",
+   "description": "기본 문법과 생활 표현들을 바탕으로 스피킹 능력을 높이는 초급영어 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45306&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45327",
+   "title": "〔신규〕파크골프취미반(성인)",
+   "status": "신청마감",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 외부파크장 사용시 개인부담)",
+   "counts": {
+    "online": {
+     "applied": 15,
+     "capacity": 15
+    },
+    "visit": {
+     "applied": 3,
+     "capacity": 3
+    }
+   },
+   "applied": 18,
+   "capacity": 18,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-10-31",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 수 10:00-11:50 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "수",
+     "start": "10:00",
+     "end": "11:50"
+    }
+   ],
+   "sessions": 12,
+   "place": "2층 회의실, 외부파크장",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "이수진",
+   "limit_method": "선착순 목록 TOP",
+   "description": "파크골프 생활체육 및 자격증 과정 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45327&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45320",
+   "title": "[야간] 어반스케치 - 풍경스케치(성인)",
+   "status": "신청마감",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 재료비 20,000원(스케치북, 물감 등 개인준비 가능))",
+   "counts": {
+    "online": {
+     "applied": 17,
+     "capacity": 17
+    },
+    "visit": {
+     "applied": 3,
+     "capacity": 3
+    }
+   },
+   "applied": 20,
+   "capacity": 20,
+   "apply_start": "2026-09-18",
+   "apply_end": "2026-12-14",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 수 19:00-20:50 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "수",
+     "start": "19:00",
+     "end": "20:50"
+    }
+   ],
+   "sessions": 12,
+   "place": "2층 강의실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "김혜은",
+   "limit_method": "선착순 목록 TOP",
+   "description": "주변의 모든 풍경을 펜과 연필로 그리기 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45320&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
    "first_seen": "2026-12-06"
   },
   {
    "id": "45324",
-   "title": "소도구 필라테스 요가",
+   "title": "소도구 필라테스 요가(성인)",
    "status": "방문접수중",
-   "target": "전체 대상 일반 어르신",
+   "target": "일반",
    "term": "2026년 4기",
    "fee": 90000,
    "fee_text": "90,000 원 ( 스텝박스/밴드/미니볼/폼룰러/덤벨/써클링/체어/마사지볼 등 개인준비)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
+   "counts": {
+    "online": {
+     "applied": 25,
+     "capacity": 25
+    },
+    "visit": {
+     "applied": 7,
+     "capacity": 8
+    }
+   },
+   "applied": 32,
+   "capacity": 33,
    "apply_start": "2026-10-01",
    "apply_end": "2026-12-11",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 소도구 필라테스 요가(성인) 방문접수중",
-   "slots": [],
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 월, 수, 금 9:30-10:20 (법정공휴일 포함 36회))",
+   "slots": [
+    {
+     "day": "월",
+     "start": "09:30",
+     "end": "10:20"
+    },
+    {
+     "day": "수",
+     "start": "09:30",
+     "end": "10:20"
+    },
+    {
+     "day": "금",
+     "start": "09:30",
+     "end": "10:20"
+    }
+   ],
    "sessions": 36,
    "place": "3층 다목적실",
    "institution": "동춘1동 주민자치센터",
    "phone": "032-749-6387",
    "instructor": "박미정",
    "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
+   "description": "클래식한 요가와 필라테스 바탕위에 몸의 균형과 체형을 잡아주는 다양한 프로그램 강좌소개문서 강좌소개문서 받기 강사 정보",
    "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45324&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
    "first_seen": "2026-12-06"
   },
   {
-   "id": "45530",
-   "title": "손뜨개교실",
+   "id": "45533",
+   "title": "〔신규〕타로카드배우기(취미반)(성인)",
    "status": "방문접수중",
-   "target": "전체 대상 일반 어르신",
+   "target": "일반",
    "term": "2026년 4기",
    "fee": 66000,
-   "fee_text": "66,000 원 ( 재료비 5만원이내(diy키트와 도안집, ppt 포함))",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-12-07",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 손뜨개교실(성인) 방문접수중",
-   "slots": [],
-   "sessions": 12,
-   "place": "2층 강의실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "한혜원",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45530&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45264",
-   "title": "신바람 행복 노래교실",
-   "status": "방문접수중",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 교재비 10,000원)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
+   "fee_text": "66,000 원 ( 타로카드 21,000원)",
+   "counts": {
+    "online": {
+     "applied": 15,
+     "capacity": 15
+    },
+    "visit": {
+     "applied": 1,
+     "capacity": 5
+    }
+   },
+   "applied": 16,
+   "capacity": 20,
    "apply_start": "2026-10-01",
    "apply_end": "2026-12-11",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 신바람 행복 노래교실(성인) 방문접수중",
-   "slots": [],
-   "sessions": 12,
-   "place": "3층 다목적실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "이소영",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45264&gotopage=3&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45308",
-   "title": "원어민표현으로 함께하는 생활영어(심화)",
-   "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 교재비 6,500원)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-11-13",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 원어민표현으로 함께하는 생활영어(심화)(성인) 신청마감",
-   "slots": [],
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 월 10:00-11:50 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "월",
+     "start": "10:00",
+     "end": "11:50"
+    }
+   ],
    "sessions": 12,
    "place": "2층 강의실",
    "institution": "동춘1동 주민자치센터",
    "phone": "032-749-6387",
-   "instructor": "이유정",
+   "instructor": "김도영",
    "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45308&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45307",
-   "title": "원어민표현으로 함께하는 생활영어(중급)",
-   "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 교재비 6,500원)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-11-13",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 원어민표현으로 함께하는 생활영어(중급)(성인) 신청마감",
-   "slots": [],
-   "sessions": 12,
-   "place": "2층 강의실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "이유정",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45307&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45306",
-   "title": "원어민표현으로 함께하는 생활영어(초급)",
-   "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 교재비 6,500원)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
-   "apply_start": "2026-10-01",
-   "apply_end": "2026-11-13",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 원어민표현으로 함께하는 생활영어(초급)(성인) 신청마감",
-   "slots": [],
-   "sessions": 12,
-   "place": "2층 강의실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "이유정",
-   "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45306&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "description": "타로카드를 이용한 인생 이해 및 자아 탐구 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45533&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
    "first_seen": "2026-12-06"
   },
   {
    "id": "45302",
-   "title": "줌바댄스 A",
+   "title": "에 도달하면 새로고침(F5 버튼)을 해 주시기 바랍니다.",
    "status": "방문접수중",
-   "target": "전체 대상 일반 어르신",
+   "target": "일반",
    "term": "2026년 4기",
    "fee": 90000,
    "fee_text": "90,000 원 ( 실내운동화 개인준비)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
+   "counts": {
+    "online": {
+     "applied": 24,
+     "capacity": 24
+    },
+    "visit": {
+     "applied": 4,
+     "capacity": 6
+    }
+   },
+   "applied": 28,
+   "capacity": 30,
    "apply_start": "2026-09-18",
    "apply_end": "2026-12-11",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 줌바댄스 A(성인) 방문접수중",
-   "slots": [],
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 월, 수, 금 11:00-11:50 (법정공휴일 포함 36회))",
+   "slots": [
+    {
+     "day": "월",
+     "start": "11:00",
+     "end": "11:50"
+    },
+    {
+     "day": "수",
+     "start": "11:00",
+     "end": "11:50"
+    },
+    {
+     "day": "금",
+     "start": "11:00",
+     "end": "11:50"
+    }
+   ],
    "sessions": 36,
    "place": "3층 다목적실",
    "institution": "동춘1동 주민자치센터",
    "phone": "032-749-6387",
    "instructor": "박금순",
    "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
+   "description": "신나는 음악속에서 스트레스도 날리고,지방도 날리고~ 강좌소개문서 강좌소개문서 받기 강사 정보",
    "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45302&gotopage=3&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
    "first_seen": "2026-12-06"
   },
   {
-   "id": "45269",
-   "title": "줌바댄스 B",
-   "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
+   "id": "45310",
+   "title": "보태니컬 아트 - 색연필 꽃그림(성인)",
+   "status": "방문접수중",
+   "target": "일반",
    "term": "2026년 4기",
    "fee": 66000,
-   "fee_text": "66,000 원 ( 실내운동화 개인준비)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
+   "fee_text": "66,000 원 ( 재료비 36,000(교재비 포함, 색연필 별도))",
+   "counts": {
+    "online": {
+     "applied": 15,
+     "capacity": 15
+    },
+    "visit": {
+     "applied": 1,
+     "capacity": 5
+    }
+   },
+   "applied": 16,
+   "capacity": 20,
    "apply_start": "2026-10-01",
    "apply_end": "2026-12-11",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 줌바댄스 B(성인) 신청마감",
-   "slots": [],
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 월 13:20-15:10 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "월",
+     "start": "13:20",
+     "end": "15:10"
+    }
+   ],
+   "sessions": 12,
+   "place": "2층 강의실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "이현미",
+   "limit_method": "선착순 목록 TOP",
+   "description": "아름다운 꽃을 색연필로 섬세하게 표현하기 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45310&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45325",
+   "title": "근력스트레칭(70세미만 성인)",
+   "status": "신청마감",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 0,
+   "fee_text": "무료 ( 요가매트/덤벨 개인준비)",
+   "counts": {
+    "online": {
+     "applied": 23,
+     "capacity": 23
+    },
+    "visit": {
+     "applied": 7,
+     "capacity": 7
+    }
+   },
+   "applied": 30,
+   "capacity": 30,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-12-02",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 월, 수 14:00-14:50 (법정공휴일 포함 23회이하))",
+   "slots": [
+    {
+     "day": "월",
+     "start": "14:00",
+     "end": "14:50"
+    },
+    {
+     "day": "수",
+     "start": "14:00",
+     "end": "14:50"
+    }
+   ],
+   "sessions": 23,
+   "place": "3층 다목적실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "허희윤",
+   "limit_method": "선착순 목록 TOP",
+   "description": "스트레칭과 근력 운동으로 탄력 있고 유연하게 관리 ※ 한 달에 3회 이상 결석 시 수강 취소됩니다. ※ 70세미만 성인(1957년생 포함하여 이후부터~)만 접수가능하오니 참고하시기 바랍니다. 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45325&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45326",
+   "title": "근력스트레칭 시니어반(65세이상 어르신)",
+   "status": "방문접수중",
+   "target": "어르신",
+   "term": "2026년 4기",
+   "fee": 45000,
+   "fee_text": "45,000 원 ( 요가매트 개인준비)",
+   "counts": {
+    "online": {
+     "applied": 15,
+     "capacity": 15
+    },
+    "visit": {
+     "applied": 11,
+     "capacity": 15
+    }
+   },
+   "applied": 26,
+   "capacity": 30,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-12-11",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 월, 수 15:10-16:00 (법정공휴일 포함 24회))",
+   "slots": [
+    {
+     "day": "월",
+     "start": "15:10",
+     "end": "16:00"
+    },
+    {
+     "day": "수",
+     "start": "15:10",
+     "end": "16:00"
+    }
+   ],
    "sessions": 24,
    "place": "3층 다목적실",
    "institution": "동춘1동 주민자치센터",
    "phone": "032-749-6387",
-   "instructor": "박금순",
+   "instructor": "강기웅",
    "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45269&gotopage=3&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "description": "근력 및 체력강화(시니어 대상 프로그램) ※ 만65세(1961년)이상 어르신만 접수가능하오니 참고하시기 바랍니다. 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45326&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45530",
+   "title": "손뜨개교실(성인)",
+   "status": "방문접수중",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 재료비 5만원이내(diy키트와 도안집, ppt 포함))",
+   "counts": {
+    "online": {
+     "applied": 5,
+     "capacity": 5
+    },
+    "visit": {
+     "applied": 1,
+     "capacity": 15
+    }
+   },
+   "applied": 6,
+   "capacity": 20,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-12-07",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 월 15:30-17:20 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "월",
+     "start": "15:30",
+     "end": "17:20"
+    }
+   ],
+   "sessions": 12,
+   "place": "2층 강의실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "한혜원",
+   "limit_method": "선착순 목록 TOP",
+   "description": "기초 대바늘 뜨기 기법과 재료를 활용해 나만의 디자인으로 소품만들기 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45530&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45314",
+   "title": "[야간] 힐링요가 저녁반(성인)",
+   "status": "방문접수중",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 90000,
+   "fee_text": "90,000 원 ( 요가매트 개인준비)",
+   "counts": {
+    "online": {
+     "applied": 26,
+     "capacity": 26
+    },
+    "visit": {
+     "applied": 3,
+     "capacity": 4
+    }
+   },
+   "applied": 29,
+   "capacity": 30,
+   "apply_start": "2026-09-18",
+   "apply_end": "2026-12-11",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 월, 수, 금 18:30-19:20 (법정공휴일 포함 36회))",
+   "slots": [
+    {
+     "day": "월",
+     "start": "18:30",
+     "end": "19:20"
+    },
+    {
+     "day": "수",
+     "start": "18:30",
+     "end": "19:20"
+    },
+    {
+     "day": "금",
+     "start": "18:30",
+     "end": "19:20"
+    }
+   ],
+   "sessions": 36,
+   "place": "3층 다목적실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "노은희",
+   "limit_method": "선착순 목록 TOP",
+   "description": "요가와 명상을 통해 몸과 마음을 힐링하는 시간 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45314&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45537",
+   "title": "〔신규/야간〕AI활용교실(성인)",
+   "status": "신청마감",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 개인용 노트북 필수)",
+   "counts": {
+    "online": {
+     "applied": 4,
+     "capacity": 4
+    },
+    "visit": {
+     "applied": 16,
+     "capacity": 16
+    }
+   },
+   "applied": 20,
+   "capacity": 20,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-10-31",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 월 19:00-20:50 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "월",
+     "start": "19:00",
+     "end": "20:50"
+    }
+   ],
+   "sessions": 12,
+   "place": "2층 강의실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "장성욱",
+   "limit_method": "선착순 목록 TOP",
+   "description": "AI의 개념을 이해하고 활용하기 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45537&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45313",
+   "title": "[야간] 줌바댄스 저녁반(성인)",
+   "status": "방문접수중",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 90000,
+   "fee_text": "90,000 원 ( 실내운동화 개인준비)",
+   "counts": {
+    "online": {
+     "applied": 20,
+     "capacity": 20
+    },
+    "visit": {
+     "applied": 8,
+     "capacity": 10
+    }
+   },
+   "applied": 28,
+   "capacity": 30,
+   "apply_start": "2026-09-18",
+   "apply_end": "2026-12-11",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 월, 수, 금 19:50-20:40 (법정공휴일 포함 36회))",
+   "slots": [
+    {
+     "day": "월",
+     "start": "19:50",
+     "end": "20:40"
+    },
+    {
+     "day": "수",
+     "start": "19:50",
+     "end": "20:40"
+    },
+    {
+     "day": "금",
+     "start": "19:50",
+     "end": "20:40"
+    }
+   ],
+   "sessions": 36,
+   "place": "3층 다목적실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "이윤정",
+   "limit_method": "선착순 목록 TOP",
+   "description": "신나는 음악속에서 스트레스도 날리고, 지방도 날리고~ 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45313&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
    "first_seen": "2026-12-06"
   },
   {
    "id": "45303",
-   "title": "힐링빈야사요가",
+   "title": "힐링빈야사요가(성인)",
    "status": "신청마감",
-   "target": "전체 대상 일반 어르신",
+   "target": "일반",
    "term": "2026년 4기",
    "fee": 66000,
    "fee_text": "66,000 원 ( 요가매트 개인준비)",
-   "counts": {},
-   "applied": 0,
-   "capacity": 0,
+   "counts": {
+    "online": {
+     "applied": 26,
+     "capacity": 26
+    },
+    "visit": {
+     "applied": 4,
+     "capacity": 4
+    }
+   },
+   "applied": 30,
+   "capacity": 30,
    "apply_start": "2026-10-01",
    "apply_end": "2026-10-31",
-   "edu_start": null,
-   "edu_end": null,
-   "edu_period_text": "~ 힐링빈야사요가(성인) 신청마감",
-   "slots": [],
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 화, 목 9:30-10:20 (법정공휴일 포함 24회))",
+   "slots": [
+    {
+     "day": "화",
+     "start": "09:30",
+     "end": "10:20"
+    },
+    {
+     "day": "목",
+     "start": "09:30",
+     "end": "10:20"
+    }
+   ],
    "sessions": 24,
    "place": "3층 다목적실",
    "institution": "동춘1동 주민자치센터",
    "phone": "032-749-6387",
    "instructor": "허연주",
    "limit_method": "선착순 목록 TOP",
-   "description": "/ 강좌신청 마이페이지 주민자치센터 소식 전체 동 옥련1동 옥련2동 선학동 연수1동 연수2동 연수3동 청학동 동춘1동 동춘2동 동춘3동 송도1동 송도2동 송도3동 송도4동 송도5동",
+   "description": "호흡과 함께 마음을 알아차리고 움직임을 바라보며 몸을 조절함 강좌소개문서 강좌소개문서 받기 강사 정보",
    "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45303&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45309",
+   "title": "세대공감 스마트폰 교실(65세이상 어르신)",
+   "status": "신청마감",
+   "target": "어르신",
+   "term": "2026년 4기",
+   "fee": 0,
+   "fee_text": "무료 ( 스마트폰(안드로이드폰))",
+   "counts": {
+    "online": {
+     "applied": 10,
+     "capacity": 10
+    },
+    "visit": {
+     "applied": 9,
+     "capacity": 10
+    }
+   },
+   "applied": 19,
+   "capacity": 20,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-10-31",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 화 10:00-11:50 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "화",
+     "start": "10:00",
+     "end": "11:50"
+    }
+   ],
+   "sessions": 12,
+   "place": "2층 강의실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "변혜숙",
+   "limit_method": "선착순 목록 TOP",
+   "description": "휴대폰, 키오스크 사용법을 쉽게 배우기 ※ 아이폰은 수업 불가입니다. ※ 3회이상 결석시 수강 취소됩니다. ※ 만65세(1961년)이상 어르신만 접수가능하오니 참고하시기 바랍니다. 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45309&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45269",
+   "title": "줌바댄스 B(성인)",
+   "status": "신청마감",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 실내운동화 개인준비)",
+   "counts": {
+    "online": {
+     "applied": 27,
+     "capacity": 27
+    },
+    "visit": {
+     "applied": 3,
+     "capacity": 3
+    }
+   },
+   "applied": 30,
+   "capacity": 30,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-12-11",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 화, 목 10:50-11:40 (법정공휴일 포함 24회))",
+   "slots": [
+    {
+     "day": "화",
+     "start": "10:50",
+     "end": "11:40"
+    },
+    {
+     "day": "목",
+     "start": "10:50",
+     "end": "11:40"
+    }
+   ],
+   "sessions": 24,
+   "place": "3층 다목적실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "박금순",
+   "limit_method": "선착순 목록 TOP",
+   "description": "신나는 음악속에서 스트레스도 날리고, 지방도 날리고~ 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45269&gotopage=3&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45323",
+   "title": "에 도달하면 새로고침(F5 버튼)을 해 주시기 바랍니다.",
+   "status": "신청마감",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 댄스화 개인준비)",
+   "counts": {
+    "online": {
+     "applied": 29,
+     "capacity": 29
+    },
+    "visit": {
+     "applied": 1,
+     "capacity": 1
+    }
+   },
+   "applied": 30,
+   "capacity": 30,
+   "apply_start": "2026-09-11",
+   "apply_end": "2026-12-13",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 화, 목 12:10-13:00 (법정공휴일 포함 24회))",
+   "slots": [
+    {
+     "day": "화",
+     "start": "12:10",
+     "end": "13:00"
+    },
+    {
+     "day": "목",
+     "start": "12:10",
+     "end": "13:00"
+    }
+   ],
+   "sessions": 24,
+   "place": "3층 다목적실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "윤희정",
+   "limit_method": "선착순 목록 TOP",
+   "description": "경쾌한 음악과 경쾌한 동작으로 유연하게 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45323&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45322",
+   "title": "라인댄스(중급)(성인)",
+   "status": "방문접수중",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 댄스화 개인준비)",
+   "counts": {
+    "online": {
+     "applied": 21,
+     "capacity": 21
+    },
+    "visit": {
+     "applied": 3,
+     "capacity": 9
+    }
+   },
+   "applied": 24,
+   "capacity": 30,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-12-11",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 화, 목 13:10-14:00 (법정공휴일 포함 24회))",
+   "slots": [
+    {
+     "day": "화",
+     "start": "13:10",
+     "end": "14:00"
+    },
+    {
+     "day": "목",
+     "start": "13:10",
+     "end": "14:00"
+    }
+   ],
+   "sessions": 24,
+   "place": "3층 다목적실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "윤희정",
+   "limit_method": "선착순 목록 TOP",
+   "description": "경쾌한 음악과 경쾌한 동작으로 유연하게 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45322&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45264",
+   "title": "신바람 행복 노래교실(성인)",
+   "status": "방문접수중",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 교재비 10,000원)",
+   "counts": {
+    "online": {
+     "applied": 8,
+     "capacity": 8
+    },
+    "visit": {
+     "applied": 19,
+     "capacity": 22
+    }
+   },
+   "applied": 27,
+   "capacity": 30,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-12-11",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 화 14:30-16:20 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "화",
+     "start": "14:30",
+     "end": "16:20"
+    }
+   ],
+   "sessions": 12,
+   "place": "3층 다목적실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "이소영",
+   "limit_method": "선착순 목록 TOP",
+   "description": "노래로 삶의 활력소와 스트레스를 풀어주고 건강한 생활 유지 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45264&gotopage=3&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45317",
+   "title": "[야간] 줌바댄스화목저녁반(성인)",
+   "status": "신청마감",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 실내운동화 개인준비)",
+   "counts": {
+    "online": {
+     "applied": 26,
+     "capacity": 26
+    },
+    "visit": {
+     "applied": 4,
+     "capacity": 4
+    }
+   },
+   "applied": 30,
+   "capacity": 30,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-12-11",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 화, 목 18:40-19:30 (법정공휴일 포함 24회))",
+   "slots": [
+    {
+     "day": "화",
+     "start": "18:40",
+     "end": "19:30"
+    },
+    {
+     "day": "목",
+     "start": "18:40",
+     "end": "19:30"
+    }
+   ],
+   "sessions": 24,
+   "place": "3층 다목적실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "정선임",
+   "limit_method": "선착순 목록 TOP",
+   "description": "신나는 음악과 함께 즐거운 운동하며 체력 및 근지구력 향상 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45317&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45539",
+   "title": "〔신규/야간〕수채화취미반(성인)",
+   "status": "신청마감",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 약 68,000원(물감, 붓, 용지 등))",
+   "counts": {
+    "online": {
+     "applied": 15,
+     "capacity": 15
+    },
+    "visit": {
+     "applied": 5,
+     "capacity": 5
+    }
+   },
+   "applied": 20,
+   "capacity": 20,
+   "apply_start": "2026-10-01",
+   "apply_end": "2026-12-11",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 화 19:00-20:50 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "화",
+     "start": "19:00",
+     "end": "20:50"
+    }
+   ],
+   "sessions": 12,
+   "place": "2층 강의실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "김혜은",
+   "limit_method": "선착순 목록 TOP",
+   "description": "수채화의 기본 재료와 표현방법을 익히고, 색채 표현력 향상 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45539&gotopage=1&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45316",
+   "title": "[야간] 다이어트댄스저녁반 (성인)",
+   "status": "신청마감",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 실내운동화 개인준비)",
+   "counts": {
+    "online": {
+     "applied": 21,
+     "capacity": 21
+    },
+    "visit": {
+     "applied": 9,
+     "capacity": 9
+    }
+   },
+   "applied": 30,
+   "capacity": 30,
+   "apply_start": "2026-09-18",
+   "apply_end": "2026-09-30",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 화, 목 19:50-20:40 (법정공휴일 포함 24회))",
+   "slots": [
+    {
+     "day": "화",
+     "start": "19:50",
+     "end": "20:40"
+    },
+    {
+     "day": "목",
+     "start": "19:50",
+     "end": "20:40"
+    }
+   ],
+   "sessions": 24,
+   "place": "3층 다목적실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "정선임",
+   "limit_method": "선착순 목록 TOP",
+   "description": "유산소, 근력운동을 통한 신체단련 목적과 신나는 음악에 맞춰 다이어트와 스트레스를 함께 풀어봅니다. 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45316&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
    "first_seen": "2026-12-06"
   }
  ]
