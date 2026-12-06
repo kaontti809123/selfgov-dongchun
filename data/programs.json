@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T15:19:47+09:00",
+ "updated_at": "2026-12-06T15:21:39+09:00",
  "source": "https://www.yeonsu.go.kr/edu/sub/apply.asp?team_idx=24",
  "dong": "동춘1동",
  "count": 29,
@@ -48,7 +48,7 @@
   },
   {
    "id": "45305",
-   "title": "에 도달하면 새로고침(F5 버튼)을 해 주시기 바랍니다.",
+   "title": "감성 캘리그라피",
    "status": "신청마감",
    "target": "일반",
    "term": "2026년 4기",
@@ -86,6 +86,48 @@
    "limit_method": "선착순 목록 TOP",
    "description": "마음을 담은 아름다운 글씨를 예술적으로 표현하며 힐링하기 강좌소개문서 강좌소개문서 받기 강사 정보",
    "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45305&gotopage=2&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
+   "first_seen": "2026-12-06"
+  },
+  {
+   "id": "45237",
+   "title": "사교댄스(자유반)-남성",
+   "status": "방문접수중",
+   "target": "일반",
+   "term": "2026년 4기",
+   "fee": 66000,
+   "fee_text": "66,000 원 ( 댄스화 개인준비)",
+   "counts": {
+    "online": {
+     "applied": 16,
+     "capacity": 16
+    },
+    "visit": {
+     "applied": 4,
+     "capacity": 6
+    }
+   },
+   "applied": 20,
+   "capacity": 22,
+   "apply_start": "2026-09-18",
+   "apply_end": "2026-12-11",
+   "edu_start": "2026-10-01",
+   "edu_end": "2026-12-31",
+   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 금 14:30-16:20 (법정공휴일 포함 12회))",
+   "slots": [
+    {
+     "day": "금",
+     "start": "14:30",
+     "end": "16:20"
+    }
+   ],
+   "sessions": 12,
+   "place": "3층 다목적실",
+   "institution": "동춘1동 주민자치센터",
+   "phone": "032-749-6387",
+   "instructor": "정효숙",
+   "limit_method": "선착순 목록 TOP",
+   "description": "몸도 마음도 건강하게 즐기는 댄스 (중급이상) 강좌소개문서 강좌소개문서 받기 강사 정보",
+   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45237&gotopage=3&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
    "first_seen": "2026-12-06"
   },
   {
@@ -128,48 +170,6 @@
    "limit_method": "선착순 목록 TOP",
    "description": "몸도 마음도 건강하게 즐기는 댄스 (중급이상) 강좌소개문서 강좌소개문서 받기 강사 정보",
    "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45236&gotopage=3&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
-   "first_seen": "2026-12-06"
-  },
-  {
-   "id": "45237",
-   "title": "에 도달하면 새로고침(F5 버튼)을 해 주시기 바랍니다.",
-   "status": "방문접수중",
-   "target": "일반",
-   "term": "2026년 4기",
-   "fee": 66000,
-   "fee_text": "66,000 원 ( 댄스화 개인준비)",
-   "counts": {
-    "online": {
-     "applied": 16,
-     "capacity": 16
-    },
-    "visit": {
-     "applied": 4,
-     "capacity": 6
-    }
-   },
-   "applied": 20,
-   "capacity": 22,
-   "apply_start": "2026-09-18",
-   "apply_end": "2026-12-11",
-   "edu_start": "2026-10-01",
-   "edu_end": "2026-12-31",
-   "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 금 14:30-16:20 (법정공휴일 포함 12회))",
-   "slots": [
-    {
-     "day": "금",
-     "start": "14:30",
-     "end": "16:20"
-    }
-   ],
-   "sessions": 12,
-   "place": "3층 다목적실",
-   "institution": "동춘1동 주민자치센터",
-   "phone": "032-749-6387",
-   "instructor": "정효숙",
-   "limit_method": "선착순 목록 TOP",
-   "description": "몸도 마음도 건강하게 즐기는 댄스 (중급이상) 강좌소개문서 강좌소개문서 받기 강사 정보",
-   "url": "https://www.yeonsu.go.kr/edu/sub/apply.asp?page=v&lec_idx=45237&gotopage=3&dept_idx=&list_url=Lecture_list_life&edu_kind=&team_idx=24&strMode=&strCode=0&strKind=&strSearch=&strSearch01=&strSearch02=&s_target=&s_date=&e_date=",
    "first_seen": "2026-12-06"
   },
   {
@@ -520,7 +520,7 @@
   },
   {
    "id": "45302",
-   "title": "에 도달하면 새로고침(F5 버튼)을 해 주시기 바랍니다.",
+   "title": "줌바댄스 A",
    "status": "방문접수중",
    "target": "일반",
    "term": "2026년 4기",
@@ -1032,7 +1032,7 @@
   },
   {
    "id": "45323",
-   "title": "에 도달하면 새로고침(F5 버튼)을 해 주시기 바랍니다.",
+   "title": "라인댄스(초급)",
    "status": "신청마감",
    "target": "일반",
    "term": "2026년 4기",
