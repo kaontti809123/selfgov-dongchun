@@ -557,3 +557,20 @@ main{padding:8px 16px calc(96px + env(safe-area-inset-bottom));outline:none}
 
 .tool-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .toggle{grid-column:auto;min-height:44px;white-space:nowrap;border-width:1px;padding:0 14px 0 12px}
+
+/* 기타 정보 (접기) */
+.etc{margin-top:14px;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
+.etc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
+.etc summary::-webkit-details-marker{display:none}
+.etc summary:hover{background:var(--surface-2)}
+.etc summary .chev{width:16px;height:16px;transform:rotate(-90deg);transition:transform .2s;color:var(--sub)}
+.etc[open] summary .chev{transform:rotate(90deg)}
+.etc[open] summary{border-bottom:1px solid var(--line)}
+.etc-body{padding:12px 16px 14px;font-size:13.5px;line-height:1.65;color:var(--ink)}
+.etc-body h5{font-size:13px;margin:12px 0 4px;color:var(--brand)}
+.etc-body h5:first-child{margin-top:0}
+.etc-body p{margin:4px 0}
+.etc-body .etc-h{font-weight:700;margin-top:10px}
+.etc-body .etc-note{color:var(--sub);font-size:13px}
+.etc-body ul{margin:2px 0 6px;padding-left:18px}
+.etc-body li{margin:2px 0}

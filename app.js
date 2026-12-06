@@ -5,7 +5,7 @@ import {
   signOut, updatePassword, reauthenticateWithCredential, EmailAuthProvider,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
-  getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp, setDoc,
+  getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ================= 설정 ================= */
@@ -51,7 +51,7 @@ const ls = {
 };
 const S = {
   programs: [], removed: [], changes: [], updated: null, source: "",
-  proposals: [], propMode: "cloud", marks: {},
+  proposals: [], propMode: "cloud",
   ui: {
     tab: "tt", mode: ls.get("ttMode", null), day: null,
     place: "", program: "", status: "", q: "", gone: ls.get("showGone", false), showProps: true, detail: "",
@@ -76,7 +76,8 @@ async function sha256(t) {
 const catOf = p => p.category || Object.keys(CATS).find(k => CATS[k].re.test(p.title || "")) || "etc";
 const shortTitle = t => String(t || "").replace(/\((성인|성인-여성|성인-남성)\)$/, "").trim();
 
-const isCancelled = p => !p._gone && (S.marks[p.id]?.cancelled || /폐강/.test(`${p.status || ""} ${p.title || ""}`));
+// 폐강 여부는 연수구청 사이트 표기(상태·강좌 이름의 "폐강")만 따른다
+const isCancelled = p => !p._gone && /폐강/.test(`${p.status || ""} ${p.title || ""}`);
 function state(p) {
   if (p._gone) return "gone";
   if (isCancelled(p)) return "cancel";
@@ -213,28 +214,6 @@ async function loadData() {
 }
 
 /* 제안: Firestore에 저장 (규칙이 막혀 있으면 이 기기에만 저장) */
-let unsubMarks = null;
-function subscribeMarks() {
-  unsubMarks && unsubMarks();
-  unsubMarks = onSnapshot(collection(db, "marks"), snap => {
-    S.marksMode = "cloud";
-    S.marks = Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
-    if (S.ui.tab) render();
-  }, () => { S.marksMode = "local"; S.marks = ls.get("marks", {}); if (S.ui.tab) render(); });
-}
-async function toggleCancel(id) {
-  const p = S.programs.find(x => x.id === id); if (!p) return;
-  const on = !S.marks[id]?.cancelled;
-  if (!confirm(on ? `"${shortTitle(p.title)}"을(를) 폐강으로 표시할까요?\n기본 화면에서 숨겨지고, 이 시간은 공강으로 계산돼요.` : `"${shortTitle(p.title)}"의 폐강 표시를 취소할까요?`)) return;
-  const val = { cancelled: on, title: p.title, at: Date.now() };
-  try {
-    if (S.marksMode === "local") { S.marks[id] = val; ls.set("marks", S.marks); }
-    else await setDoc(doc(db, "marks", id), val);
-    if (on && !S.ui.gone) S.ui.detail = "";
-    closeDetail(); keepScroll(render);
-    toast(on ? "폐강으로 표시했어요" : "폐강 표시를 취소했어요");
-  } catch { toast("저장하지 못했어요. 다시 시도해 주세요"); }
-}
 let unsub = null;
 function subscribeProposals() {
   unsub && unsub();
@@ -851,6 +830,21 @@ function closeSheet() {
   lastFocus?.focus?.({ preventScroll: true });
 }
 
+/** 연수구청 '기타 정보'(입금·결제·감면·환불) 원문을 읽기 쉽게: 소제목·번호·목록·주의 구분 */
+function etcHTML(text) {
+  const out = [];
+  let list = [];
+  const flush = () => { if (list.length) { out.push(`<ul>${list.join("")}</ul>`); list = []; } };
+  String(text).split("\n").map(x => x.trim()).filter(Boolean).forEach(l => {
+    if (/^(입금정보|취소환불규정|환불규정|기타\s*정보|유의사항)$/.test(l)) { flush(); out.push(`<h5>${esc(l === "입금정보" ? "결제·입금" : l === "취소환불규정" ? "취소·환불" : l)}</h5>`); }
+    else if (/^\d+\.\s*/.test(l)) { flush(); out.push(`<p class="etc-h">${esc(l)}</p>`); }
+    else if (/^[-·•]/.test(l)) list.push(`<li>${esc(l.replace(/^[-·•]\s*/, ""))}</li>`);
+    else if (/^[※▶*]/.test(l)) { flush(); out.push(`<p class="etc-note">${esc(l)}</p>`); }
+    else { flush(); out.push(`<p>${esc(l)}</p>`); }
+  });
+  flush();
+  return out.join("");
+}
 function detailHTML(p, { closable = false } = {}) {
   const c = catOf(p), st = state(p), si = seatInfo(p);
   const pct = p.capacity ? Math.min(1, (p.applied || 0) / p.capacity) : 0;
@@ -872,7 +866,7 @@ function detailHTML(p, { closable = false } = {}) {
       <p class="when">${esc(groupSlots(p.slots) || "시간 정보 없음")}</p>
     </header>
     <div class="dbody">
-      ${p._gone ? `<div class="seats full"><div></div><div><h3>폐지된 강좌</h3><p>${esc(p.removed_on || "")}에 연수구청 목록에서 사라졌어요.</p></div></div>` : isCancelled(p) ? `<div class="seats full"><div></div><div><h3>폐강된 강좌</h3><p>${S.marks[p.id]?.cancelled ? "관리자가 폐강으로 표시했어요. 이 시간은 공강으로 계산돼요." : "연수구청 사이트에 폐강으로 나와 있어요."}</p></div></div>` : si.left == null ? "" : `
+      ${p._gone ? `<div class="seats full"><div></div><div><h3>폐지된 강좌</h3><p>${esc(p.removed_on || "")}에 연수구청 목록에서 사라졌어요.</p></div></div>` : isCancelled(p) ? `<div class="seats full"><div></div><div><h3>폐강된 강좌</h3><p>연수구청 사이트에 폐강으로 나와 있어요. 이 시간은 공강으로 계산돼요.</p></div></div>` : si.left == null ? "" : `
       <div class="seats ${si.level}">
         <div class="ring" role="img" aria-label="정원 ${p.capacity}명 중 ${p.applied}명 신청, ${si.text}">
           <svg viewBox="0 0 92 92"><circle class="track" cx="46" cy="46" r="${R}"/><circle class="val" cx="46" cy="46" r="${R}" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - pct)}"/></svg>
@@ -893,8 +887,8 @@ function detailHTML(p, { closable = false } = {}) {
         ${info("phone", "문의", tel, "", true)}
       </div>
       ${p.description ? `<section class="dsec"><h4>강좌 소개</h4><p class="desc">${esc(p.description)}</p></section>` : ""}
+      ${p.etc_info ? `<details class="etc"><summary><span>결제·환불 등 기타 정보 자세히 보기</span>${svg("back", "chev")}</summary><div class="etc-body">${etcHTML(p.etc_info)}</div></details>` : ""}
       <div class="dacts">
-        ${!p._gone && !/폐강/.test(`${p.status || ""} ${p.title || ""}`) ? `<button class="btn btn-ghost" type="button" data-cancel="${esc(p.id)}">${S.marks[p.id]?.cancelled ? "폐강 표시 취소" : "폐강으로 표시"}</button>` : ""}
         ${S.ui.tab !== "tt" ? `<button class="btn btn-ghost" type="button" data-showprog="${esc(p.id)}">${svg("cal")}시간표에서 보기</button>` : ""}
         <a class="btn btn-dark" href="${esc(p.url)}" target="_blank" rel="noopener">연수구청에서 보기${svg("ext")}</a>
       </div>
@@ -1105,8 +1099,6 @@ document.addEventListener("click", e => {
   }
   const idea = t.closest("[data-idea]");
   if (idea) { try { return openPropForm(JSON.parse(idea.dataset.idea)); } catch { return; } }
-  const cn = t.closest("[data-cancel]");
-  if (cn) return toggleCancel(cn.dataset.cancel);
   const sp = t.closest("[data-showprog]");
   if (sp) { S.ui.program = sp.dataset.showprog; S.ui.detail = ""; closeDetail(); closeSheet(); return go("tt"); }
   const ts = t.closest("[data-theme-set]");
@@ -1193,7 +1185,6 @@ onAuthStateChanged(auth, async user => {
   $("#hello").textContent = (h < 11 ? "좋은 아침이에요" : h < 18 ? "안녕하세요" : "오늘도 수고 많으셨어요") + ", 관리자님";
   await loadData();
   subscribeProposals();
-  subscribeMarks();
   go(location.hash.slice(1) || "tt", { push: false });
 });
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

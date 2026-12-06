@@ -290,6 +290,19 @@ def parse_dates(text):
     return f"{y1}-{int(m.group(2)):02d}-{int(m.group(3)):02d}", f"{y2}-{int(m.group(5)):02d}-{int(m.group(6)):02d}"
 
 
+def etc_info(lines):
+    """'기타 정보' 아래(입금정보·결제방법·감면·기타·취소환불규정)를 줄 단위로 그대로 보관"""
+    if "기타 정보" not in lines:
+        return ""
+    k = lines.index("기타 정보") + 1
+    out = []
+    for ln in lines[k:]:
+        if ln in ("인원제한방법", "목록", "TOP") or ln.startswith("인원제한방법"):
+            break
+        out.append(ln)
+    return "\n".join(out)[:5000]
+
+
 def parse_detail(item):
     html = get(item["url"])
     soup = BeautifulSoup(html, "html.parser")
@@ -361,6 +374,7 @@ def parse_detail(item):
         "instructor": lv.get("강사명", ""),
         "limit_method": lv.get("인원제한방법", ""),
         "description": lv.get("강좌소개", "")[:1500],
+        "etc_info": etc_info(lines),
         "url": item["url"],
     }
     # 디버그용 원문 (처음 몇 개만)
