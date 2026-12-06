@@ -5,7 +5,7 @@ import {
   signOut, updatePassword, reauthenticateWithCredential, EmailAuthProvider,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
-  getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp,
+  getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp, setDoc,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ================= 설정 ================= */
@@ -50,10 +50,10 @@ const ls = {
 };
 const S = {
   programs: [], removed: [], changes: [], updated: null, source: "",
-  proposals: [], propMode: "cloud",
+  proposals: [], propMode: "cloud", marks: {},
   ui: {
     tab: "tt", mode: ls.get("ttMode", null), day: null,
-    place: "", program: "", status: "", q: "", gone: true, showProps: true, detail: "",
+    place: "", program: "", status: "", q: "", gone: ls.get("showGone", false), showProps: true, detail: "",
   },
   hours: ls.get("hours", { open: "09:00", close: "22:00", min: 50 }),
 };
@@ -75,8 +75,10 @@ async function sha256(t) {
 const catOf = p => p.category || Object.keys(CATS).find(k => CATS[k].re.test(p.title || "")) || "etc";
 const shortTitle = t => String(t || "").replace(/\((성인|성인-여성|성인-남성)\)$/, "").trim();
 
+const isCancelled = p => !p._gone && (S.marks[p.id]?.cancelled || /폐강/.test(`${p.status || ""} ${p.title || ""}`));
 function state(p) {
   if (p._gone) return "gone";
+  if (isCancelled(p)) return "cancel";
   const st = p.status || "";
   const full = p.capacity && p.applied >= p.capacity;
   if (/접수중|신청중/.test(st)) return full ? "full" : "open";
@@ -106,7 +108,7 @@ const IC = {
 };
 const svg = (k, cls = "") => `<svg class="${cls}" aria-hidden="true" viewBox="0 0 24 24">${IC[k]}</svg>`;
 const wide = () => matchMedia("(min-width: 1100px)").matches;
-const STATE_NAME = { open: "접수중", full: "정원 마감", closed: "신청 마감", gone: "폐지" };
+const STATE_NAME = { open: "접수중", full: "정원 마감", closed: "신청 마감", gone: "폐지", cancel: "폐강" };
 const chipState = p => { const s = state(p); return `<span class="chip st-${s}"><span class="dot"></span>${STATE_NAME[s]}</span>`; };
 const groupSlots = slots => {
   const g = {};
@@ -197,6 +199,28 @@ async function loadData() {
 }
 
 /* 제안: Firestore에 저장 (규칙이 막혀 있으면 이 기기에만 저장) */
+let unsubMarks = null;
+function subscribeMarks() {
+  unsubMarks && unsubMarks();
+  unsubMarks = onSnapshot(collection(db, "marks"), snap => {
+    S.marksMode = "cloud";
+    S.marks = Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
+    if (S.ui.tab) render();
+  }, () => { S.marksMode = "local"; S.marks = ls.get("marks", {}); if (S.ui.tab) render(); });
+}
+async function toggleCancel(id) {
+  const p = S.programs.find(x => x.id === id); if (!p) return;
+  const on = !S.marks[id]?.cancelled;
+  if (!confirm(on ? `"${shortTitle(p.title)}"을(를) 폐강으로 표시할까요?\n기본 화면에서 숨겨지고, 이 시간은 공강으로 계산돼요.` : `"${shortTitle(p.title)}"의 폐강 표시를 취소할까요?`)) return;
+  const val = { cancelled: on, title: p.title, at: Date.now() };
+  try {
+    if (S.marksMode === "local") { S.marks[id] = val; ls.set("marks", S.marks); }
+    else await setDoc(doc(db, "marks", id), val);
+    if (on && !S.ui.gone) S.ui.detail = "";
+    closeDetail(); render();
+    toast(on ? "폐강으로 표시했어요" : "폐강 표시를 취소했어요");
+  } catch { toast("저장하지 못했어요. 다시 시도해 주세요"); }
+}
 let unsub = null;
 function subscribeProposals() {
   unsub && unsub();
@@ -228,7 +252,8 @@ const store = {
 };
 
 /* ================= 계산 ================= */
-const active = () => S.programs;
+const active = () => S.programs.filter(p => !isCancelled(p));
+const cancelled = () => S.programs.filter(isCancelled);
 const rooms = () => [...new Set(active().map(p => p.place).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
 function usedDays() {
   const all = active().concat(S.proposals);
@@ -260,7 +285,7 @@ function conflicts(day, start, end, place, exceptId) {
 function filtered({ withGone = S.ui.gone } = {}) {
   const { place, status, q } = S.ui;
   const qq = q.trim();
-  return active().concat(withGone ? S.removed : []).filter(p =>
+  return active().concat(withGone ? cancelled().concat(S.removed) : []).filter(p =>
     (!place || p.place === place) &&
     (!status || state(p) === status) &&
     (!qq || `${p.title} ${p.instructor || ""} ${p.place || ""} ${CATS[catOf(p)].name}`.includes(qq)));
@@ -276,7 +301,7 @@ function go(tab, { push = true } = {}) {
   if (!TABS.some(t => t.id === tab)) tab = "tt";
   S.ui.tab = tab;
   if (push && location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab);
-  TABS.forEach(t => { $("#view-" + t.id).hidden = t.id !== tab; });
+  TABS.forEach(t => { const v = $("#view-" + t.id); v.hidden = t.id !== tab; if (t.id !== tab) v.innerHTML = ""; });
   $("#pageTitle").textContent = TABS.find(t => t.id === tab).name;
   renderTabs();
   render();
@@ -300,6 +325,7 @@ function filtersHTML({ program = true } = {}) {
       ${[["", "모든 상태"], ["open", "접수중"], ["full", "정원 마감"], ["closed", "신청 마감"]].map(([v, n]) => `<option value="${v}" ${S.ui.status === v ? "selected" : ""}>${n}</option>`).join("")}</select></div>
     ${program ? `<div class="sel wide"><label class="sr" for="fProgram">프로그램별 보기</label><select id="fProgram" name="program" autocomplete="off">
       <option value="">프로그램별로 보기…</option>${progs.map(p => `<option value="${esc(p.id)}" ${S.ui.program === p.id ? "selected" : ""}>${esc(shortTitle(p.title))}</option>`).join("")}</select></div>` : ""}
+    <label class="toggle"><input type="checkbox" id="fGone" ${S.ui.gone ? "checked" : ""}> <span>폐강·폐지 강좌 함께 보기${cancelled().length + S.removed.length ? ` <b class="num">${cancelled().length + S.removed.length}</b>` : ""}</span></label>
     <div class="wide"><label class="sr" for="fq">검색</label><input id="fq" name="q" type="search" autocomplete="off" placeholder="프로그램·강사 검색…" value="${esc(S.ui.q)}"></div>
   </div>`;
 }
@@ -316,6 +342,7 @@ function statsHTML() {
     [cap ? Math.round(applied / cap * 100) + "%" : "-", `신청률 ${nf.format(applied)}/${nf.format(cap)}명`],
     [Math.round(freeTotal / 60) + "시간", "주중 공강 (장소 합계)"],
     [S.proposals.length + "건", "제안한 프로그램"],
+    ...(cancelled().length ? [[cancelled().length + "개", "폐강 (숨김)"]] : []),
   ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("")}</div>`;
 }
 
@@ -387,11 +414,11 @@ function dayView(days) {
 function pcard(p, { dim = false } = {}) {
   const c = catOf(p), st = state(p);
   const pct = p.capacity ? Math.min(100, Math.round(p.applied / p.capacity * 100)) : 0;
-  return `<button type="button" class="pcard cat-${c} s-${st} ${st === "gone" ? "gone" : ""} ${dim ? "dim" : ""}" data-open="${esc(p.id)}" ${S.ui.detail === p.id ? 'aria-current="true"' : ""}>
+  return `<button type="button" class="pcard cat-${c} s-${st} ${st === "gone" || st === "cancel" ? "gone" : ""} ${dim ? "dim" : ""}" data-open="${esc(p.id)}" ${S.ui.detail === p.id ? 'aria-current="true"' : ""}>
     <div class="tags">${chipState(p)}<span class="chip">${CATS[c].name}</span>${isNew(p) ? `<span class="chip" style="color:var(--brand)">신규</span>` : ""}</div>
     <h3>${esc(shortTitle(p.title))}</h3>
-    <div class="meta"><span>${esc(p.place || "장소 미정")}</span><span>${esc(p.instructor || "")}</span><span class="num">${won(p.fee)}</span>${p.capacity && st !== "gone" ? `<span class="num" style="font-weight:700;color:${seatInfo(p).level === "hot" ? "var(--hot)" : seatInfo(p).level === "full" ? "var(--muted)" : "var(--brand)"}">${seatInfo(p).text} · ${p.applied}/${p.capacity}명</span>` : ""}</div>
-    ${p.capacity && st !== "gone" ? `<div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>` : ""}
+    <div class="meta"><span>${esc(p.place || "장소 미정")}</span><span>${esc(p.instructor || "")}</span><span class="num">${won(p.fee)}</span>${p.capacity && st !== "gone" && st !== "cancel" ? `<span class="num" style="font-weight:700;color:${seatInfo(p).level === "hot" ? "var(--hot)" : seatInfo(p).level === "full" ? "var(--muted)" : "var(--brand)"}">${seatInfo(p).text} · ${p.applied}/${p.capacity}명</span>` : ""}</div>
+    ${p.capacity && st !== "gone" && st !== "cancel" ? `<div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>` : ""}
   </button>`;
 }
 function propCardSmall(p) {
@@ -433,8 +460,8 @@ function weekView(days) {
       const c = catOf(s.p), st = state(s.p);
       const dim = false;
       const si = seatInfo(s.p);
-      const tall = px(s.b) - px(s.a) >= 58 && s.n === 1 && st !== "gone" && si.left != null;
-      return `<button type="button" class="blk cat-${c} s-${st} ${st === "gone" ? "gone" : ""} ${dim ? "dim" : ""}" data-open="${esc(s.p.id)}" ${S.ui.detail === s.p.id ? 'aria-current="true"' : ""} style="${pos}" aria-label="${esc(shortTitle(s.p.title))}, ${d}요일 ${s.start}부터 ${s.end}까지, ${si.text}">
+      const tall = px(s.b) - px(s.a) >= 58 && s.n === 1 && st !== "gone" && st !== "cancel" && si.left != null;
+      return `<button type="button" class="blk cat-${c} s-${st} ${st === "gone" || st === "cancel" ? "gone" : ""} ${dim ? "dim" : ""}" data-open="${esc(s.p.id)}" ${S.ui.detail === s.p.id ? 'aria-current="true"' : ""} style="${pos}" aria-label="${esc(shortTitle(s.p.title))}, ${d}요일 ${s.start}부터 ${s.end}까지, ${si.text}">
         <span class="t">${esc(shortTitle(s.p.title))}</span><span class="s">${s.start}~${s.end} · ${esc(s.p.place || "")}</span>${tall ? `<span class="seat ${si.level}">${si.left === 0 ? "마감" : si.left + "자리"}</span>` : ""}</button>`;
     }).join("");
     if (d === today && nowMin > lo && nowMin < hi) html += `<div class="now-line" data-t="${hm(nowMin)}" style="top:${px(nowMin)}px" aria-hidden="true"></div>`;
@@ -446,25 +473,26 @@ function weekView(days) {
 
 /* ================= 프로그램 목록 ================= */
 function lrow(p) {
-  const c = catOf(p), si = seatInfo(p), gone = p._gone;
+  const c = catOf(p), si = seatInfo(p), gone = p._gone || isCancelled(p);
   return `<button type="button" class="lrow cat-${c} s-${state(p)} ${gone ? "gone" : ""}" data-open="${esc(p.id)}" ${S.ui.detail === p.id ? 'aria-current="true"' : ""}>
     <h3>${esc(shortTitle(p.title))}</h3>
-    <span class="left ${si.level}">${gone ? `<small>폐지</small>` : si.left == null ? `<small>-</small>` : si.left === 0 ? `<b>마감</b><small>${p.applied}/${p.capacity}명</small>` : `<b>${si.left}</b><small>자리 남음</small>`}</span>
+    <span class="left ${si.level}">${gone ? `<small>${isCancelled(p) ? "폐강" : "폐지"}</small>` : si.left == null ? `<small>-</small>` : si.left === 0 ? `<b>마감</b><small>${p.applied}/${p.capacity}명</small>` : `<b>${si.left}</b><small>자리 남음</small>`}</span>
     <span class="meta"><span>${esc(groupSlots(p.slots) || "시간 미정")}</span><span>${esc(p.place || "")}</span></span>
   </button>`;
 }
 function renderList() {
-  const items = filtered().sort((a, b) => (a._gone ? 1 : 0) - (b._gone ? 1 : 0) || a.title.localeCompare(b.title, "ko"));
+  const off = p => p._gone || isCancelled(p);
+  const items = filtered().sort((a, b) => (off(a) ? 1 : 0) - (off(b) ? 1 : 0) || a.title.localeCompare(b.title, "ko"));
   if (wide() && (!S.ui.detail || !items.some(p => p.id === S.ui.detail)) && items.length) S.ui.detail = items[0].id;
   let list = "";
   if (!items.length) list += `<div class="empty">조건에 맞는 프로그램이 없어요. 검색어나 장소를 바꿔 보세요.</div>`;
   Object.entries(CATS).forEach(([k, c]) => {
-    const g = items.filter(p => catOf(p) === k && !p._gone);
+    const g = items.filter(p => catOf(p) === k && !off(p));
     if (!g.length) return;
     list += `<h2 class="list-group-title"><span class="chip cat cat-${k}">${c.name}</span><span class="num">${g.length}개</span></h2><div class="list-rows">${g.map(lrow).join("")}</div>`;
   });
-  const gone = items.filter(p => p._gone);
-  if (gone.length) list += `<h2 class="list-group-title">최근 폐지 <span class="chip num">${gone.length}</span></h2><div class="list-rows">${gone.map(lrow).join("")}</div>`;
+  const gone = items.filter(off);
+  if (gone.length) list += `<h2 class="list-group-title">폐강·폐지 <span class="chip num">${gone.length}</span></h2><div class="list-rows">${gone.map(lrow).join("")}</div>`;
   const dp = S.ui.detail ? active().concat(S.removed).find(x => x.id === S.ui.detail) : null;
   $("#view-list").innerHTML = filtersHTML({ program: false }) +
     `<div class="split"><div class="list-col" aria-label="강좌 목록">${list}</div><aside class="detail-pane" aria-label="강좌 상세" aria-live="polite">${dp ? detailHTML(dp) : `<div class="detail-empty">왼쪽에서 강좌를 고르면<br>여기에 자세히 보여요.</div>`}</aside></div>`;
@@ -629,7 +657,7 @@ function detailHTML(p, { closable = false } = {}) {
       <p class="when">${esc(groupSlots(p.slots) || "시간 정보 없음")}</p>
     </header>
     <div class="dbody">
-      ${p._gone ? `<div class="seats full"><div></div><div><h3>폐지된 강좌</h3><p>${esc(p.removed_on || "")}에 연수구청 목록에서 사라졌어요.</p></div></div>` : si.left == null ? "" : `
+      ${p._gone ? `<div class="seats full"><div></div><div><h3>폐지된 강좌</h3><p>${esc(p.removed_on || "")}에 연수구청 목록에서 사라졌어요.</p></div></div>` : isCancelled(p) ? `<div class="seats full"><div></div><div><h3>폐강된 강좌</h3><p>${S.marks[p.id]?.cancelled ? "관리자가 폐강으로 표시했어요. 이 시간은 공강으로 계산돼요." : "연수구청 사이트에 폐강으로 나와 있어요."}</p></div></div>` : si.left == null ? "" : `
       <div class="seats ${si.level}">
         <div class="ring" role="img" aria-label="정원 ${p.capacity}명 중 ${p.applied}명 신청, ${si.text}">
           <svg viewBox="0 0 92 92"><circle class="track" cx="46" cy="46" r="${R}"/><circle class="val" cx="46" cy="46" r="${R}" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - pct)}"/></svg>
@@ -651,6 +679,7 @@ function detailHTML(p, { closable = false } = {}) {
       </div>
       ${p.description ? `<section class="dsec"><h4>강좌 소개</h4><p class="desc">${esc(p.description)}</p></section>` : ""}
       <div class="dacts">
+        ${!p._gone && !/폐강/.test(`${p.status || ""} ${p.title || ""}`) ? `<button class="btn btn-ghost" type="button" data-cancel="${esc(p.id)}">${S.marks[p.id]?.cancelled ? "폐강 표시 취소" : "폐강으로 표시"}</button>` : ""}
         ${S.ui.tab !== "tt" ? `<button class="btn btn-ghost" type="button" data-showprog="${esc(p.id)}">${svg("cal")}시간표에서 보기</button>` : ""}
         <a class="btn btn-dark" href="${esc(p.url)}" target="_blank" rel="noopener">연수구청에서 보기${svg("ext")}</a>
       </div>
@@ -837,6 +866,8 @@ document.addEventListener("click", e => {
     if (p && confirm(`"${p.title}" 제안을 삭제할까요? 되돌릴 수 없어요.`)) store.remove(p.id).then(() => toast("제안을 삭제했어요"));
     return;
   }
+  const cn = t.closest("[data-cancel]");
+  if (cn) return toggleCancel(cn.dataset.cancel);
   const sp = t.closest("[data-showprog]");
   if (sp) { S.ui.program = sp.dataset.showprog; S.ui.detail = ""; closeDetail(); closeSheet(); return go("tt"); }
   const ts = t.closest("[data-theme-set]");
@@ -866,6 +897,7 @@ document.addEventListener("change", e => {
   const id = e.target.id;
   if (id === "fPlace") { S.ui.place = e.target.value; render(); }
   if (id === "fStatus") { S.ui.status = e.target.value; render(); }
+  if (id === "fGone") { S.ui.gone = e.target.checked; ls.set("showGone", S.ui.gone); render(); }
   if (id === "fProgram") {
     S.ui.program = e.target.value;
     const p = active().find(x => x.id === S.ui.program);
@@ -919,6 +951,7 @@ onAuthStateChanged(auth, async user => {
   $("#hello").textContent = (h < 11 ? "좋은 아침이에요" : h < 18 ? "안녕하세요" : "오늘도 수고 많으셨어요") + ", 관리자님";
   await loadData();
   subscribeProposals();
+  subscribeMarks();
   go(location.hash.slice(1) || "tt", { push: false });
 });
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
