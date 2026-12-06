@@ -135,6 +135,28 @@ def list_period_end(txt):
         return None
 
 
+def collect_list_for(team_idx, keep_days, dong_name=""):
+    """한 동의 목록을 최신부터 넘기며, 교육이 keep_days 안에 끝났거나 진행/예정인 강좌를 모은다"""
+    cutoff = now_kst() - timedelta(days=keep_days)
+    found, old_streak = {}, 0
+    for page in range(1, MAX_PAGES + 1):
+        html = get(BASE, {"team_idx": team_idx, "gotopage": page})
+        _, items = parse_list(html)
+        if not items:
+            break
+        has_recent = False
+        for it in items:
+            end = list_period_end(it["list_text"])
+            if end is None or end >= cutoff:
+                has_recent = True
+                it["dong"] = dong_name
+                found[it["id"]] = it
+        old_streak = 0 if has_recent else old_streak + 1
+        if old_streak >= STOP_AFTER_OLD_PAGES:
+            break
+    return list(found.values())
+
+
 def collect_list():
     first_html = get(BASE, {"team_idx": TEAM_IDX})
     os.makedirs(DEBUG, exist_ok=True)
@@ -436,5 +458,62 @@ def main():
     print(f"완료: {len(programs)}개, 변경 {len(changes)}건")
 
 
+ALL_KEEP_DAYS = 200   # 전체 동 분석: 최근 약 2기수
+COMPACT = ["id", "dong", "title", "status", "target", "term", "fee", "applied", "capacity", "counts",
+           "apply_start", "apply_end", "edu_start", "edu_end", "slots", "sessions", "place", "limit_method"]
+
+
+def dong_options():
+    soup = BeautifulSoup(get(BASE, {"team_idx": TEAM_IDX}), "html.parser")
+    for sel in soup.find_all("select"):
+        if sel.get("name") == "team_idx":
+            return [(o.get("value"), clean(o.get_text())) for o in sel.find_all("option") if o.get("value")]
+    return []
+
+
+def main_all():
+    """연수구 전체 동의 최근 강좌를 모아 data/all/programs.json 으로 저장 (대시보드 분석용)"""
+    global DELAY
+    DELAY = 0.9
+    started = now_kst()
+    today = started.date().isoformat()
+    path = os.path.join(DATA, "all", "programs.json")
+    prev = {p["id"]: p for p in load_json(path, {"programs": []}).get("programs", [])}
+    dongs = dong_options()
+    if not dongs:
+        raise SystemExit("동 목록을 찾지 못했어요")
+    out, fetched, reused = [], 0, 0
+    for val, name in dongs:
+        items = collect_list_for(val, ALL_KEEP_DAYS, name)
+        print(f"{name}: {len(items)}개")
+        for it in items:
+            old = prev.get(it["id"])
+            # 이미 끝난 강좌는 다시 받지 않는다
+            if old and old.get("edu_end") and old["edu_end"] < today and old.get("capacity"):
+                out.append(dict(old, dong=name)); reused += 1
+                continue
+            try:
+                p, _ = parse_detail(it)
+            except Exception as e:
+                print(f"  상세 실패 {it['id']}: {e}", file=sys.stderr)
+                if old:
+                    out.append(old)
+                continue
+            p["dong"] = name
+            out.append({k: p.get(k) for k in COMPACT})
+            fetched += 1
+    save_json(path, {
+        "updated_at": started.isoformat(timespec="seconds"),
+        "keep_days": ALL_KEEP_DAYS,
+        "dongs": [n for _, n in dongs],
+        "count": len(out),
+        "programs": out,
+    })
+    print(f"완료: {len(out)}개 (새로 받음 {fetched}, 재사용 {reused})")
+
+
 if __name__ == "__main__":
-    main()
+    if "--all" in sys.argv:
+        main_all()
+    else:
+        main()

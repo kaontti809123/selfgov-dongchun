@@ -217,7 +217,7 @@ async function toggleCancel(id) {
     if (S.marksMode === "local") { S.marks[id] = val; ls.set("marks", S.marks); }
     else await setDoc(doc(db, "marks", id), val);
     if (on && !S.ui.gone) S.ui.detail = "";
-    closeDetail(); render();
+    closeDetail(); keepScroll(render);
     toast(on ? "폐강으로 표시했어요" : "폐강 표시를 취소했어요");
   } catch { toast("저장하지 못했어요. 다시 시도해 주세요"); }
 }
@@ -368,7 +368,7 @@ function renderTT() {
     <div class="legend" aria-label="색 안내"><span class="lg"><i style="background:color-mix(in srgb,var(--brand) 10%,transparent);border-color:color-mix(in srgb,var(--brand) 30%,transparent)"></i>운영 중</span><span class="lg"><i style="background:color-mix(in srgb,var(--sub) 10%,transparent);border-color:color-mix(in srgb,var(--sub) 30%,transparent)"></i>신청 마감</span><span class="lg"><i style="background:color-mix(in srgb,var(--lime) 35%,transparent);border-color:var(--accent-line);border-style:dashed"></i>제안</span></div>
   </div>`;
   const body = mode === "day" ? dayView(days) : weekView(days);
-  const dp = wide() && S.ui.detail ? active().concat(S.removed).find(x => x.id === S.ui.detail) : null;
+  const dp = wide() && S.ui.detail ? allProgs().find(x => x.id === S.ui.detail) : null;
   html += dp ? `<div class="split tt-split"><div style="min-width:0">${body}</div><aside class="detail-pane" aria-label="강좌 상세">${detailHTML(dp, { closable: true })}</aside></div>` : body;
   $("#view-tt").innerHTML = html;
 }
@@ -493,7 +493,7 @@ function renderList() {
   });
   const gone = items.filter(off);
   if (gone.length) list += `<h2 class="list-group-title">폐강·폐지 <span class="chip num">${gone.length}</span></h2><div class="list-rows">${gone.map(lrow).join("")}</div>`;
-  const dp = S.ui.detail ? active().concat(S.removed).find(x => x.id === S.ui.detail) : null;
+  const dp = S.ui.detail ? allProgs().find(x => x.id === S.ui.detail) : null;
   $("#view-list").innerHTML = filtersHTML({ program: false }) +
     `<div class="split"><div class="list-col" aria-label="강좌 목록">${list}</div><aside class="detail-pane" aria-label="강좌 상세" aria-live="polite">${dp ? detailHTML(dp) : `<div class="detail-empty">왼쪽에서 강좌를 고르면<br>여기에 자세히 보여요.</div>`}</aside></div>`;
 }
@@ -687,14 +687,36 @@ function detailHTML(p, { closable = false } = {}) {
   </article>`;
 }
 
+const allProgs = () => S.programs.concat(S.removed);
+/** 다시 그려도 스크롤 위치(창, 목록, 시간표 격자)를 그대로 둔다 */
+function keepScroll(fn) {
+  const sel = [".list-col", ".tt-wrap", ".detail-pane"];
+  const saved = sel.map(q => { const el = document.querySelector(q); return el ? [el.scrollTop, el.scrollLeft] : null; });
+  const wy = window.scrollY;
+  fn();
+  sel.forEach((q, i) => { const el = document.querySelector(q); if (el && saved[i]) { el.scrollTop = saved[i][0]; el.scrollLeft = saved[i][1]; } });
+  window.scrollTo({ top: wy });
+}
+function markCurrent(id) {
+  document.querySelectorAll("[data-open]").forEach(el => {
+    if (el.dataset.open === id) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current");
+  });
+}
 function openDetail(id) {
-  const p = active().concat(S.removed).find(x => x.id === id);
+  const p = allProgs().find(x => x.id === id);
   if (!p) return;
   S.ui.detail = id;
   if (wide()) {
-    if (S.ui.tab === "tt") return renderTT();
-    if (S.ui.tab !== "list") return go("list");
-    return renderList();
+    if (S.ui.tab !== "tt" && S.ui.tab !== "list") return go("list");
+    const pane = document.querySelector(`#view-${S.ui.tab} .detail-pane`);
+    if (pane) {
+      // 상세 패널만 바꾸고 목록은 그대로
+      pane.innerHTML = detailHTML(p, { closable: S.ui.tab === "tt" });
+      pane.scrollTop = 0;
+      markCurrent(id);
+      return;
+    }
+    return keepScroll(() => (S.ui.tab === "tt" ? renderTT() : renderList()));
   }
   // 휴대폰·태블릿: 전체 화면 상세 페이지
   lastFocus = document.activeElement;
@@ -715,7 +737,7 @@ function closeDetail({ fromPop = false } = {}) {
     lastFocus?.focus?.({ preventScroll: true });
     return true;
   }
-  if (wide() && S.ui.detail && S.ui.tab === "tt") { S.ui.detail = ""; renderTT(); return true; }
+  if (wide() && S.ui.detail && S.ui.tab === "tt") { S.ui.detail = ""; keepScroll(renderTT); return true; }
   return false;
 }
 

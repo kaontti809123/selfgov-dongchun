@@ -38,5 +38,6 @@ jobs:
             echo "변경 없음"
           else
             git commit -m "데이터 동기화 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+            git pull --rebase origin main
             git push
           fi
