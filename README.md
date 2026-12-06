@@ -12,6 +12,8 @@
 | `data/programs.json` | 현재 강좌 데이터 |
 | `data/removed.json` | 최근 120일 안에 사라진(폐지) 강좌 |
 | `data/changes.json` | 날짜별 신규·변경·폐지 기록 |
+| `.github/workflows/analyze.yml` | 매주 월요일 새벽 연수구 15개 동 강좌 수집 (대시보드용) |
+| `data/all/programs.json` | 연수구 전체 동 최근 약 2기수 강좌 (대시보드 분석용) |
 
 ## 바로 다시 수집하기
 GitHub 저장소 → **Actions** 탭 → **동춘1동 강좌 동기화** → **Run workflow**

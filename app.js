@@ -39,6 +39,7 @@ const CATS = {
 const TABS = [
   { id: "tt", name: "시간표", icon: '<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 13.5h3M13.5 13.5h3M7.5 17h3"/>' },
   { id: "list", name: "프로그램", icon: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>' },
+  { id: "dash", name: "대시보드", icon: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>' },
   { id: "propose", name: "공강 제안", icon: '<path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.7V16h6v-.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z"/>' },
   { id: "log", name: "변경 기록", icon: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3.5 2"/>' },
   { id: "settings", name: "설정", icon: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>' },
@@ -308,7 +309,7 @@ function go(tab, { push = true } = {}) {
   window.scrollTo({ top: 0 });
 }
 function render() {
-  ({ tt: renderTT, list: renderList, propose: renderPropose, log: renderLog, settings: renderSettings })[S.ui.tab]();
+  ({ tt: renderTT, list: renderList, dash: renderDash, propose: renderPropose, log: renderLog, settings: renderSettings })[S.ui.tab]();
 }
 function rerenderSoft() {
   renderTabs();
@@ -496,6 +497,165 @@ function renderList() {
   const dp = S.ui.detail ? allProgs().find(x => x.id === S.ui.detail) : null;
   $("#view-list").innerHTML = filtersHTML({ program: false }) +
     `<div class="split"><div class="list-col" aria-label="강좌 목록">${list}</div><aside class="detail-pane" aria-label="강좌 상세" aria-live="polite">${dp ? detailHTML(dp) : `<div class="detail-empty">왼쪽에서 강좌를 고르면<br>여기에 자세히 보여요.</div>`}</aside></div>`;
+}
+
+/* ================= 대시보드 (연수구 전체 동 분석) ================= */
+const D = { data: null, loading: false, term: "", target: "" };
+async function loadAll() {
+  if (D.data || D.loading) return;
+  D.loading = true;
+  try { const r = await fetch("data/all/programs.json?t=" + Date.now(), { cache: "no-store" }); D.data = r.ok ? await r.json() : { programs: [] }; }
+  catch { D.data = { programs: [] }; }
+  D.loading = false;
+  if (S.ui.tab === "dash") renderDash();
+}
+const coreName = t => String(t || "").replace(/\((성인|어린이|청소년|어르신|성인-여성|성인-남성)\)$/, "")
+  .replace(/[〔\[(（【][^〕\])）】]*[〕\])）】]/g, " ")
+  .replace(/\b[A-Z]\b|[0-9]+기|초급|중급|고급|심화|입문|기초|저녁반|오전반|오후반|야간|취미반|자유반|반$/g, " ")
+  .replace(/(옥련|선학|연수|청학|동춘|송도)\s?[0-9]?동/g, " ")
+  .replace(/[-–·,]/g, " ").replace(/\s+/g, " ").trim();
+/** 교육대상(일반이 대부분)을 강좌 이름·시간으로 보정한 신청층 */
+function segment(p) {
+  const t = `${p.title || ""}`;
+  if (p.target === "어린이" || /어린이|초등|유아|키즈|아동/.test(t)) return "어린이";
+  if (p.target === "청소년" || /청소년|중학생|고등학생/.test(t)) return "청소년";
+  if (p.target === "어르신" || /어르신|시니어|실버|6[05]세\s*이상|7[05]세\s*이상|5[05]세\s*이상/.test(t)) return "어르신·시니어";
+  if (/부모|엄마|아빠|육아|가족/.test(t)) return "부모·가족";
+  if (/직장인|야간|저녁/.test(t) || (p.slots?.length && toMin(p.slots[0].start) >= 18 * 60)) return "직장인·저녁";
+  if (/여성/.test(t)) return "성인 여성";
+  if (/남성/.test(t)) return "성인 남성";
+  return "성인 (낮)";
+}
+const partOfDay = slots => { if (!slots?.length) return null; const m = toMin(slots[0].start); return m < 12 * 60 ? "오전" : m < 18 * 60 ? "오후" : "저녁"; };
+const feeBand = f => f == null ? null : f === 0 ? "무료" : f < 30000 ? "3만원 미만" : f < 50000 ? "3~5만원" : f < 70000 ? "5~7만원" : "7만원 이상";
+const pctTxt = v => Math.round(v * 100) + "%";
+function agg(rows, keyFn, order) {
+  const m = new Map();
+  rows.forEach(p => { const k = keyFn(p); if (k == null || k === "") return; const o = m.get(k) || { k, n: 0, ap: 0, cap: 0, full: 0 }; o.n++; o.ap += p.applied; o.cap += p.capacity; if (p.applied >= p.capacity) o.full++; m.set(k, o); });
+  let arr = [...m.values()].map(o => ({ ...o, rate: o.cap ? o.ap / o.cap : 0 }));
+  if (order) arr.sort((a, b) => order.indexOf(a.k) - order.indexOf(b.k)); else arr.sort((a, b) => b.rate - a.rate || b.ap - a.ap);
+  return arr;
+}
+/** 가로 막대: 한 가지 색(로열), 강조 행만 진하게. 숫자는 글자로 함께 보여 표 역할도 한다 */
+function hbars(rows, { label = r => r.k, value = r => r.rate, valueTxt = r => pctTxt(r.rate), sub = r => `${r.n}개 강좌 · 신청 ${nf.format(r.ap)}명`, hl = () => false, max = 1 } = {}) {
+  return `<div class="hbars" role="table">${rows.map(r => {
+    const v = Math.max(0, Math.min(1, value(r) / max));
+    return `<div class="hbar ${hl(r) ? "hl" : ""}" role="row" title="${esc(label(r))}: ${esc(valueTxt(r))} · ${esc(sub(r))}">
+      <span class="hb-l" role="cell">${esc(label(r))}</span>
+      <span class="hb-t" role="cell" aria-hidden="true"><i style="width:${(v * 100).toFixed(1)}%"></i></span>
+      <span class="hb-v num" role="cell"><b>${esc(valueTxt(r))}</b><small>${esc(sub(r))}</small></span>
+    </div>`;
+  }).join("")}</div>`;
+}
+function renderDash() {
+  const v = $("#view-dash");
+  if (!D.data) { v.innerHTML = `<div class="empty">연수구 전체 동 데이터를 불러오는 중…</div>`; loadAll(); return; }
+  const all = (D.data.programs || []).filter(p => p.capacity > 0 && !/폐강/.test(`${p.status} ${p.title}`));
+  if (!all.length) { v.innerHTML = `<div class="empty">아직 전체 동 분석 데이터가 없어요. 매주 월요일 새벽에 자동으로 모아요.</div>`; return; }
+  const terms = [...new Set(all.map(p => p.term).filter(Boolean))].sort().reverse();
+  const targets = ["성인 (낮)", "직장인·저녁", "어르신·시니어", "어린이", "청소년", "부모·가족", "성인 여성", "성인 남성"].filter(k => all.some(p => segment(p) === k));
+  const rows = all.filter(p => (!D.term || p.term === D.term) && (!D.target || segment(p) === D.target));
+  const HOME = "동춘1동";
+  const home = rows.filter(p => p.dong === HOME);
+  const ap = rows.reduce((a, p) => a + p.applied, 0), cap = rows.reduce((a, p) => a + p.capacity, 0);
+  const hap = home.reduce((a, p) => a + p.applied, 0), hcap = home.reduce((a, p) => a + p.capacity, 0);
+  const fullN = rows.filter(p => p.applied >= p.capacity).length;
+  const upd = D.data.updated_at ? new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric" }).format(new Date(D.data.updated_at)) : "";
+
+  // 인기 프로그램 (신청률 → 신청인원)
+  // 같은 동·같은 강좌가 여러 기수에 걸쳐 있으면 하나로 묶는다
+  const tg = new Map();
+  rows.forEach(p => {
+    const k = p.dong + "|" + (coreName(p.title) || p.title);
+    const o = tg.get(k) || { p, terms: 0, ap: 0, cap: 0 };
+    o.terms++; o.ap += p.applied; o.cap += p.capacity;
+    if ((p.term || "") > (o.p.term || "")) o.p = p;
+    tg.set(k, o);
+  });
+  const top = [...tg.values()].map(o => ({ ...o, rate: o.ap / o.cap }))
+    .sort((a, b) => b.rate - a.rate || b.ap - a.ap).slice(0, 10);
+  const byCat = agg(rows, p => CATS[catOf(p)].name);
+  const byTarget = agg(rows, segment);
+  const byPart = agg(rows, p => partOfDay(p.slots), ["오전", "오후", "저녁"]);
+  const byDay = agg(rows.flatMap(p => (p.slots || []).filter((s, i, a) => a.findIndex(x => x.day === s.day) === i).map(s => ({ ...p, _d: s.day }))), p => p._d, DAYS);
+  const byFee = agg(rows, p => feeBand(p.fee), ["무료", "3만원 미만", "3~5만원", "5~7만원", "7만원 이상"]);
+  const byDong = agg(rows, p => p.dong);
+  // 분야별 주 대상
+  const catTarget = byCat.map(c => {
+    const t = agg(rows.filter(p => CATS[catOf(p)].name === c.k), segment).sort((a, b) => b.ap - a.ap);
+    return { cat: c.k, t };
+  });
+  // 동춘1동에 없는 인기 프로그램
+  const homeCores = new Set(S.programs.concat(home).map(p => coreName(p.title)).filter(Boolean));
+  const homeWords = [...homeCores].join(" ");
+  const ideas = agg(rows.filter(p => p.dong !== HOME), p => coreName(p.title) || null)
+    .filter(g => g.k.length >= 2 && !homeCores.has(g.k) && !g.k.split(" ").some(w => w.length >= 2 && homeWords.includes(w)) && g.cap >= 10)
+    .map(g => ({ ...g, dongs: new Set(rows.filter(p => coreName(p.title) === g.k).map(p => p.dong)).size, sample: rows.find(p => coreName(p.title) === g.k) }))
+    .sort((a, b) => b.rate - a.rate || b.dongs - a.dongs || b.ap - a.ap).slice(0, 8);
+
+  const opt = (arr, cur, all) => `<option value="">${all}</option>` + arr.map(x => `<option ${cur === x ? "selected" : ""}>${esc(x)}</option>`).join("");
+  v.innerHTML = `
+    <div class="filters dash-filters" role="group" aria-label="분석 조건">
+      <div class="sel"><label class="sr" for="dTerm">기수</label><select id="dTerm" autocomplete="off">${opt(terms, D.term, "최근 기수 전체")}</select></div>
+      <div class="sel"><label class="sr" for="dTarget">신청층</label><select id="dTarget" autocomplete="off">${opt(targets, D.target, "모든 신청층")}</select></div>
+      <p class="dash-note">연수구 ${D.data.dongs?.length || 15}개 동 · 최근 약 2기수 · ${esc(upd)} 기준 · 폐강 제외</p>
+    </div>
+    <div class="stats-box">
+      ${[[nf.format(rows.length) + "개", "분석한 강좌"], [pctTxt(cap ? ap / cap : 0), `연수구 평균 신청률`], [pctTxt(hcap ? hap / hcap : 0), `동춘1동 평균 신청률`], [pctTxt(rows.length ? fullN / rows.length : 0), `정원이 다 찬 강좌 비율`], [nf.format(ap) + "명", "총 신청 인원"]]
+        .map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("")}
+    </div>
+
+    <div class="dash-grid">
+      <section class="panel span2" aria-labelledby="h-top">
+        <h2 id="h-top">인기 프로그램 TOP 10 <small>신청률 높은 순 · 같으면 신청 인원 많은 순 · 정원보다 많이 받은 강좌는 100%를 넘어요</small></h2>
+        <div class="rows">${top.map(({ p, terms, ap: a, cap: c, rate }, i) => `<div class="rank-row ${p.dong === HOME ? "hl" : ""}">
+          <span class="rk num">${i + 1}</span>
+          <span class="rn"><b>${esc(shortTitle(p.title))}</b><small>${esc(p.dong)} · ${esc(segment(p))} · ${esc(groupSlots(p.slots) || "")} · ${won(p.fee)}${terms > 1 ? ` · ${terms}개 기수 합산` : ""}</small></span>
+          <span class="rv num"><b>${pctTxt(rate)}</b><small>${nf.format(a)}/${nf.format(c)}명</small></span>
+        </div>`).join("")}</div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-cat">
+        <h2 id="h-cat">분야별 인기 <small>평균 신청률</small></h2>
+        ${hbars(byCat)}
+      </section>
+
+      <section class="panel" aria-labelledby="h-target">
+        <h2 id="h-target">신청층별 비중 <small>교육대상 + 강좌 이름·시간으로 나눈 신청 인원</small></h2>
+        ${hbars(byTarget.slice().sort((a, b) => b.ap - a.ap), { value: r => r.ap, max: Math.max(...byTarget.map(r => r.ap)), valueTxt: r => pctTxt(ap ? r.ap / ap : 0), sub: r => `${nf.format(r.ap)}명 · 평균 신청률 ${pctTxt(r.rate)}` })}
+      </section>
+
+      <section class="panel" aria-labelledby="h-ct">
+        <h2 id="h-ct">분야별 주 신청 대상 <small>신청 인원이 가장 많은 대상</small></h2>
+        <div class="rows">${catTarget.map(({ cat, t }) => `<div class="mini-row"><span class="mr-l">${esc(cat)}</span><span class="mr-v">${t.slice(0, 3).map((x, i) => `<span class="${i ? "" : "lead"}">${esc(x.k)} <small class="num">${pctTxt(x.ap / Math.max(1, t.reduce((a, y) => a + y.ap, 0)))}</small></span>`).join("")}</span></div>`).join("")}</div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-time">
+        <h2 id="h-time">시간대·요일별 신청률</h2>
+        ${hbars(byPart)}
+        <div style="height:12px"></div>
+        ${hbars(byDay, { sub: r => `${r.n}개 강좌` })}
+      </section>
+
+      <section class="panel" aria-labelledby="h-fee">
+        <h2 id="h-fee">수강료별 신청률</h2>
+        ${hbars(byFee)}
+      </section>
+
+      <section class="panel" aria-labelledby="h-dong">
+        <h2 id="h-dong">동별 평균 신청률 <small>동춘1동 강조</small></h2>
+        ${hbars(byDong, { hl: r => r.k === HOME, sub: r => `${r.n}개 강좌${r.n < 10 ? " (표본 적음)" : ""}` })}
+      </section>
+
+      <section class="panel span2" aria-labelledby="h-idea">
+        <h2 id="h-idea">동춘1동에 없는 인기 프로그램 <small>다른 동에서 신청률이 높은 강좌 · 공강 제안에 바로 쓸 수 있어요</small></h2>
+        ${ideas.length ? `<div class="rows">${ideas.map(g => `<div class="rank-row">
+          <span class="rn"><b>${esc(g.k)}</b><small>${g.dongs}개 동에서 운영 · ${esc(CATS[catOf(g.sample)].name)} · ${esc(segment(g.sample))} · 예: ${esc(g.sample.dong)} ${esc(groupSlots(g.sample.slots) || "")} ${won(g.sample.fee)}</small></span>
+          <span class="rv num"><b>${pctTxt(g.rate)}</b><small>${nf.format(g.ap)}/${nf.format(g.cap)}명</small></span>
+          <button class="btn btn-ghost" type="button" data-idea="${esc(JSON.stringify({ title: g.k, category: catOf(g.sample), target: g.sample.target || "일반", fee: g.sample.fee ?? "", capacity: g.sample.capacity || "", reason: `연수구 ${g.dongs}개 동에서 운영, 평균 신청률 ${pctTxt(g.rate)} (${g.ap}/${g.cap}명)` }))}">제안</button>
+        </div>`).join("")}</div>` : `<p class="dash-note">지금 조건에서는 찾지 못했어요.</p>`}
+      </section>
+    </div>`;
 }
 
 /* ================= 공강 제안 ================= */
@@ -888,6 +1048,8 @@ document.addEventListener("click", e => {
     if (p && confirm(`"${p.title}" 제안을 삭제할까요? 되돌릴 수 없어요.`)) store.remove(p.id).then(() => toast("제안을 삭제했어요"));
     return;
   }
+  const idea = t.closest("[data-idea]");
+  if (idea) { try { return openPropForm(JSON.parse(idea.dataset.idea)); } catch { return; } }
   const cn = t.closest("[data-cancel]");
   if (cn) return toggleCancel(cn.dataset.cancel);
   const sp = t.closest("[data-showprog]");
@@ -919,6 +1081,8 @@ document.addEventListener("change", e => {
   const id = e.target.id;
   if (id === "fPlace") { S.ui.place = e.target.value; render(); }
   if (id === "fStatus") { S.ui.status = e.target.value; render(); }
+  if (id === "dTerm") { D.term = e.target.value; renderDash(); }
+  if (id === "dTarget") { D.target = e.target.value; renderDash(); }
   if (id === "fGone") { S.ui.gone = e.target.checked; ls.set("showGone", S.ui.gone); render(); }
   if (id === "fProgram") {
     S.ui.program = e.target.value;
