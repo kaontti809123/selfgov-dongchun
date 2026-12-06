@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "data/debug/list_page1.html"
+        ],
+        "createdAt": "2026-12-06T15:20:29.444Z",
+        "reason": "Claude decided: scraper/scrape.py saves this raw copy of the external Yeonsu-gu site page as a parsing fixture; it is not this project's UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "data/debug/list_page1.html"
+        ],
+        "createdAt": "2026-12-06T15:20:29.460Z",
+        "reason": "Claude decided: scraper/scrape.py saves this raw copy of the external Yeonsu-gu site page as a parsing fixture; it is not this project's UI"
+      }
+    ]
+  }
+}
