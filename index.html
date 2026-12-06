@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>동춘1동 프로그램 시간표</title>
+<meta name="theme-color" content="#1f3a5f">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#1d2433; --sub:#5b6474; --line:#e4e7ec; --bg:#f6f7f9; --card:#fff;
+    --navy:#1f3a5f; --accent:#e8743b;
+    --open:#2f7d5b; --open-bg:#e6f4ec;
+    --full:#b4532a; --full-bg:#fbede6;
+    --closed:#5b6474; --closed-bg:#eceef2;
+    --gone:#a0a7b4;
+    --hour:56px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+  header{background:var(--navy);color:#fff;padding:18px 20px 0;padding-top:calc(18px + env(safe-area-inset-top))}
+  header h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.3px}
+  header .meta{margin-top:4px;font-size:13px;opacity:.75}
+  nav{display:flex;gap:4px;margin-top:14px}
+  nav button{flex:0 0 auto;background:none;border:0;color:#fff;opacity:.65;font:inherit;font-weight:600;padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer}
+  nav button.on{opacity:1;border-bottom-color:var(--accent)}
+  main{padding:16px;max-width:1280px;margin:0 auto}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .toolbar select,.toolbar input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:0}
+  .toolbar input{flex:1 1 180px}
+  .chk{white-space:nowrap;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--sub)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .stat b{display:block;font-size:22px;font-weight:700}
+  .stat span{font-size:12px;color:var(--sub)}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--sub);margin:0 0 10px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+
+  /* 시간표 */
+  .tt-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:auto;-webkit-overflow-scrolling:touch}
+  .tt{display:grid;min-width:760px;position:relative}
+  .tt .hd{position:sticky;top:0;z-index:3;background:#fafbfc;border-bottom:1px solid var(--line);padding:10px 4px;text-align:center;font-weight:700;font-size:14px}
+  .tt .hd.today{color:var(--accent)}
+  .tt .times{position:sticky;left:0;z-index:2;background:#fafbfc;border-right:1px solid var(--line)}
+  .tt .times div{height:var(--hour);font-size:11px;color:var(--sub);text-align:right;padding:2px 6px 0 0}
+  .tt .col{position:relative;border-right:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% var(--hour)}
+  .tt .col:last-child{border-right:0}
+  .blk{position:absolute;border-radius:8px;padding:5px 6px;font-size:12px;line-height:1.3;overflow:hidden;cursor:pointer;border-left:4px solid;transition:transform .1s}
+  .blk:hover{transform:scale(1.02);z-index:5}
+  .blk .t{font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .blk .s{color:var(--sub);font-size:11px;margin-top:2px}
+  .blk.open{background:var(--open-bg);border-color:var(--open)}
+  .blk.full{background:var(--full-bg);border-color:var(--full)}
+  .blk.closed{background:var(--closed-bg);border-color:var(--closed)}
+  .blk.gone{background:repeating-linear-gradient(45deg,#f4f5f7,#f4f5f7 6px,#eceef1 6px,#eceef1 12px);border-color:var(--gone);color:var(--gone)}
+  .blk.gone .t{text-decoration:line-through}
+  .nosched{margin-top:14px}
+  .nosched h3{font-size:14px;margin:0 0 8px;color:var(--sub)}
+
+  /* 목록 */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}
+  .card h3{margin:0 0 6px;font-size:16px;line-height:1.35}
+  .row{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:4px;gap:8px}
+  .row b{color:var(--ink);font-weight:600;text-align:right}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;margin-right:4px}
+  .badge.open{background:var(--open-bg);color:var(--open)}
+  .badge.full{background:var(--full-bg);color:var(--full)}
+  .badge.closed{background:var(--closed-bg);color:var(--closed)}
+  .badge.new{background:#fff1e0;color:#b45309}
+  .badge.gone{background:#eceef2;color:var(--gone)}
+  .bar{height:6px;background:#eef0f3;border-radius:99px;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--navy);border-radius:99px}
+
+  /* 변경기록 */
+  .log{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px}
+  .log .day{padding:12px 0;border-bottom:1px solid var(--line)}
+  .log .day:last-child{border-bottom:0}
+  .log .day h4{margin:0 0 6px;font-size:14px}
+  .log li{font-size:14px;margin:4px 0;color:var(--sub)}
+  .log li b{color:var(--ink)}
+
+  /* 상세 */
+  .sheet-bg{position:fixed;inset:0;background:rgba(15,20,30,.4);display:none;z-index:20}
+  .sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));z-index:21;transform:translateY(100%);transition:transform .22s}
+  .sheet.on{transform:none}
+  @media(min-width:800px){.sheet{left:auto;right:16px;bottom:16px;top:16px;width:440px;max-height:none;border-radius:18px;transform:translateX(120%)}}
+  .sheet h2{margin:4px 0 12px;font-size:19px;line-height:1.35}
+  .sheet .x{float:right;border:0;background:#f0f2f5;border-radius:99px;width:34px;height:34px;font-size:18px;cursor:pointer}
+  .sheet dl{display:grid;grid-template-columns:96px 1fr;gap:8px 12px;margin:0;font-size:14px}
+  .sheet dt{color:var(--sub)}
+  .sheet dd{margin:0}
+  .sheet .desc{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12px;font-size:14px;line-height:1.6;margin-top:14px}
+  .sheet a.src{display:block;text-align:center;margin-top:16px;padding:12px;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600}
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:40px 20px;text-align:center;color:var(--sub);line-height:1.7}
+  @media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)} main{padding:12px} .tt{min-width:600px} .toolbar select{flex:1 1 40%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>동춘1동 주민자치 프로그램 시간표</h1>
+  <div class="meta" id="meta">불러오는 중…</div>
+  <nav>
+    <button data-tab="tt" class="on">시간표</button>
+    <button data-tab="list">프로그램 목록</button>
+    <button data-tab="log">변경 기록</button>
+  </nav>
+</header>
+<main>
+  <div class="stats" id="stats"></div>
+  <div class="toolbar">
+    <select id="fPlace"><option value="">모든 장소</option></select>
+    <select id="fStatus">
+      <option value="">모든 상태</option><option value="open">접수중</option><option value="full">정원 마감</option><option value="closed">신청 마감·종료</option>
+    </select>
+    <input id="fq" type="search" placeholder="프로그램·강사 검색">
+    <label class="chk"><input type="checkbox" id="fGone" checked> 폐지 강좌 표시</label>
+  </div>
+  <section id="tab-tt"></section>
+  <section id="tab-list" hidden></section>
+  <section id="tab-log" hidden></section>
+</main>
+<div class="sheet-bg" id="bg"></div>
+<div class="sheet" id="sheet"></div>
+
+<script>
+const DAYS = ["월","화","수","목","금","토","일"];
+const S = { programs: [], removed: [], changes: [], tab: "tt" };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const won = n => n == null ? "-" : n === 0 ? "무료" : n.toLocaleString() + "원";
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+
+function state(p){
+  if (p._gone) return "gone";
+  const st = p.status || "";
+  if (/마감|종료|폐강/.test(st)) return (p.capacity && p.applied >= p.capacity) ? "full" : "closed";
+  if (p.capacity && p.applied >= p.capacity) return "full";
+  if (/접수|신청중/.test(st)) return "open";
+  return "closed";
+}
+const stateLabel = { open:"접수중", full:"정원 마감", closed:"마감·종료", gone:"폐지" };
+const isNew = p => {
+  if (!p.first_seen || !S.updated) return false;
+  return (new Date(S.updated) - new Date(p.first_seen)) / 864e5 <= 7 && S.firstRun !== p.first_seen;
+};
+
+async function load(){
+  const bust = "?t=" + Date.now();
+  const get = async (f, d) => { try { const r = await fetch("data/" + f + bust); return r.ok ? r.json() : d; } catch { return d; } };
+  const [pj, rm, ch] = await Promise.all([get("programs.json", null), get("removed.json", []), get("changes.json", [])]);
+  if (!pj) { $("#meta").textContent = "아직 수집된 데이터가 없어요"; renderEmpty(); return; }
+  S.programs = pj.programs || [];
+  S.removed = (rm || []).map(p => ({ ...p, _gone: true }));
+  S.changes = ch || [];
+  S.updated = pj.updated_at;
+  S.firstRun = S.changes.length ? S.changes[S.changes.length - 1].date.slice(0, 10) : null;
+  const d = new Date(pj.updated_at);
+  $("#meta").textContent = `연수구청 사이트 기준 · ${d.toLocaleString("ko-KR", { month:"long", day:"numeric", hour:"2-digit", minute:"2-digit" })} 업데이트`;
+  const places = [...new Set(S.programs.concat(S.removed).map(p => p.place).filter(Boolean))].sort();
+  $("#fPlace").innerHTML = `<option value="">모든 장소</option>` + places.map(p => `<option>${esc(p)}</option>`).join("");
+  render();
+}
+
+function filtered(){
+  const place = $("#fPlace").value, st = $("#fStatus").value, q = $("#fq").value.trim(), gone = $("#fGone").checked;
+  let arr = S.programs.concat(gone ? S.removed : []);
+  return arr.filter(p =>
+    (!place || p.place === place) &&
+    (!st || state(p) === st) &&
+    (!q || (p.title + " " + (p.instructor || "") + " " + (p.place || "")).includes(q)));
+}
+
+function renderStats(){
+  const ps = S.programs;
+  const open = ps.filter(p => state(p) === "open").length;
+  const applied = ps.reduce((a, p) => a + (p.applied || 0), 0);
+  const cap = ps.reduce((a, p) => a + (p.capacity || 0), 0);
+  $("#stats").innerHTML = [
+    [ps.length, "운영 프로그램"], [open, "접수중"],
+    [cap ? Math.round(applied / cap * 100) + "%" : "-", `신청률 (${applied}/${cap}명)`],
+    [S.removed.length, "최근 폐지"]
+  ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+}
+
+function renderTT(){
+  const items = filtered();
+  const slots = [];
+  items.forEach(p => (p.slots || []).forEach(s => slots.push({ p, ...s, a: toMin(s.start), b: toMin(s.end) })));
+  const usedDays = DAYS.filter((d, i) => i < 5 || slots.some(s => s.day === d));
+  let lo = 9 * 60, hi = 21 * 60;
+  slots.forEach(s => { lo = Math.min(lo, Math.floor(s.a / 60) * 60); hi = Math.max(hi, Math.ceil(s.b / 60) * 60); });
+  const H = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hour"));
+  const px = m => (m - lo) / 60 * H;
+  const today = DAYS[(new Date().getDay() + 6) % 7];
+
+  let html = `<div class="legend">
+    <span><i style="background:var(--open)"></i>접수중</span>
+    <span><i style="background:var(--full)"></i>정원 마감</span>
+    <span><i style="background:var(--closed)"></i>신청 마감·종료</span>
+    <span><i style="background:var(--gone)"></i>폐지</span>
+    <span>빈 칸 = 공강</span></div>`;
+  html += `<div class="tt-wrap"><div class="tt" style="grid-template-columns:52px repeat(${usedDays.length},minmax(110px,1fr))">`;
+  html += `<div class="hd times" style="z-index:4"></div>` + usedDays.map(d => `<div class="hd ${d === today ? "today" : ""}">${d}</div>`).join("");
+  html += `<div class="times">` + Array.from({ length: (hi - lo) / 60 }, (_, i) => `<div>${String(lo / 60 + i).padStart(2, "0")}:00</div>`).join("") + `</div>`;
+  usedDays.forEach(d => {
+    const ds = slots.filter(s => s.day === d).sort((x, y) => x.a - y.a || y.b - x.b);
+    // 겹치는 강좌는 옆으로 나란히
+    const lanes = [];
+    ds.forEach(s => { let i = lanes.findIndex(end => end <= s.a); if (i < 0) { i = lanes.length; lanes.push(0); } lanes[i] = s.b; s.lane = i; });
+    ds.forEach(s => { s.n = Math.max(...ds.filter(o => o.a < s.b && o.b > s.a).map(o => o.lane)) + 1; });
+    html += `<div class="col" style="height:${px(hi)}px">` + ds.map(s => {
+      const w = 100 / s.n;
+      return `<div class="blk ${state(s.p)}" data-id="${s.p.id}" style="top:${px(s.a) + 1}px;height:${Math.max(px(s.b) - px(s.a) - 2, 22)}px;left:calc(${w * s.lane}% + 2px);width:calc(${w}% - 4px)">
+        <div class="t">${esc(s.p.title)}</div><div class="s">${s.start}~${s.end}${s.p.place ? " · " + esc(s.p.place) : ""}</div></div>`;
+    }).join("") + `</div>`;
+  });
+  html += `</div></div>`;
+  const nos = items.filter(p => !(p.slots || []).length);
+  if (nos.length) html += `<div class="nosched"><h3>요일·시간 정보가 없는 프로그램 ${nos.length}개</h3><div class="cards">${nos.map(card).join("")}</div></div>`;
+  $("#tab-tt").innerHTML = html;
+}
+
+function card(p){
+  const st = state(p), pct = p.capacity ? Math.min(100, p.applied / p.capacity * 100) : 0;
+  const when = (p.slots || []).length ? groupSlots(p.slots) : "시간 미정";
+  return `<div class="card" data-id="${p.id}">
+    <div><span class="badge ${st}">${stateLabel[st]}</span>${isNew(p) ? `<span class="badge new">신규</span>` : ""}</div>
+    <h3 style="margin-top:8px">${esc(p.title)}</h3>
+    <div class="row"><span>요일·시간</span><b>${esc(when)}</b></div>
+    <div class="row"><span>장소</span><b>${esc(p.place || "-")}</b></div>
+    <div class="row"><span>수강료</span><b>${won(p.fee)}</b></div>
+    <div class="row"><span>신청</span><b>${p.capacity ? `${p.applied} / ${p.capacity}명` : "-"}</b></div>
+    ${p.capacity ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ""}
+  </div>`;
+}
+function groupSlots(slots){
+  const g = {};
+  slots.forEach(s => { const k = s.start + "~" + s.end; (g[k] = g[k] || []).push(s.day); });
+  return Object.entries(g).map(([t, ds]) => ds.join("·") + " " + t).join(", ");
+}
+
+function renderList(){
+  const items = filtered().sort((a, b) => (a._gone - b._gone) || a.title.localeCompare(b.title, "ko"));
+  $("#tab-list").innerHTML = items.length ? `<div class="cards">${items.map(card).join("")}</div>` : `<div class="empty">조건에 맞는 프로그램이 없어요</div>`;
+}
+
+function renderLog(){
+  const fmt = v => Array.isArray(v) ? groupSlots(v) || "없음" : (v ?? "-");
+  const names = { title:"이름", status:"상태", fee:"수강료", applied:"신청인원", capacity:"정원", slots:"요일·시간", place:"장소", instructor:"강사", edu_start:"시작일", edu_end:"종료일" };
+  $("#tab-log").innerHTML = S.changes.length ? `<div class="log">${S.changes.map(c => `
+    <div class="day"><h4>${new Date(c.date).toLocaleDateString("ko-KR", { year:"numeric", month:"long", day:"numeric", weekday:"short" })} · ${c.count}개 운영</h4>
+    ${c.changes.length ? `<ul>${c.changes.map(x => `<li><span class="badge ${x.type === "신규" ? "new" : x.type === "폐지" ? "gone" : "closed"}">${x.type}</span><b>${esc(x.title)}</b>
+      ${x.fields ? " — " + x.fields.map(f => `${names[f] || f}: ${esc(fmt(x.before[f]))} → ${esc(fmt(x.after[f]))}`).join(", ") : ""}</li>`).join("")}</ul>` : `<div style="font-size:14px;color:var(--sub)">첫 수집</div>`}
+    </div>`).join("")}</div>` : `<div class="empty">아직 변경 기록이 없어요</div>`;
+}
+
+function renderEmpty(){
+  $("#stats").innerHTML = "";
+  $("#tab-tt").innerHTML = `<div class="empty">아직 수집된 데이터가 없어요.<br>매일 새벽 3시에 연수구청 사이트에서 자동으로 가져와요.</div>`;
+}
+
+function render(){
+  renderStats();
+  ({ tt: renderTT, list: renderList, log: renderLog })[S.tab]();
+}
+
+function openSheet(id){
+  const p = S.programs.concat(S.removed).find(x => x.id === id);
+  if (!p) return;
+  const st = state(p);
+  const counts = p.counts || {};
+  const cnt = Object.entries(counts).map(([k, v]) => `${({ online:"온라인", visit:"방문", total:"전체" })[k] || k} ${v.applied}/${v.capacity}`).join(" · ");
+  const rows = [
+    ["상태", `<span class="badge ${st}">${stateLabel[st]}</span> ${esc(p.status || "")}`],
+    ["요일·시간", esc((p.slots || []).length ? groupSlots(p.slots) : "정보 없음")],
+    ["교육기간", esc(p.edu_start && p.edu_end ? `${p.edu_start} ~ ${p.edu_end}` : p.edu_period_text)],
+    ["총 회차", p.sessions ? p.sessions + "회" : "-"],
+    ["신청현황", cnt ? `${p.applied} / ${p.capacity}명 (${esc(cnt)})` : "-"],
+    ["수강료", esc(p.fee_text || won(p.fee))],
+    ["장소", esc(p.place || "-")],
+    ["강사", esc(p.instructor || "-")],
+    ["대상", esc(p.target || "-")],
+    ["기수", esc(p.term || "-")],
+    ["신청기간", esc(p.apply_start ? `${p.apply_start} ~ ${p.apply_end}` : "-")],
+    ["모집 방식", esc(p.limit_method || "-")],
+    ["문의", esc(p.phone || "-")],
+  ];
+  if (p._gone) rows.unshift(["폐지 확인일", esc(p.removed_on)]);
+  $("#sheet").innerHTML = `<button class="x" aria-label="닫기">×</button>
+    <h2>${esc(p.title)}</h2>
+    <dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
+    ${p.description ? `<div class="desc">${esc(p.description)}</div>` : ""}
+    <a class="src" href="${esc(p.url)}" target="_blank" rel="noopener">연수구청 사이트에서 보기</a>`;
+  $("#bg").style.display = "block";
+  requestAnimationFrame(() => $("#sheet").classList.add("on"));
+}
+function closeSheet(){ $("#sheet").classList.remove("on"); $("#bg").style.display = "none"; }
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-id]");
+  if (t) return openSheet(t.dataset.id);
+  if (e.target.closest(".x") || e.target.id === "bg") closeSheet();
+  const tab = e.target.closest("nav button");
+  if (tab) {
+    S.tab = tab.dataset.tab;
+    document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b === tab));
+    ["tt", "list", "log"].forEach(k => $("#tab-" + k).hidden = k !== S.tab);
+    document.querySelector(".toolbar").style.display = S.tab === "log" ? "none" : "";
+    render();
+  }
+});
+["#fPlace", "#fStatus", "#fq", "#fGone"].forEach(s => $(s).addEventListener("input", render));
+document.addEventListener("keydown", e => e.key === "Escape" && closeSheet());
+load();
+</script>
+</body>
+</html>
