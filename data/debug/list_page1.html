@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<title>인천광역시 연수구 주민자치센터 프로그램 온라인 신청</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1, maximum-scale=2, user-scalable=yes" />
+<link rel="stylesheet" type="text/css" href="/share/css/common.css" media="all" />
+<link rel="stylesheet" type="text/css" href="/share/css/program.css" media="all" />
+<link rel="stylesheet" type="text/css" href="/edu/css/style.css" media="all" />
+<script src="/share/js/jquery-2.1.1.min.js"></script>
+<script src="/edu/js/edu.js"></script>
+<!--[if lt IE 10]>
+<script src="/share/js/html5shiv.min.js"></script>
+<script src="/share/js/css3-mediaqueries.js"></script>
+<![endif]-->
+	<link rel="stylesheet" type="text/css" href="/shareEtc/jquery-ui/css/css.css" media="all" />
+	<script src="/shareEtc/jquery-ui/js/jquery-ui-1.9.2.custom.js"></script>
+</head>
+<body>
+	<p id="skipnav"><a href="#detail_con">본문바로가기</a></p>
+	<!-- wrap str -->
+	<div class="wrap">
+		<!-- header str -->
+		<header>
+	<div class="wrapper">
+		<h1><a href="/edu">연수구 주민자치센터 <span class="mb_block">프로그램 온라인 신청</span></a></h1>
+		<div id="gnb">
+	<!-- 메뉴아이콘 <p class="dp_mb"><a href="#">회원메뉴</a></p> -->
+	<ul>
+		
+			<li class="login"><a href="/main/guidance/login.asp?after_url=/edu/sub/apply.asp">로그인</a></li>
+		
+		<li class="teacher"><a href="/edu/sub/teacher.asp">강사은행</a></li>
+	</ul>
+</div>
+	</div>
+</header>
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-79435619-16"></script>
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+
+	gtag('config', 'UA-79435619-16');
+</script>
+		<!-- header end -->	
+		<div class="wrapper">
+			<!-- detail_contents -->
+			<section id="detail_con">
+			
+				<h3 class="dp_n">강좌소개/강좌신청</h3>
+				<section class="navBox">
+					<!-- 메뉴 -->
+					
+<h2 class="dp_n">서브메뉴</h2>
+<nav>
+	<ul>
+		<li class="menu1">
+			<a href="/edu/sub/apply.asp?team_idx=24"><p>강좌소개 / 강좌신청</p></a>
+		</li>
+		<li class="menu2">
+			<a href="/edu/sub/mypage.asp?team_idx=24"><p>마이페이지</p></a>
+		</li>
+		<li class="menu3">
+			<a href="/edu/sub/news.asp?team_idx=24"><p>주민자치센터 소식</p></a>
+		</li>
+	</ul>
+</nav>
+
+
+<script>
+	//<![CDATA[
+	$(window).load(function(){	
+		var this_href = '';
+		$('nav a').each(function(){
+			this_href = $(this).attr('href');
+			this_href = this_href.substring(0,this_href.indexOf('?'));
+			if(this_href == '/edu/sub/apply.asp'){
+				$(this).parent().addClass('select');
+				return false;
+			}
+		});
+	});
+	//]]>
+</script>
+					
+				</section>
+				<!-- 검색 시작 -->
+				<div class="donglec_search">
+					
+					<form name="frm_dong" action="/edu/sub/apply.asp" method="get">
+						<input type="hidden" name="strSearch01" value="lec_name2" />	
+						<input type="hidden" name="strSearch" value="ok" />
+						<div class="search_condition">
+							<div class="lec_dong">
+								<select name="team_idx" id="team_idx">									
+									<option value="" >전체 동</option>
+									<option value="17" >옥련1동</option>
+									<option value="18" >옥련2동</option>
+									<option value="19" >선학동</option>
+									<option value="20" >연수1동</option>
+									<option value="21" >연수2동</option>
+									<option value="22" >연수3동</option>
+									<option value="23" >청학동</option>
+									<option value="24" selected="selected">동춘1동</option>
+									<option value="25" >동춘2동</option>
+									<option value="26" >동춘3동</option>
+									<option value="39" >송도1동</option>
+									<option value="53" >송도2동</option>
+									<option value="64" >송도3동</option>
+									<option value="70" >송도4동</option>
+									<option value="77" >송도5동</option>
+								</select>
+							</div>
+							<div class="lec_target">
+								<label for="s_target" class="hidden">교육대상</label>
+								<select name="s_target" id="s_target">
+									<option value="">전체 대상</option>
+											<option value="450">일반</option>
+											<option value="451">어르신</option>
+											<option value="452">어린이</option>
+											<option value="453">청소년</option>
+											<option value="454">기타</option>
+								</select>
+							</div>
+							<div class="lec_term">
+								<p class="tit">교육기간</p>
+								<input type="text" name="s_date" id="s_date" class="date_input" value="" />&nbsp;~&nbsp;
+								<input type="text" name="e_date" id="e_date" class="date_input" value="" />
+							</div>
+						</div>
+						<div class="lecname">
+							<input type="text" name="strSearch02" id="strSearch02" placeholder="강좌명검색" maxlength="30" style="ime-mode:active;" value="" /> 
+							<input type="submit" value="검색" />
+						</div>							
+					</form>
+					
+				</div>
+				<!-- 검색 끝 -->
+				
+		<div class="donglec_list">
+			<ul>
+
+					<li class="close">
+						<a href="/edu/sub/apply.asp?page=v&amp;lec_idx=45539&amp;gotopage=1&amp;dept_idx=&amp;list_url=Lecture_list_life&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=">
+							<dl>
+								<dt><p>〔신규/야간〕수채화취미반</p></dt>
+								<dd>
+									<ul>
+										<li class="period">
+											<p class="q">신청기간</p>
+											<p class="a">: 2026.10.1~12.11<span class="lec_state state3">신청마감</span></p>
+										</li>
+										<li class="time">
+											<p class="q">교육기간</p>
+											<p class="a"> : 10.1~12.31</p>
+										</li>
+										<li class="fee">
+											<p class="q letter3">수강료</p>
+											<p class="a"> : 66,000원</p>
+										</li>
+										<li class="place">
+											<p class="q">교육기관</p>
+											<p class="a">: 동춘1동 주민자치센터</p>
+										</li>
+									</ul>
+								</dd>
+							</dl>
+						</a>
+					</li>	
+
+					<li class="close">
+						<a href="/edu/sub/apply.asp?page=v&amp;lec_idx=45537&amp;gotopage=1&amp;dept_idx=&amp;list_url=Lecture_list_life&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=">
+							<dl>
+								<dt><p>〔신규/야간〕AI활용교실</p></dt>
+								<dd>
+									<ul>
+										<li class="period">
+											<p class="q">신청기간</p>
+											<p class="a">: 2026.10.1~10.31<span class="lec_state state3">신청마감</span></p>
+										</li>
+										<li class="time">
+											<p class="q">교육기간</p>
+											<p class="a"> : 10.1~12.31</p>
+										</li>
+										<li class="fee">
+											<p class="q letter3">수강료</p>
+											<p class="a"> : 66,000원</p>
+										</li>
+										<li class="place">
+											<p class="q">교육기관</p>
+											<p class="a">: 동춘1동 주민자치센터</p>
+										</li>
+									</ul>
+								</dd>
+							</dl>
+						</a>
+					</li>	
+
+					<li>
+						<a href="/edu/sub/apply.asp?page=v&amp;lec_idx=45533&amp;gotopage=1&amp;dept_idx=&amp;list_url=Lecture_list_life&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=">
+							<dl>
+								<dt><p>〔신규〕타로카드배우기(취미반)</p></dt>
+								<dd>
+									<ul>
+										<li class="period">
+											<p class="q">신청기간</p>
+											<p class="a">: 2026.10.1~12.11<span class="lec_state state2">방문접수중</span></p>
+										</li>
+										<li class="time">
+											<p class="q">교육기간</p>
+											<p class="a"> : 10.1~12.31</p>
+										</li>
+										<li class="fee">
+											<p class="q letter3">수강료</p>
+											<p class="a"> : 66,000원</p>
+										</li>
+										<li class="place">
+											<p class="q">교육기관</p>
+											<p class="a">: 동춘1동 주민자치센터</p>
+										</li>
+									</ul>
+								</dd>
+							</dl>
+						</a>
+					</li>	
+
+					<li>
+						<a href="/edu/sub/apply.asp?page=v&amp;lec_idx=45530&amp;gotopage=1&amp;dept_idx=&amp;list_url=Lecture_list_life&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=">
+							<dl>
+								<dt><p>손뜨개교실</p></dt>
+								<dd>
+									<ul>
+										<li class="period">
+											<p class="q">신청기간</p>
+											<p class="a">: 2026.10.1~12.7<span class="lec_state state2">방문접수중</span></p>
+										</li>
+										<li class="time">
+											<p class="q">교육기간</p>
+											<p class="a"> : 10.1~12.31</p>
+										</li>
+										<li class="fee">
+											<p class="q letter3">수강료</p>
+											<p class="a"> : 66,000원</p>
+										</li>
+										<li class="place">
+											<p class="q">교육기관</p>
+											<p class="a">: 동춘1동 주민자치센터</p>
+										</li>
+									</ul>
+								</dd>
+							</dl>
+						</a>
+					</li>	
+
+					<li class="close">
+						<a href="/edu/sub/apply.asp?page=v&amp;lec_idx=45327&amp;gotopage=1&amp;dept_idx=&amp;list_url=Lecture_list_life&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=">
+							<dl>
+								<dt><p>〔신규〕파크골프취미반</p></dt>
+								<dd>
+									<ul>
+										<li class="period">
+											<p class="q">신청기간</p>
+											<p class="a">: 2026.10.1~10.31<span class="lec_state state3">신청마감</span></p>
+										</li>
+										<li class="time">
+											<p class="q">교육기간</p>
+											<p class="a"> : 10.1~12.31</p>
+										</li>
+										<li class="fee">
+											<p class="q letter3">수강료</p>
+											<p class="a"> : 66,000원</p>
+										</li>
+										<li class="place">
+											<p class="q">교육기관</p>
+											<p class="a">: 동춘1동 주민자치센터</p>
+										</li>
+									</ul>
+								</dd>
+							</dl>
+						</a>
+					</li>	
+
+					<li>
+						<a href="/edu/sub/apply.asp?page=v&amp;lec_idx=45326&amp;gotopage=1&amp;dept_idx=&amp;list_url=Lecture_list_life&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=">
+							<dl>
+								<dt><p>근력스트레칭 시니어반</p></dt>
+								<dd>
+									<ul>
+										<li class="period">
+											<p class="q">신청기간</p>
+											<p class="a">: 2026.10.1~12.11<span class="lec_state state2">방문접수중</span></p>
+										</li>
+										<li class="time">
+											<p class="q">교육기간</p>
+											<p class="a"> : 10.1~12.31</p>
+										</li>
+										<li class="fee">
+											<p class="q letter3">수강료</p>
+											<p class="a"> : 45,000원</p>
+										</li>
+										<li class="place">
+											<p class="q">교육기관</p>
+											<p class="a">: 동춘1동 주민자치센터</p>
+										</li>
+									</ul>
+								</dd>
+							</dl>
+						</a>
+					</li>	
+
+					<li class="close">
+						<a href="/edu/sub/apply.asp?page=v&amp;lec_idx=45325&amp;gotopage=1&amp;dept_idx=&amp;list_url=Lecture_list_life&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=">
+							<dl>
+								<dt><p>근력스트레칭</p></dt>
+								<dd>
+									<ul>
+										<li class="period">
+											<p class="q">신청기간</p>
+											<p class="a">: 2026.10.1~12.2<span class="lec_state state3">신청마감</span></p>
+										</li>
+										<li class="time">
+											<p class="q">교육기간</p>
+											<p class="a"> : 10.1~12.31</p>
+										</li>
+										<li class="fee">
+											<p class="q letter3">수강료</p>
+											<p class="a"> : 무료</p>
+										</li>
+										<li class="place">
+											<p class="q">교육기관</p>
+											<p class="a">: 동춘1동 주민자치센터</p>
+										</li>
+									</ul>
+								</dd>
+							</dl>
+						</a>
+					</li>	
+
+					<li>
+						<a href="/edu/sub/apply.asp?page=v&amp;lec_idx=45324&amp;gotopage=1&amp;dept_idx=&amp;list_url=Lecture_list_life&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=">
+							<dl>
+								<dt><p>소도구 필라테스 요가</p></dt>
+								<dd>
+									<ul>
+										<li class="period">
+											<p class="q">신청기간</p>
+											<p class="a">: 2026.10.1~12.11<span class="lec_state state2">방문접수중</span></p>
+										</li>
+										<li class="time">
+											<p class="q">교육기간</p>
+											<p class="a"> : 10.1~12.31</p>
+										</li>
+										<li class="fee">
+											<p class="q letter3">수강료</p>
+											<p class="a"> : 90,000원</p>
+										</li>
+										<li class="place">
+											<p class="q">교육기관</p>
+											<p class="a">: 동춘1동 주민자치센터</p>
+										</li>
+									</ul>
+								</dd>
+							</dl>
+						</a>
+					</li>	
+
+					<li class="close">
+						<a href="/edu/sub/apply.asp?page=v&amp;lec_idx=45323&amp;gotopage=1&amp;dept_idx=&amp;list_url=Lecture_list_life&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=">
+							<dl>
+								<dt><p>라인댄스(초급)</p></dt>
+								<dd>
+									<ul>
+										<li class="period">
+											<p class="q">신청기간</p>
+											<p class="a">: 2026.9.11~12.13<span class="lec_state state3">신청마감</span></p>
+										</li>
+										<li class="time">
+											<p class="q">교육기간</p>
+											<p class="a"> : 10.1~12.31</p>
+										</li>
+										<li class="fee">
+											<p class="q letter3">수강료</p>
+											<p class="a"> : 66,000원</p>
+										</li>
+										<li class="place">
+											<p class="q">교육기관</p>
+											<p class="a">: 동춘1동 주민자치센터</p>
+										</li>
+									</ul>
+								</dd>
+							</dl>
+						</a>
+					</li>	
+
+					<li>
+						<a href="/edu/sub/apply.asp?page=v&amp;lec_idx=45322&amp;gotopage=1&amp;dept_idx=&amp;list_url=Lecture_list_life&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=">
+							<dl>
+								<dt><p>라인댄스(중급)</p></dt>
+								<dd>
+									<ul>
+										<li class="period">
+											<p class="q">신청기간</p>
+											<p class="a">: 2026.10.1~12.11<span class="lec_state state2">방문접수중</span></p>
+										</li>
+										<li class="time">
+											<p class="q">교육기간</p>
+											<p class="a"> : 10.1~12.31</p>
+										</li>
+										<li class="fee">
+											<p class="q letter3">수강료</p>
+											<p class="a"> : 66,000원</p>
+										</li>
+										<li class="place">
+											<p class="q">교육기관</p>
+											<p class="a">: 동춘1동 주민자치센터</p>
+										</li>
+									</ul>
+								</dd>
+							</dl>
+						</a>
+					</li>	
+
+					<li class="close">
+						<a href="/edu/sub/apply.asp?page=v&amp;lec_idx=45320&amp;gotopage=1&amp;dept_idx=&amp;list_url=Lecture_list_life&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=">
+							<dl>
+								<dt><p>[야간] 어반스케치 - 풍경스케치</p></dt>
+								<dd>
+									<ul>
+										<li class="period">
+											<p class="q">신청기간</p>
+											<p class="a">: 2026.9.18~12.14<span class="lec_state state3">신청마감</span></p>
+										</li>
+										<li class="time">
+											<p class="q">교육기간</p>
+											<p class="a"> : 10.1~12.31</p>
+										</li>
+										<li class="fee">
+											<p class="q letter3">수강료</p>
+											<p class="a"> : 66,000원</p>
+										</li>
+										<li class="place">
+											<p class="q">교육기관</p>
+											<p class="a">: 동춘1동 주민자치센터</p>
+										</li>
+									</ul>
+								</dd>
+							</dl>
+						</a>
+					</li>	
+
+					<li>
+						<a href="/edu/sub/apply.asp?page=v&amp;lec_idx=45318&amp;gotopage=1&amp;dept_idx=&amp;list_url=Lecture_list_life&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=">
+							<dl>
+								<dt><p>[야간] 캘리그라피 저녁반</p></dt>
+								<dd>
+									<ul>
+										<li class="period">
+											<p class="q">신청기간</p>
+											<p class="a">: 2026.10.1~12.11<span class="lec_state state2">방문접수중</span></p>
+										</li>
+										<li class="time">
+											<p class="q">교육기간</p>
+											<p class="a"> : 10.1~12.31</p>
+										</li>
+										<li class="fee">
+											<p class="q letter3">수강료</p>
+											<p class="a"> : 66,000원</p>
+										</li>
+										<li class="place">
+											<p class="q">교육기관</p>
+											<p class="a">: 동춘1동 주민자치센터</p>
+										</li>
+									</ul>
+								</dd>
+							</dl>
+						</a>
+					</li>	
+			</ul>
+		</div>	
+
+	<div class="paging">
+			<a href="/edu/sub/apply.asp?gotopage=1&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=" class="select" title="1 page">1</a>	
+			<a href="/edu/sub/apply.asp?gotopage=2&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=" title="2 page">2</a>	
+			<a href="/edu/sub/apply.asp?gotopage=3&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=" title="3 page">3</a>	
+			<a href="/edu/sub/apply.asp?gotopage=4&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=" title="4 page">4</a>	
+			<a href="/edu/sub/apply.asp?gotopage=5&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=" title="5 page">5</a>	
+			<a href="/edu/sub/apply.asp?gotopage=6&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=" class="next page_btn ir">다음 페이지</a>
+			<a href="/edu/sub/apply.asp?gotopage=102&amp;edu_kind=&amp;team_idx=24&amp;strMode=&amp;strCode=0&amp;strKind=&amp;strSearch=&amp;strSearch01=&amp;strSearch02=&amp;s_target=&amp;s_date=&amp;e_date=" class="last page_btn ir">마지막 페이지</a>	
+	</div>
+
+
+
+			</section>
+			<!-- detail_contents end -->
+		</div>
+	</div>
+	<!-- wrap end -->	
+	<p class="dp_mb btn_goTop"><a href="#">TOP</a></p>
+
+	<script>
+		$(function(){
+			$('.date_input').datepicker({
+				/*
+				showOn : 'button',
+				buttonImage : '/share/images/program/ic_calendar.gif',
+				buttonImageOnly : true,
+				buttonText : '날짜 선택',
+				*/
+				inline: true,
+				changeMonth: true,
+				changeYear: true,
+				dateFormat: 'yy-mm-dd',
+				showAnim: 'fadeIn',
+				showButtonPanel: true,
+				closeText: '닫기',
+				currentText: '오늘', 
+				monthNames : ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'], 
+				monthNamesShort : ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'], 
+				dayNames : ['일', '월', '화', '수', '목', '금', '토'],
+				dayNamesShort : ['일', '월', '화', '수', '목', '금', '토'],
+				dayNamesMin : ['일', '월', '화', '수', '목', '금', '토']
+			});
+		});
+	</script>
+</body>
+</html>
