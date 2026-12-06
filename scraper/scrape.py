@@ -274,11 +274,22 @@ def parse_detail(item):
     head_title, head_status = "", ""
     if "강좌 정보" in lines:
         k = lines.index("강좌 정보")
-        prev1 = lines[k - 1] if k >= 1 else ""
-        if parse_status(prev1) and len(prev1) <= 10:
-            head_status, head_title = prev1, (lines[k - 2] if k >= 2 else "")
-        else:
-            head_title = prev1
+        list_title = clean(re.split(r"신청기간|교육기간", item["list_text"])[0])
+        # '강좌 정보' 바로 위쪽 몇 줄에서 상태와 제목을 찾는다 (안내 문구는 건너뜀)
+        for back in range(1, 8):
+            if k - back < 0:
+                break
+            ln = lines[k - back]
+            if not head_status and parse_status(ln) and len(ln) <= 10:
+                head_status = ln
+                continue
+            if "새로고침" in ln or "도달" in ln or "남은" in ln or re.fullmatch(r"[\d:\s일시간분초]+", ln):
+                continue
+            if list_title and (ln.startswith(list_title[:6]) or list_title.startswith(ln[:6])):
+                head_title = ln
+                break
+        if not head_title:
+            head_title = list_title
         lines = lines[k + 1:]
     full = "\n".join(lines)
     lv = label_values(lines)
