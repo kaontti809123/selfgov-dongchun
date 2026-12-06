@@ -339,11 +339,11 @@ function filtersHTML({ program = true } = {}) {
       ${[["", "모든 상태"], ["open", "접수중"], ["full", "정원 마감"], ["closed", "신청 마감"]].map(([v, n]) => `<option value="${v}" ${S.ui.status === v ? "selected" : ""}>${n}</option>`).join("")}</select></div>
     ${program ? `<div class="sel wide"><label class="sr" for="fProgram">프로그램별 보기</label><select id="fProgram" name="program" autocomplete="off">
       <option value="">프로그램별로 보기…</option>${progs.map(p => `<option value="${esc(p.id)}" ${S.ui.program === p.id ? "selected" : ""}>${esc(shortTitle(p.title))}</option>`).join("")}</select></div>` : ""}
-    <label class="toggle"><input type="checkbox" id="fGone" ${S.ui.gone ? "checked" : ""}> <span>폐강·폐지 강좌 함께 보기${cancelled().length + S.removed.length ? ` <b class="num">${cancelled().length + S.removed.length}</b>` : ""}</span></label>
     <div class="wide"><label class="sr" for="fq">검색</label><input id="fq" name="q" type="search" autocomplete="off" placeholder="프로그램·강사 검색…" value="${esc(S.ui.q)}"></div>
   </div>`;
 }
 
+const goneToggle = () => `<label class="toggle"><input type="checkbox" id="fGone" ${S.ui.gone ? "checked" : ""}> <span>폐강·폐지 함께 보기${cancelled().length + S.removed.length ? ` <b class="num">${cancelled().length + S.removed.length}</b>` : ""}</span></label>`;
 function statsHTML() {
   const ps = active();
   const open = ps.filter(p => state(p) === "open").length;
@@ -375,10 +375,10 @@ function renderTT() {
       <div style="display:flex;gap:6px;margin-left:auto;flex-wrap:wrap"><button class="btn btn-ghost" type="button" data-open="${esc(sel.id)}">상세 보기</button><button class="btn btn-ghost" type="button" id="clearProg">전체 보기</button></div></div>`;
   }
   html += `<div class="row-between">
-    <div class="seg" role="group" aria-label="보기 방식">
+    <div class="tool-left"><div class="seg" role="group" aria-label="보기 방식">
       <button type="button" data-mode="day" aria-pressed="${mode === "day"}">하루씩</button>
       <button type="button" data-mode="week" aria-pressed="${mode === "week"}">주간</button>
-    </div>
+    </div>${goneToggle()}</div>
     <div class="legend" aria-label="색 안내"><span class="lg"><i style="background:color-mix(in srgb,var(--brand) 10%,transparent);border-color:color-mix(in srgb,var(--brand) 30%,transparent)"></i>운영 중</span><span class="lg"><i style="background:color-mix(in srgb,var(--sub) 10%,transparent);border-color:color-mix(in srgb,var(--sub) 30%,transparent)"></i>신청 마감</span><span class="lg"><i style="background:color-mix(in srgb,var(--lime) 35%,transparent);border-color:var(--accent-line);border-style:dashed"></i>제안</span></div>
   </div>`;
   const body = mode === "day" ? dayView(days) : weekView(days);
@@ -508,7 +508,7 @@ function renderList() {
   const gone = items.filter(off);
   if (gone.length) list += `<h2 class="list-group-title">폐강·폐지 <span class="chip num">${gone.length}</span></h2><div class="list-rows">${gone.map(lrow).join("")}</div>`;
   const dp = S.ui.detail ? allProgs().find(x => x.id === S.ui.detail) : null;
-  $("#view-list").innerHTML = filtersHTML({ program: false }) +
+  $("#view-list").innerHTML = filtersHTML({ program: false }) + `<div class="row-between">${goneToggle()}</div>` +
     `<div class="split"><div class="list-col" aria-label="강좌 목록">${list}</div><aside class="detail-pane" aria-label="강좌 상세" aria-live="polite">${dp ? detailHTML(dp) : `<div class="detail-empty">왼쪽에서 강좌를 고르면<br>여기에 자세히 보여요.</div>`}</aside></div>`;
 }
 

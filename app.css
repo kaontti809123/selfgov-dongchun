@@ -460,7 +460,7 @@ main{padding:8px 16px calc(96px + env(safe-area-inset-bottom));outline:none}
 .toggle input{width:18px;height:18px;accent-color:var(--brand);margin:0}
 .toggle b{font-size:12px;background:var(--surface-2);color:var(--ink);padding:1px 7px;border-radius:999px;margin-left:2px}
 .toggle:has(input:checked){border-color:var(--brand);color:var(--ink)}
-@media (min-width:700px){.filters{grid-template-columns:repeat(4,minmax(0,1fr)) auto}.toggle{grid-column:auto;white-space:nowrap}}
+
 
 /* ---------- 대시보드 ---------- */
 .dash-filters{align-items:center}
@@ -554,3 +554,6 @@ main{padding:8px 16px calc(96px + env(safe-area-inset-bottom));outline:none}
   .tt{min-width:0}
   .tt .hd{top:0}
 }
+
+.tool-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.toggle{grid-column:auto;min-height:44px;white-space:nowrap;border-width:1px;padding:0 14px 0 12px}
