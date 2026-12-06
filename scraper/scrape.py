@@ -197,7 +197,7 @@ def label_values(lines):
             while j < len(lines) and not any(lines[j] == lb or lines[j].startswith(lb + " ") for lb in LABELS):
                 vals.append(lines[j])
                 j += 1
-                if hit not in ("강좌소개", "강사소개", "기타", "환불") and len(vals) >= 3:
+                if hit not in ("강좌소개", "강사소개", "기타", "환불", "신청현황", "교육기간") and len(vals) >= 3:
                     break
             out.setdefault(hit, " ".join(vals).strip())
             i = j
@@ -211,7 +211,7 @@ def parse_schedule(text):
     slots = []
     pat = re.compile(
         r"((?:[" + DAY_CHARS + r"])(?:\s*[,·/、\s]\s*[" + DAY_CHARS + r"])*)\s*(?:요일)?\s*[\(\[]?\s*"
-        r"(\d{1,2})\s*[:시]\s*(\d{2})?\s*분?\s*~\s*(\d{1,2})\s*[:시]\s*(\d{2})?"
+        r"(\d{1,2})\s*[:시]\s*(\d{2})?\s*분?\s*[~\-–]\s*(\d{1,2})\s*[:시]\s*(\d{2})?"
     )
     for m in pat.finditer(text):
         days = [c for c in m.group(1) if c in DAY_CHARS]
@@ -236,7 +236,9 @@ def parse_status(text):
 def parse_counts(text):
     """신청현황: 온라인 [ 15 / 15 ] 방문 [ 11 / 15 ]"""
     res = {}
-    for name, key in (("온라인", "online"), ("방문", "visit")):
+    for name, key in (("인터넷", "online"), ("온라인", "online"), ("방문", "visit")):
+        if key in res:
+            continue
         m = re.search(name + r"\D{0,10}?\[\s*(\d+)\s*/\s*(\d+)\s*\]", text)
         if m:
             res[key] = {"applied": int(m.group(1)), "capacity": int(m.group(2))}
@@ -269,6 +271,15 @@ def parse_detail(item):
     html = get(item["url"])
     soup = BeautifulSoup(html, "html.parser")
     lines = text_lines(soup)
+    head_title, head_status = "", ""
+    if "강좌 정보" in lines:
+        k = lines.index("강좌 정보")
+        prev1 = lines[k - 1] if k >= 1 else ""
+        if parse_status(prev1) and len(prev1) <= 10:
+            head_status, head_title = prev1, (lines[k - 2] if k >= 2 else "")
+        else:
+            head_title = prev1
+        lines = lines[k + 1:]
     full = "\n".join(lines)
     lv = label_values(lines)
 
@@ -280,6 +291,8 @@ def parse_detail(item):
             if any(k in item["list_text"] for k in t.split()[:1]):
                 title = t
                 break
+    if head_title:
+        title = head_title
     if not title:
         title = re.split(r"신청기간|교육기간", item["list_text"])[0].strip()
 
@@ -293,7 +306,7 @@ def parse_detail(item):
     prog = {
         "id": item["id"],
         "title": title,
-        "status": parse_status(lv.get("신청현황", "") + " " + item["list_text"]) or parse_status(full[:2000]),
+        "status": head_status or parse_status(item["list_text"]),
         "target": lv.get("교육대상", ""),
         "term": lv.get("기수", ""),
         "fee": parse_fee(lv.get("수강료", "")),
@@ -362,8 +375,8 @@ def main():
             continue
         p["first_seen"] = prev_map.get(p["id"], {}).get("first_seen") or started.date().isoformat()
         programs.append(p)
-        if len(debug_dump) < 3:
-            debug_dump[p["id"]] = full[:6000]
+        if len(debug_dump) < 3 or not p["slots"] or not p["capacity"]:
+            debug_dump[p["id"]] = full[:4000]
         print(f"  [{n}/{len(items)}] {p['title']} | {p['slots']} | {p['applied']}/{p['capacity']}")
 
     # 변경 비교
