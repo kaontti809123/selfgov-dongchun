@@ -130,7 +130,7 @@ function toast(msg) {
 function applyTheme(t) {
   const mode = t === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : t;
   document.documentElement.dataset.theme = mode;
-  $("#themeColor").content = mode === "dark" ? "#0B0F14" : "#f3f5fb";
+  $("#themeColor").content = mode === "dark" ? "#17191f" : "#eef0f5";
   $("#themeBtn").setAttribute("aria-label", mode === "dark" ? "라이트 모드로 바꾸기" : "다크 모드로 바꾸기");
 }
 let themePref = ls.get("themePref", "system");
@@ -288,10 +288,23 @@ function filtered({ withGone = S.ui.gone } = {}) {
 function renderTabs() {
   const btn = t => `<button type="button" data-tab="${t.id}" title="${t.name}" ${S.ui.tab === t.id ? 'aria-current="page"' : ""}><svg aria-hidden="true" viewBox="0 0 24 24">${t.icon}</svg><span>${t.name}</span>${t.id === "propose" && S.proposals.length ? `<span class="count num">${S.proposals.length}</span>` : ""}</button>`;
   $("#tabs").innerHTML = TABS.map(btn).join("");
-  $("#bottomTabs").innerHTML = TABS.map(t => btn(t).replace(/<span class="count[^>]*>\d+<\/span>/, "")).join("");
 }
+
+/* 휴대폰 사이드 메뉴 (서랍) */
+function setNav(open) {
+  const app = $("#app");
+  if (open === app.classList.contains("nav-open")) return;
+  app.classList.toggle("nav-open", open);
+  $("#menuBtn").setAttribute("aria-expanded", String(open));
+  if (isMobile()) $("#rail").toggleAttribute("inert", !open);
+  if (open) setTimeout(() => ($("#tabs [aria-current]") || $("#navClose")).focus(), 60);
+  else if (isMobile()) $("#menuBtn").focus({ preventScroll: true });
+}
+const syncNavInert = () => { $("#rail").toggleAttribute("inert", isMobile() && !$("#app").classList.contains("nav-open")); if (!isMobile()) setNav(false); };
+syncNavInert();
 function go(tab, { push = true } = {}) {
   if (!TABS.some(t => t.id === tab)) tab = "tt";
+  if ($("#app").classList.contains("nav-open")) { $("#app").classList.remove("nav-open"); $("#menuBtn").setAttribute("aria-expanded", "false"); syncNavInert(); }
   S.ui.tab = tab;
   if (push && location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab);
   TABS.forEach(t => { const v = $("#view-" + t.id); v.hidden = t.id !== tab; if (t.id !== tab) v.innerHTML = ""; });
@@ -311,14 +324,23 @@ function rerenderSoft() {
 /* ---------- 공통 필터 ---------- */
 function filtersHTML({ program = true } = {}) {
   const progs = active().slice().sort((a, b) => a.title.localeCompare(b.title, "ko"));
-  return `<div class="filters" role="group" aria-label="보기 조건">
-    <div class="sel"><label class="sr" for="fPlace">장소</label><select id="fPlace" name="place" autocomplete="off">
+  const sels = `<div class="sel"><label class="sr" for="fPlace">장소</label><select id="fPlace" name="place" autocomplete="off">
       <option value="">모든 장소</option>${rooms().map(r => `<option ${S.ui.place === r ? "selected" : ""}>${esc(r)}</option>`).join("")}</select></div>
     <div class="sel"><label class="sr" for="fStatus">상태</label><select id="fStatus" name="status" autocomplete="off">
       ${[["", "모든 상태"], ["open", "접수중"], ["full", "정원 마감"], ["closed", "신청 마감"]].map(([v, n]) => `<option value="${v}" ${S.ui.status === v ? "selected" : ""}>${n}</option>`).join("")}</select></div>
     ${program ? `<div class="sel wide"><label class="sr" for="fProgram">프로그램별 보기</label><select id="fProgram" name="program" autocomplete="off">
-      <option value="">프로그램별로 보기…</option>${progs.map(p => `<option value="${esc(p.id)}" ${S.ui.program === p.id ? "selected" : ""}>${esc(shortTitle(p.title))}</option>`).join("")}</select></div>` : ""}
-    <div class="wide"><label class="sr" for="fq">검색</label><input id="fq" name="q" type="search" autocomplete="off" placeholder="프로그램·강사 검색…" value="${esc(S.ui.q)}"></div>
+      <option value="">프로그램별로 보기…</option>${progs.map(p => `<option value="${esc(p.id)}" ${S.ui.program === p.id ? "selected" : ""}>${esc(shortTitle(p.title))}</option>`).join("")}</select></div>` : ""}`;
+  const search = `<div class="wide"><label class="sr" for="fq">검색</label><input id="fq" name="q" type="search" autocomplete="off" placeholder="프로그램·강사 검색…" value="${esc(S.ui.q)}"></div>`;
+  // 휴대폰: 검색만 보이고 장소·상태·프로그램은 "필터"를 눌러 펼친다
+  if (isMobile()) {
+    const n = [S.ui.place, S.ui.status, program && S.ui.program].filter(Boolean).length;
+    return `<div class="filters" role="group" aria-label="보기 조건">${search}
+      <details class="filter-more" id="filterMore" ${S.ui.filtersOpen ? "open" : ""}><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>필터${n ? ` <span class="n num">${n}</span>` : ""}<svg class="chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="filter-body">${sels}</div></details></div>`;
+  }
+  return `<div class="filters" role="group" aria-label="보기 조건">
+    ${sels}
+    ${search}
   </div>`;
 }
 
@@ -358,7 +380,7 @@ function renderTT() {
       <button type="button" data-mode="day" aria-pressed="${mode === "day"}">하루씩</button>
       <button type="button" data-mode="week" aria-pressed="${mode === "week"}">주간</button>
     </div>${goneToggle()}</div>
-    <div class="legend" aria-label="색 안내"><span class="lg"><i style="background:color-mix(in srgb,var(--brand) 10%,transparent);border-color:color-mix(in srgb,var(--brand) 30%,transparent)"></i>운영 중</span><span class="lg"><i style="background:color-mix(in srgb,var(--sub) 10%,transparent);border-color:color-mix(in srgb,var(--sub) 30%,transparent)"></i>신청 마감</span><span class="lg"><i style="background:color-mix(in srgb,var(--lime) 35%,transparent);border-color:var(--accent-line);border-style:dashed"></i>제안</span></div>
+    ${mode === "week" ? `<div class="legend" aria-label="색 안내"><span class="lg"><i class="lg-open"></i>운영 중</span><span class="lg"><i class="lg-closed"></i>신청 마감</span><span class="lg"><i class="lg-prop"></i>제안</span></div>` : ""}
   </div>`;
   const body = mode === "day" ? dayView(days) : weekView(days);
   const dp = wide() && S.ui.detail ? allProgs().find(x => x.id === S.ui.detail) : null;
@@ -448,14 +470,19 @@ function weekView(days) {
     html += `<div class="col ${d === today ? "today" : ""}" data-col="${d}" style="height:${px(hi)}px" title="빈 곳을 누르면 이 시간에 프로그램을 제안할 수 있어요">`;
     html += ds.map(s => {
       const w = 100 / s.n;
-      const pos = `top:${px(s.a) + 1}px;height:${Math.max(px(s.b) - px(s.a) - 2, 24)}px;left:calc(${w * s.lane}% + 3px);width:calc(${w}% - 6px)`;
-      if (s.prop) return `<button type="button" class="blk prop" data-editprop="${esc(s.p.id)}" style="${pos}"><span class="t">${esc(s.p.title)}</span><span class="s">제안 · ${s.start}~${s.end}</span></button>`;
+      const bh = Math.max(px(s.b) - px(s.a) - 2, 24);
+      // 블록 높이에 맞춰 제목 줄 수를 정해 글자가 중간에 잘리지 않게
+      const meta = bh >= 44;
+      const lines = Math.max(1, Math.min(3, Math.floor((bh - 12 - (meta ? 16 : 0)) / 15)));
+      const pos = `top:${px(s.a) + 1}px;height:${bh}px;left:calc(${w * s.lane}% + 3px);width:calc(${w}% - 6px);--lines:${lines}`;
+      const nar = s.n > 1 ? " narrow" : "";
+      if (s.prop) return `<button type="button" class="blk prop${nar}" data-editprop="${esc(s.p.id)}" style="${pos}" title="제안: ${esc(s.p.title)} · ${s.start}~${s.end}"><span class="t">${esc(s.p.title)}</span>${meta ? `<span class="s">제안 · ${s.start}~${s.end}</span>` : ""}</button>`;
       const c = catOf(s.p), st = state(s.p);
       const dim = false;
       const si = seatInfo(s.p);
-      const tall = px(s.b) - px(s.a) >= 58 && s.n === 1 && st !== "gone" && st !== "cancel" && si.left != null;
-      return `<button type="button" class="blk cat-${c} s-${st} ${st === "gone" || st === "cancel" ? "gone" : ""} ${dim ? "dim" : ""}" data-open="${esc(s.p.id)}" ${S.ui.detail === s.p.id ? 'aria-current="true"' : ""} style="${pos}" aria-label="${esc(shortTitle(s.p.title))}, ${d}요일 ${s.start}부터 ${s.end}까지, ${si.text}">
-        <span class="t">${esc(shortTitle(s.p.title))}</span><span class="s">${s.start}~${s.end} · ${esc(s.p.place || "")}</span>${tall ? `<span class="seat ${si.level}">${si.left === 0 ? "마감" : si.left + "자리"}</span>` : ""}</button>`;
+      const seat = st !== "gone" && st !== "cancel" && si.left != null && bh >= 12 + 16 + lines * 15 + 20;
+      return `<button type="button" class="blk cat-${c} s-${st} ${st === "gone" || st === "cancel" ? "gone" : ""} ${dim ? "dim" : ""}${nar}" data-open="${esc(s.p.id)}" ${S.ui.detail === s.p.id ? 'aria-current="true"' : ""} style="${pos}" title="${esc(shortTitle(s.p.title))} · ${s.start}~${s.end} · ${esc(s.p.place || "")}" aria-label="${esc(shortTitle(s.p.title))}, ${d}요일 ${s.start}부터 ${s.end}까지, ${si.text}">
+        <span class="t">${esc(shortTitle(s.p.title))}</span>${meta ? `<span class="s">${s.start}~${s.end}${s.n > 1 ? "" : ` · ${esc(s.p.place || "")}`}</span>` : ""}${seat ? `<span class="seat ${si.level}">${si.left === 0 ? "마감" : si.left + "자리"}</span>` : ""}</button>`;
     }).join("");
     if (d === today && nowMin > lo && nowMin < hi) html += `<div class="now-line" data-t="${hm(nowMin)}" style="top:${px(nowMin)}px" aria-hidden="true"></div>`;
     html += `</div>`;
@@ -700,7 +727,7 @@ function freeVizHTML() {
   ].map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("")}</div>`;
 
   h += `<div class="row-between" style="margin-top:4px"><h2 class="section-title" style="margin:0">장소별 주간 공강</h2>
-    <div class="legend"><span class="lg"><i style="background:color-mix(in srgb,var(--brand) 12%,transparent);border-color:color-mix(in srgb,var(--brand) 30%,transparent)"></i>강좌</span><span class="lg"><i style="background:transparent;border-color:color-mix(in srgb,var(--sub) 55%,transparent);border-style:dashed"></i>공강 (누르면 제안)</span><span class="lg"><i style="background:color-mix(in srgb,var(--lime) 40%,transparent);border-color:var(--accent-line)"></i>제안</span></div></div>
+    <div class="legend"><span class="lg"><i class="lg-busy"></i>강좌</span><span class="lg"><i class="lg-free"></i>공강 (누르면 제안)</span><span class="lg"><i class="lg-prop"></i>제안</span></div></div>
     <p class="dash-note" style="margin:0 0 10px">운영시간 ${esc(S.hours.open)}~${esc(S.hours.close)}, ${esc(S.hours.min)}분 이상 비는 시간 기준 · 설정에서 바꿀 수 있어요</p>`;
 
   freeBy.forEach(({ r, list }) => {
@@ -1076,6 +1103,8 @@ document.addEventListener("click", e => {
   const t = e.target;
   const tab = t.closest("[data-tab]");
   if (tab) return go(tab.dataset.tab);
+  if (t.closest("#menuBtn")) return setNav(true);
+  if (t.closest("#navClose") || t.id === "navScrim") return setNav(false);
   if (t.closest("[data-closedetail]")) return closeDetail();
   const open = t.closest("[data-open]");
   if (open) return openDetail(open.dataset.open);
@@ -1154,8 +1183,14 @@ document.addEventListener("submit", e => {
     toast("공강 기준을 저장했어요");
   }
 });
+document.addEventListener("toggle", e => { if (e.target.id === "filterMore") S.ui.filtersOpen = e.target.open; }, true);
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { if ($("#sheet").hidden) closeDetail(); else closeSheet(); }
+  if (e.key === "Escape") { if ($("#app").classList.contains("nav-open")) return setNav(false); if ($("#sheet").hidden) closeDetail(); else closeSheet(); }
+  if (e.key === "Tab" && $("#app").classList.contains("nav-open")) {
+    const f = [...$("#rail").querySelectorAll("button")].filter(x => x.offsetParent);
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
+    else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
+  }
   if (e.key === "Tab" && !$("#sheet").hidden) {
     const f = [...$("#sheet").querySelectorAll("button,input,select,textarea,a[href]")].filter(x => !x.disabled && !x.hidden && x.offsetParent);
     if (!f.length) return;
@@ -1168,7 +1203,7 @@ addEventListener("popstate", () => closeDetail({ fromPop: true }));
 let lastMobile = isMobile();
 let lastWide = wide();
 addEventListener("resize", () => {
-  if (isMobile() !== lastMobile || wide() !== lastWide) { lastMobile = isMobile(); lastWide = wide(); if (["tt", "list"].includes(S.ui.tab)) render(); }
+  if (isMobile() !== lastMobile || wide() !== lastWide) { lastMobile = isMobile(); lastWide = wide(); syncNavInert(); if (["tt", "list"].includes(S.ui.tab)) render(); }
 });
 addEventListener("beforeunload", e => { if ($("#sheet").dataset.dirty === "1") { e.preventDefault(); e.returnValue = ""; } });
 
