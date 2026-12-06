@@ -40,6 +40,7 @@ HEADERS = {
     "Accept-Language": "ko-KR,ko;q=0.9",
 }
 
+STOPS = {"목록", "TOP", "강좌소개문서", "강좌소개문서 받기", "강사 정보", "기타 정보", "강좌 정보", "입금정보", "취소환불규정"}
 LABELS = [
     "교육대상", "기수", "수강료", "신청현황", "신청기간", "교육기간", "교육시간", "교육요일",
     "총수강일수", "교육기관", "교육장소", "찾아오시는길", "문의전화", "강좌소개",
@@ -194,7 +195,7 @@ def label_values(lines):
             rest = clean(line[len(hit):].lstrip(":： "))
             vals = [rest] if rest else []
             j = i + 1
-            while j < len(lines) and not any(lines[j] == lb or lines[j].startswith(lb + " ") for lb in LABELS):
+            while j < len(lines) and lines[j] not in STOPS and not any(lines[j] == lb or lines[j].startswith(lb + " ") for lb in LABELS):
                 vals.append(lines[j])
                 j += 1
                 if hit not in ("강좌소개", "강사소개", "기타", "환불", "신청현황", "교육기간") and len(vals) >= 3:
