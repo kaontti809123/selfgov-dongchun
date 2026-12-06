@@ -310,13 +310,13 @@ function statsHTML() {
   const applied = ps.reduce((a, p) => a + (p.applied || 0), 0);
   const cap = ps.reduce((a, p) => a + (p.capacity || 0), 0);
   const freeTotal = rooms().reduce((a, r) => a + DAYS.slice(0, 5).reduce((b, d) => b + freeSlots(r, d).reduce((c, [x, y]) => c + y - x, 0), 0), 0);
-  return `<div class="stats">${[
+  return `<div class="stats-box">${[
     [ps.length + "개", "운영 프로그램"],
     [open + "개", "지금 접수중"],
     [cap ? Math.round(applied / cap * 100) + "%" : "-", `신청률 ${nf.format(applied)}/${nf.format(cap)}명`],
     [Math.round(freeTotal / 60) + "시간", "주중 공강 (장소 합계)"],
     [S.proposals.length + "건", "제안한 프로그램"],
-  ].map(([b, s]) => `<div class="card stat"><b>${b}</b><span>${s}</span></div>`).join("")}</div>`;
+  ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("")}</div>`;
 }
 
 /* ================= 시간표 ================= */
@@ -338,7 +338,7 @@ function renderTT() {
       <button type="button" data-mode="day" aria-pressed="${mode === "day"}">하루씩</button>
       <button type="button" data-mode="week" aria-pressed="${mode === "week"}">주간</button>
     </div>
-    <div class="legend" aria-label="분류 색">${Object.entries(CATS).filter(([k]) => active().some(p => catOf(p) === k)).map(([k, c]) => `<span class="chip cat cat-${k}">${c.name}</span>`).join("")}<span class="chip" style="color:var(--ink);background:color-mix(in srgb,var(--lime) 30%,transparent);box-shadow:inset 0 0 0 1px var(--accent-line)">제안</span></div>
+    <div class="legend" aria-label="색 안내"><span class="lg"><i style="background:color-mix(in srgb,var(--brand) 10%,transparent);border-color:color-mix(in srgb,var(--brand) 30%,transparent)"></i>운영 중</span><span class="lg"><i style="background:color-mix(in srgb,var(--sub) 10%,transparent);border-color:color-mix(in srgb,var(--sub) 30%,transparent)"></i>신청 마감</span><span class="lg"><i style="background:color-mix(in srgb,var(--lime) 35%,transparent);border-color:var(--accent-line);border-style:dashed"></i>제안</span></div>
   </div>`;
   const body = mode === "day" ? dayView(days) : weekView(days);
   const dp = wide() && S.ui.detail ? active().concat(S.removed).find(x => x.id === S.ui.detail) : null;
@@ -367,22 +367,17 @@ function dayView(days) {
   props.filter(p => p.day === d).forEach(p => entries.push({ p, s: { start: p.start, end: p.end }, a: toMin(p.start), prop: true }));
   entries.sort((x, y) => x.a - y.a);
 
-  html += `<div class="timeline">`;
   if (!entries.length) html += `<div class="empty">${d}요일에는 조건에 맞는 프로그램이 없어요.</div>`;
-  entries.forEach(({ p, s, prop }) => {
-    html += `<div class="tl-item"><div class="tl-time">${s.start}<small>${s.end}</small></div>${prop ? propCardSmall(p) : pcard(p)}</div>`;
-  });
-  html += `</div>`;
+  else html += `<div class="rows">${entries.map(({ p, s, prop }) => `<div class="tl-row ${prop ? "prop" : ""}"><div class="tl-time">${s.start}<small>${s.end}</small></div>${prop ? propCardSmall(p) : pcard(p)}</div>`).join("")}</div>`;
 
   // 이 날의 공강
   const rs = S.ui.program ? [] : S.ui.place ? [S.ui.place] : rooms();
   const frees = rs.flatMap(r => freeSlots(r, d).map(([a, b]) => ({ r, a, b })));
   if (frees.length) {
-    html += `<h2 class="section-title">${d}요일 공강 <span class="chip num">${frees.length}</span></h2><div class="timeline">`;
+    html += `<h2 class="section-title">${d}요일 공강 <span class="chip num">${frees.length}</span></h2><div class="rows">`;
     frees.sort((x, y) => x.a - y.a).forEach(({ r, a, b }) => {
-      html += `<div class="free"><div class="tl-time">${hm(a)}<small>${hm(b)}</small></div>
-        <div class="free-box"><span><b>${esc(r)}</b> · ${dur(b - a)} 비어 있음</span>
-        <button class="btn btn-ghost" type="button" data-propose="${d}|${hm(a)}|${hm(Math.min(b, a + 110))}|${esc(r)}">이 시간에 제안</button></div></div>`;
+      html += `<div class="free-row"><span><span class="t">${hm(a)}~${hm(b)}</span><b>${esc(r)}</b> · ${dur(b - a)}</span>
+        <button class="btn btn-ghost" type="button" data-propose="${d}|${hm(a)}|${hm(Math.min(b, a + 110))}|${esc(r)}" aria-label="${esc(r)} ${d}요일 ${hm(a)}에 제안">제안</button></div>`;
     });
     html += `</div>`;
   }
@@ -392,7 +387,7 @@ function dayView(days) {
 function pcard(p, { dim = false } = {}) {
   const c = catOf(p), st = state(p);
   const pct = p.capacity ? Math.min(100, Math.round(p.applied / p.capacity * 100)) : 0;
-  return `<button type="button" class="pcard cat-${c} ${st === "gone" ? "gone" : ""} ${dim ? "dim" : ""}" data-open="${esc(p.id)}" ${S.ui.detail === p.id ? 'aria-current="true"' : ""}>
+  return `<button type="button" class="pcard cat-${c} s-${st} ${st === "gone" ? "gone" : ""} ${dim ? "dim" : ""}" data-open="${esc(p.id)}" ${S.ui.detail === p.id ? 'aria-current="true"' : ""}>
     <div class="tags">${chipState(p)}<span class="chip">${CATS[c].name}</span>${isNew(p) ? `<span class="chip" style="color:var(--brand)">신규</span>` : ""}</div>
     <h3>${esc(shortTitle(p.title))}</h3>
     <div class="meta"><span>${esc(p.place || "장소 미정")}</span><span>${esc(p.instructor || "")}</span><span class="num">${won(p.fee)}</span>${p.capacity && st !== "gone" ? `<span class="num" style="font-weight:700;color:${seatInfo(p).level === "hot" ? "var(--hot)" : seatInfo(p).level === "full" ? "var(--muted)" : "var(--brand)"}">${seatInfo(p).text} · ${p.applied}/${p.capacity}명</span>` : ""}</div>
@@ -400,9 +395,8 @@ function pcard(p, { dim = false } = {}) {
   </button>`;
 }
 function propCardSmall(p) {
-  return `<button type="button" class="pcard" style="--cbg:color-mix(in srgb,var(--lime) 20%,transparent);--cfg:var(--ink);border:1.5px dashed var(--accent-line)" data-editprop="${esc(p.id)}">
-    <div class="tags"><span class="chip">제안 · ${esc(p.state || "검토중")}</span></div>
-    <h3>${esc(p.title)}</h3><div class="meta"><span>${esc(p.place || "")}</span><span>${esc(p.target || "")}</span></div></button>`;
+  return `<button type="button" class="pcard" data-editprop="${esc(p.id)}">
+    <h3>${esc(p.title)}</h3><div class="meta"><span>${esc(p.place || "장소 미정")}</span><span>${esc(p.target || "")}</span><span>${esc(p.state || "검토중")}</span></div></button>`;
 }
 function isNew(p) {
   if (!p.first_seen || !S.changes.length) return false;
@@ -440,7 +434,7 @@ function weekView(days) {
       const dim = false;
       const si = seatInfo(s.p);
       const tall = px(s.b) - px(s.a) >= 58 && s.n === 1 && st !== "gone" && si.left != null;
-      return `<button type="button" class="blk cat-${c} ${st === "gone" ? "gone" : ""} ${dim ? "dim" : ""}" data-open="${esc(s.p.id)}" ${S.ui.detail === s.p.id ? 'aria-current="true"' : ""} style="${pos}" aria-label="${esc(shortTitle(s.p.title))}, ${d}요일 ${s.start}부터 ${s.end}까지, ${si.text}">
+      return `<button type="button" class="blk cat-${c} s-${st} ${st === "gone" ? "gone" : ""} ${dim ? "dim" : ""}" data-open="${esc(s.p.id)}" ${S.ui.detail === s.p.id ? 'aria-current="true"' : ""} style="${pos}" aria-label="${esc(shortTitle(s.p.title))}, ${d}요일 ${s.start}부터 ${s.end}까지, ${si.text}">
         <span class="t">${esc(shortTitle(s.p.title))}</span><span class="s">${s.start}~${s.end} · ${esc(s.p.place || "")}</span>${tall ? `<span class="seat ${si.level}">${si.left === 0 ? "마감" : si.left + "자리"}</span>` : ""}</button>`;
     }).join("");
     if (d === today && nowMin > lo && nowMin < hi) html += `<div class="now-line" data-t="${hm(nowMin)}" style="top:${px(nowMin)}px" aria-hidden="true"></div>`;
@@ -453,7 +447,7 @@ function weekView(days) {
 /* ================= 프로그램 목록 ================= */
 function lrow(p) {
   const c = catOf(p), si = seatInfo(p), gone = p._gone;
-  return `<button type="button" class="lrow cat-${c} ${gone ? "gone" : ""}" data-open="${esc(p.id)}" ${S.ui.detail === p.id ? 'aria-current="true"' : ""}>
+  return `<button type="button" class="lrow cat-${c} s-${state(p)} ${gone ? "gone" : ""}" data-open="${esc(p.id)}" ${S.ui.detail === p.id ? 'aria-current="true"' : ""}>
     <h3>${esc(shortTitle(p.title))}</h3>
     <span class="left ${si.level}">${gone ? `<small>폐지</small>` : si.left == null ? `<small>-</small>` : si.left === 0 ? `<b>마감</b><small>${p.applied}/${p.capacity}명</small>` : `<b>${si.left}</b><small>자리 남음</small>`}</span>
     <span class="meta"><span>${esc(groupSlots(p.slots) || "시간 미정")}</span><span>${esc(p.place || "")}</span></span>
@@ -486,26 +480,23 @@ function renderPropose() {
   const order = { "채택": 0, "검토중": 1, "보류": 2 };
   const props = S.proposals.slice().sort((a, b) => (order[a.state] ?? 1) - (order[b.state] ?? 1) || DAYS.indexOf(a.day) - DAYS.indexOf(b.day) || String(a.start).localeCompare(String(b.start)));
   html += `<h2 class="section-title">제안한 프로그램 <span class="chip num">${props.length}</span></h2>`;
-  html += props.length ? `<div class="grid-cards">${props.map(p => {
-    const c = p.category || "etc";
+  html += props.length ? `<div class="rows">${props.map(p => {
     const cf = p.day ? conflicts(p.day, p.start, p.end, p.place, p.id) : [];
-    return `<article class="card prop-card">
-      <div class="tags" style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" style="color:var(--ink);background:color-mix(in srgb,var(--lime) 35%,transparent)">${esc(p.state || "검토중")}</span><span class="chip cat cat-${c}">${CATS[c]?.name || "기타"}</span>${p.priority ? `<span class="chip">우선순위 ${esc(p.priority)}</span>` : ""}</div>
-      <h3>${esc(p.title)}</h3>
-      <p class="num">${p.day ? `${esc(p.day)} ${esc(p.start)}~${esc(p.end)}` : "시간 미정"} · ${esc(p.place || "장소 미정")}</p>
-      <p>${esc([p.target, p.fee !== "" && p.fee != null ? won(p.fee) : "", p.capacity ? p.capacity + "명" : ""].filter(Boolean).join(" · "))}</p>
+    return `<article class="prow">
+      <h3>${esc(p.title)} <span class="state-pill ${p.state === "채택" ? "on" : ""}">${esc(p.state || "검토중")}</span>${p.priority === "높음" ? `<span class="state-pill">우선</span>` : ""}</h3>
+      <p class="num">${p.day ? `${esc(p.day)} ${esc(p.start)}~${esc(p.end)}` : "시간 미정"} · ${esc(p.place || "장소 미정")} · ${esc([CATS[p.category]?.name, p.target, p.fee !== "" && p.fee != null ? won(p.fee) : "", p.capacity ? p.capacity + "명" : ""].filter(Boolean).join(" · "))}</p>
       ${p.reason ? `<p>${esc(p.reason)}</p>` : ""}
-      ${cf.length ? `<p style="color:var(--warn)">겹치는 시간: ${esc(cf.map(x => shortTitle(x.title)).join(", "))}</p>` : ""}
+      ${cf.length ? `<p style="color:var(--hot)">겹치는 시간: ${esc(cf.map(x => shortTitle(x.title)).join(", "))}</p>` : ""}
       <div class="acts"><button class="btn btn-ghost" type="button" data-editprop="${esc(p.id)}">수정</button><button class="btn btn-ghost" type="button" data-delprop="${esc(p.id)}">삭제</button></div>
     </article>`;
   }).join("")}</div>` : `<div class="empty">아직 제안이 없어요. 아래 공강 시간에서 "제안"을 누르거나 시간표의 빈 칸을 눌러 시작하세요.</div>`;
 
-  html += `<h2 class="section-title">장소별 공강 시간</h2><p style="margin:-4px 0 12px;color:var(--sub);font-size:13px">운영시간 ${esc(S.hours.open)}~${esc(S.hours.close)}, ${esc(S.hours.min)}분 이상 비는 시간 기준 (설정에서 바꿀 수 있어요)</p><div class="free-grid">`;
+  html += `<h2 class="section-title">장소별 공강 시간</h2><p style="margin:-4px 0 12px;color:var(--sub);font-size:13px">운영시간 ${esc(S.hours.open)}~${esc(S.hours.close)}, ${esc(S.hours.min)}분 이상 비는 시간 기준 (설정에서 바꿀 수 있어요)</p><div class="rows">`;
   rooms().forEach(r => {
     const list = usedDays().flatMap(d => freeSlots(r, d).map(([a, b]) => ({ d, a, b })));
     const total = list.reduce((x, s) => x + s.b - s.a, 0);
-    html += `<div class="card room-card"><h3>${esc(r)} <span class="chip num">${Math.round(total / 60)}시간</span></h3><div class="slot-list">${list.map(({ d, a, b }) =>
-      `<div class="slot"><span><b>${d}</b>${hm(a)}~${hm(b)}</span><button class="btn btn-ghost" type="button" data-propose="${d}|${hm(a)}|${hm(Math.min(b, a + 110))}|${esc(r)}" aria-label="${esc(r)} ${d}요일 ${hm(a)}에 제안">제안</button></div>`).join("") || `<p style="color:var(--sub);font-size:13px;margin:0">빈 시간이 없어요</p>`}</div></div>`;
+    html += `<div><div class="room-head"><span>${esc(r)}</span><span class="num" style="color:var(--sub);font-weight:600;font-size:13px">주 ${Math.round(total / 60)}시간 비어 있음</span></div>${list.map(({ d, a, b }) =>
+      `<div class="free-row" style="border-top:1px solid var(--line)"><span><span class="t">${d} ${hm(a)}~${hm(b)}</span>${dur(b - a)}</span><button class="btn btn-ghost" type="button" data-propose="${d}|${hm(a)}|${hm(Math.min(b, a + 110))}|${esc(r)}" aria-label="${esc(r)} ${d}요일 ${hm(a)}에 제안">제안</button></div>`).join("") || `<div class="free-row" style="border-top:1px solid var(--line)">빈 시간이 없어요</div>`}</div>`;
   });
   html += `</div>`;
   $("#view-propose").innerHTML = html;
