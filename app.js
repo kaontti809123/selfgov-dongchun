@@ -481,7 +481,7 @@ function weekView(days) {
     if (d === today && nowMin > lo && nowMin < hi) html += `<div class="now-line" data-t="${hm(nowMin)}" style="top:${px(nowMin)}px" aria-hidden="true"></div>`;
     html += `</div>`;
   });
-  html += `</div></div><p class="hint">빈 칸을 누르면 그 시간에 들어갈 프로그램을 제안할 수 있어요. 줄무늬는 폐지된 강좌, 코럴 점선은 제안이에요.</p>`;
+  html += `</div></div><p class="hint">빈 칸을 누르면 그 시간에 들어갈 프로그램을 제안할 수 있어요. 줄무늬는 폐강·폐지된 강좌, 라임 점선은 제안이에요.</p>`;
   return html;
 }
 

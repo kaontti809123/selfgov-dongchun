@@ -547,3 +547,10 @@ main{padding:8px 16px calc(96px + env(safe-area-inset-bottom));outline:none}
 .g-seg:hover{transform:translateY(-1px);box-shadow:var(--shadow);z-index:3}
 .g-day{position:sticky;left:0;z-index:4;background:var(--surface);align-self:stretch;display:flex;align-items:center;justify-content:center}
 @media (hover:none){.g-free:hover{background:transparent;border-color:color-mix(in srgb,var(--sub) 50%,transparent);color:var(--sub)}.g-free:hover span::before{content:none}}
+/* 주간 시간표: 내부 세로 스크롤 없이 페이지 전체로 */
+.tt-wrap{max-height:none;overflow-x:auto;overflow-y:hidden}
+@media (min-width:900px){
+  .tt-wrap{overflow:clip}
+  .tt{min-width:0}
+  .tt .hd{top:0}
+}
