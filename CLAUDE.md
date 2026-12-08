@@ -32,7 +32,8 @@
 | `README.md` | 운영자용 짧은 안내 (재수집, 실패 시 대처) |
 | `sw.js` | 서비스 워커. 앱 셸 캐시, 데이터·JS·CSS·HTML은 네트워크 우선 |
 | `manifest.webmanifest` | PWA 설정 |
-| `firestore.rules` | Firestore 보안 규칙 (콘솔에 직접 붙여 넣어 배포) |
+| `firestore.rules` | Firestore 보안 규칙. main에 바뀌면 `.github/workflows/rules.yml`이 자동 배포 (Secrets `FIREBASE_SERVICE_ACCOUNT` 필요, 없으면 콘솔에 직접 붙여 넣기) |
+| `firebase.json` | 규칙 배포용 Firebase 설정 |
 | `scraper/scrape.py` | 강좌 수집기. 기본은 동춘1동, `--all`이면 연수구 전체 동 |
 | `data/programs.json` | 현재 동춘1동 강좌 (`updated_at`, `source`, `dong`, `count`, `programs[]`) |
 | `data/removed.json` | 최근 120일 안에 사라진(폐지) 강좌 |

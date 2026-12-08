@@ -1,0 +1,30 @@
+name: Firestore 규칙 배포
+
+# firestore.rules가 main에 바뀌면 Firebase에 자동으로 올린다.
+# 필요한 것: 저장소 Secrets에 FIREBASE_SERVICE_ACCOUNT (Firebase 서비스 계정 키 JSON 전체)
+on:
+  push:
+    branches: [main]
+    paths: [firestore.rules, firebase.json]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 규칙 올리기
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SA" ]; then
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT 비밀값이 없어서 건너뛰어요. 규칙은 Firebase 콘솔에 직접 붙여 넣어 주세요."
+            exit 0
+          fi
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          npx -y firebase-tools@13 deploy --only firestore:rules --project selfgov-dongchun --non-interactive
+          rm -f "$RUNNER_TEMP/sa.json"
