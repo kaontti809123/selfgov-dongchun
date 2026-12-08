@@ -5,8 +5,9 @@ import {
   signOut, updatePassword, reauthenticateWithCredential, EmailAuthProvider,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
-  getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp,
+  getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp, setDoc,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { aggregate, expandSpans } from "./stats.js?v=17";
 
 /* ================= 설정 ================= */
 const firebaseConfig = {
@@ -40,6 +41,7 @@ const TABS = [
   { id: "tt", name: "시간표", icon: '<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 13.5h3M13.5 13.5h3M7.5 17h3"/>' },
   { id: "list", name: "프로그램", icon: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>' },
   { id: "dash", name: "대시보드", icon: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>' },
+  { id: "stats", name: "수강생 현황", icon: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>' },
   { id: "propose", name: "공강 제안", icon: '<path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.7V16h6v-.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z"/>' },
   { id: "log", name: "변경 기록", icon: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3.5 2"/>' },
   { id: "settings", name: "설정", icon: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>' },
@@ -314,7 +316,7 @@ function go(tab, { push = true } = {}) {
   window.scrollTo({ top: 0 });
 }
 function render() {
-  ({ tt: renderTT, list: renderList, dash: renderDash, propose: renderPropose, log: renderLog, settings: renderSettings })[S.ui.tab]();
+  ({ tt: renderTT, list: renderList, dash: renderDash, stats: renderStats, propose: renderPropose, log: renderLog, settings: renderSettings })[S.ui.tab]();
 }
 function rerenderSoft() {
   renderTabs();
@@ -675,6 +677,225 @@ function renderDash() {
         </div>`).join("")}</div>` : `<p class="dash-note">지금 조건에서는 찾지 못했어요.</p>`}
       </section>
     </div>`;
+}
+
+/* ================= 수강생 현황 (65세 이상·감면자) =================
+ * 분기마다 연수구청 '수강생 전체' 엑셀을 올리면 이 기기 안에서만 읽어 강좌별 숫자로 바꾼다.
+ * 이름·생년월일·연락처는 저장하지 않는다. 저장되는 건 강좌별·전체 인원 수뿐.
+ * 저장 위치: Firestore stats/{2026-Q4} (막혀 있으면 이 기기에만). data/stats.json은 처음 넣어 둔 집계. */
+const SV = { seed: [], cloud: [], mode: "cloud", sel: "", sort: "senior", pending: null, loaded: false };
+let svUnsub = null;
+const svAll = () => {
+  const m = new Map();
+  SV.seed.forEach(x => m.set(x.key, { ...x, _src: "seed" }));
+  SV.cloud.forEach(x => m.set(x.key, { ...x, _src: SV.mode }));
+  return [...m.values()].sort((a, b) => b.key.localeCompare(a.key));
+};
+async function subscribeStats() {
+  try { const r = await fetch("data/stats.json?t=" + Date.now(), { cache: "no-store" }); SV.seed = r.ok ? (await r.json()).quarters || [] : []; } catch { SV.seed = []; }
+  SV.loaded = true;
+  svUnsub && svUnsub();
+  svUnsub = onSnapshot(collection(db, "stats"), snap => {
+    SV.mode = "cloud";
+    SV.cloud = snap.docs.map(d => ({ ...d.data(), key: d.id }));
+    if (S.ui.tab === "stats") renderStats();
+  }, err => {
+    console.warn("현황 저장소 접근 실패", err.code);
+    SV.mode = "local";
+    SV.cloud = ls.get("stats", []);
+    if (S.ui.tab === "stats") renderStats();
+  });
+  if (S.ui.tab === "stats") renderStats();
+}
+const svPct = (a, b) => b ? Math.round(a / b * 1000) / 10 + "%" : "-";
+const svTypes = t => Object.entries(t || {}).sort((a, b) => b[1] - a[1]);
+
+function renderStats() {
+  const v = $("#view-stats");
+  if (!SV.loaded) { v.innerHTML = `<div class="empty">현황을 불러오는 중…</div>`; return; }
+  const list = svAll();
+  const cur = list.find(x => x.key === SV.sel) || list[0];
+  const upBtn = `<label class="btn btn-primary sv-up"><input type="file" id="svFile" accept=".xls,.xlsx,.csv,.html,.htm" class="sr">분기 엑셀 올리기</label>`;
+  const privacy = `<p class="sv-note">엑셀은 이 기기 안에서만 읽고, 이름·생년월일·연락처는 저장하지 않아요. 강좌별 인원 수만 남겨요.</p>`;
+  if (!cur) {
+    v.innerHTML = `<div class="row-between"><p class="sv-lead">분기마다 연수구청에서 내려받은 <b>수강생 전체</b> 엑셀을 올리면 65세 이상 수강생과 감면자를 강좌별로 세어 드려요.</p>${upBtn}</div>
+      <div class="empty">아직 올린 분기가 없어요.</div>${privacy}`;
+    return;
+  }
+  const T = cur.total;
+  const sorters = {
+    senior: (a, b) => b.senior - a.senior || b.enroll - a.enroll,
+    rate: (a, b) => b.senior / b.enroll - a.senior / a.enroll || b.senior - a.senior,
+    reduced: (a, b) => b.reduced - a.reduced || b.enroll - a.enroll,
+    name: (a, b) => a.name.localeCompare(b.name, "ko"),
+  };
+  const sortOpts = [["senior", "65세 이상 많은 순"], ["rate", "비율 높은 순"], ...(cur.hasReduction ? [["reduced", "감면 많은 순"]] : []), ["name", "이름 순"]];
+  if (!sortOpts.some(([k]) => k === SV.sort)) SV.sort = "senior";
+  const progs = cur.programs.slice().sort(sorters[SV.sort]);
+  const maxE = Math.max(1, ...progs.map(p => p.enroll));
+  const upd = cur.uploadedAt?.toDate ? cur.uploadedAt.toDate() : cur.uploadedAt ? new Date(cur.uploadedAt) : null;
+  const red = cur.hasReduction;
+  const statsCards = [
+    [nf.format(T.enroll) + "명", "수강 인원 (강좌별 합)"],
+    [nf.format(T.people) + "명", "실제 인원 (중복 제외)"],
+    [nf.format(T.senior) + "명", `65세 이상 · ${svPct(T.senior, T.enroll)}`],
+    [nf.format(T.seniorPeople) + "명", `65세 이상 실제 인원 · ${svPct(T.seniorPeople, T.people)}`],
+    red ? [nf.format(T.reduced) + "명", `감면자 · ${svPct(T.reduced, T.enroll)}`] : ["자료 없음", "감면자 (파일에 감면 칸 없음)"],
+    [nf.format(progs.length) + "개", "수강생 있는 강좌"],
+  ];
+  const trend = list.slice().reverse();
+  v.innerHTML = `
+    <div class="sv-bar">
+      <div class="seg sv-qs" role="group" aria-label="분기 선택">${list.map(x => `<button type="button" data-svq="${esc(x.key)}" aria-pressed="${x.key === cur.key}">${esc(x.label)}</button>`).join("")}</div>
+      ${upBtn}
+    </div>
+    <p class="sv-note">65세 이상 = <b>${esc(cur.baseYear)}년생 이하</b> · 취소·대기 ${nf.format(T.cancelled)}건 제외${T.badBirth ? ` · 생년월일 확인 필요 ${T.badBirth}건(65세 미만으로 셈)` : ""}${upd ? ` · ${new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric" }).format(upd)} 올림` : ""}${cur._src === "local" ? " · 이 기기에만 저장됨" : ""}</p>
+    ${red ? "" : `<div class="banner" role="note"><span>이 파일에는 <b>감면 여부 칸이 없어서</b> 감면자는 셀 수 없었어요. 감면 구분이 들어 있는 엑셀을 올리면 함께 세어요.</span></div>`}
+    <div class="stats-box">${statsCards.map(([b, t]) => `<div class="stat"><b class="num">${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div>
+
+    <div class="sv-grid">
+      <section class="panel sv-main" aria-labelledby="h-svp">
+        <div class="sv-head">
+          <h2 id="h-svp">강좌별 현황 <small>막대: 전체 수강생 중 65세 이상(진한 색)</small></h2>
+          <div class="sel"><label class="sr" for="svSort">정렬</label><select id="svSort" autocomplete="off">${sortOpts.map(([k, n]) => `<option value="${k}" ${SV.sort === k ? "selected" : ""}>${n}</option>`).join("")}</select></div>
+        </div>
+        <div class="sv-table" role="table" aria-label="강좌별 65세 이상${red ? "·감면자" : ""} 현황">
+          <div class="sv-row sv-th" role="row"><span role="columnheader">강좌</span><span role="columnheader">수강</span><span role="columnheader">65세 이상</span>${red ? `<span role="columnheader">감면</span>` : ""}</div>
+          ${progs.map(p => `<div class="sv-row" role="row">
+            <span class="sv-name" role="cell"><b>${esc(p.name)}</b><span class="sv-track" aria-hidden="true"><i style="width:${(p.enroll / maxE * 100).toFixed(1)}%"><i style="width:${(p.enroll ? p.senior / p.enroll * 100 : 0).toFixed(1)}%"></i></i></span>${red && p.reduced ? `<small>${svTypes(p.types).map(([k, n]) => `${esc(k)} ${n}`).join(" · ")}</small>` : ""}</span>
+            <span class="num" role="cell"><em>수강</em>${nf.format(p.enroll)}</span>
+            <span class="num sv-sr" role="cell"><em>65세 이상</em><b>${nf.format(p.senior)}</b> <small>${svPct(p.senior, p.enroll)}</small></span>
+            ${red ? `<span class="num" role="cell"><em>감면</em>${nf.format(p.reduced)}</span>` : ""}
+          </div>`).join("")}
+          <div class="sv-row sv-sum" role="row"><span class="sv-name" role="cell"><b>합계</b><small>같은 분이 여러 강좌를 들으면 강좌마다 셌어요</small></span><span class="num" role="cell"><em>수강</em>${nf.format(T.enroll)}</span><span class="num sv-sr" role="cell"><em>65세 이상</em><b>${nf.format(T.senior)}</b> <small>${svPct(T.senior, T.enroll)}</small></span>${red ? `<span class="num" role="cell"><em>감면</em>${nf.format(T.reduced)}</span>` : ""}</div>
+        </div>
+      </section>
+
+      <div class="sv-side">
+        ${red ? `<section class="panel" aria-labelledby="h-svt"><h2 id="h-svt">감면 유형 <small>강좌별 합 · 실제 인원 ${nf.format(T.reducedPeople)}명</small></h2>
+          ${svTypes(T.reducedTypes).length ? hbars(svTypes(T.reducedTypes).map(([k, n]) => ({ k, n })), { value: r => r.n, max: Math.max(...Object.values(T.reducedTypes)), valueTxt: r => nf.format(r.n) + "명", sub: r => svPct(r.n, T.enroll) }) : `<p class="sv-note">감면자가 없어요.</p>`}</section>` : ""}
+        <section class="panel" aria-labelledby="h-svq"><h2 id="h-svq">분기별 추이 <small>65세 이상${red ? "·감면" : ""} / 수강 인원</small></h2>
+          ${trend.length > 1 ? `<div class="rows">${trend.map(x => `<div class="rank-row ${x.key === cur.key ? "hl" : ""}"><span class="rn"><b>${esc(x.label)}</b><small>수강 ${nf.format(x.total.enroll)}명 · 실제 ${nf.format(x.total.people)}명${x.hasReduction ? ` · 감면 ${nf.format(x.total.reduced)}명` : ""}</small></span><span class="rv num"><b>${nf.format(x.total.senior)}명</b><small>${svPct(x.total.senior, x.total.enroll)}</small></span></div>`).join("")}</div>`
+            : `<p class="sv-note">다음 분기 파일을 올리면 여기서 분기끼리 비교해 볼 수 있어요.</p>`}
+        </section>
+        <section class="panel" aria-labelledby="h-svs"><h2 id="h-svs">파일 속 신청 상태 <small>전체 ${nf.format(T.rows)}건</small></h2>
+          ${hbars(Object.entries(T.statusCounts).sort((a, b) => b[1] - a[1]).map(([k, n]) => ({ k, n })), { label: r => r.k.replace(/\s*\(.*\)$/, ""), value: r => r.n, max: T.rows, valueTxt: r => nf.format(r.n) + "건", sub: r => /취소|대기|반려|불가/.test(r.k) ? "제외" : "포함" })}
+        </section>
+        <div class="sv-acts">
+          <button class="btn btn-ghost" type="button" id="svCsv">표 내려받기 (CSV)</button>
+          ${cur._src !== "seed" ? `<button class="btn btn-ghost" type="button" data-svdel="${esc(cur.key)}">이 분기 지우기</button>` : ""}
+        </div>
+      </div>
+    </div>
+    ${privacy}`;
+}
+
+/** 파일 → 2차원 표. 연수구청 .xls는 사실 HTML 표라서 브라우저에서 바로 읽고, 진짜 엑셀은 SheetJS로 읽는다 */
+async function fileToGrid(file) {
+  const buf = await file.arrayBuffer();
+  const head = new TextDecoder("latin1").decode(buf.slice(0, 2048)).toLowerCase();
+  if (/<(table|html|!doctype)/.test(head)) {
+    const cs = (head.match(/charset=["']?([\w-]+)/) || [])[1];
+    let text;
+    try { text = new TextDecoder(cs || "utf-8", { fatal: true }).decode(buf); }
+    catch { text = new TextDecoder("euc-kr").decode(buf); }
+    const docu = new DOMParser().parseFromString(text, "text/html");
+    const table = [...docu.querySelectorAll("table")].sort((a, b) => b.rows.length - a.rows.length)[0];
+    if (!table) throw new Error("파일에서 표를 찾지 못했어요.");
+    return expandSpans([...table.rows].map(tr => [...tr.cells].map(c => ({ text: c.textContent, rowspan: c.rowSpan, colspan: c.colSpan }))));
+  }
+  const XLSX = await import("https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs");
+  const wb = XLSX.read(buf, { type: "array", cellDates: false });
+  const ws = wb.Sheets[wb.SheetNames[0]];
+  return XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: "" });
+}
+async function onStatsFile(file) {
+  toast("파일을 읽는 중…");
+  try {
+    const grid = await fileToGrid(file);
+    const g = aggregate(grid, { fileName: file.name });
+    SV.pending = { grid, fileName: file.name, agg: g };
+    openSvForm();
+  } catch (e) {
+    console.warn(e);
+    toast(e.message || "파일을 읽지 못했어요");
+  }
+}
+function svPreview(a) {
+  const T = a.total;
+  return `<div class="stats-box sv-prev">${[
+    [nf.format(T.enroll) + "명", "수강 인원"], [nf.format(T.senior) + "명", `65세 이상 · ${svPct(T.senior, T.enroll)}`],
+    a.hasReduction ? [nf.format(T.reduced) + "명", "감면자"] : ["없음", "감면 칸"], [nf.format(a.programs.length) + "개", "강좌"],
+  ].map(([b, t]) => `<div class="stat"><b class="num">${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div>
+  <p class="sv-note">65세 이상 = ${esc(a.baseYear)}년생 이하 · 전체 ${nf.format(T.rows)}건 중 취소·대기 ${nf.format(T.cancelled)}건 제외${T.badBirth ? ` · 생년월일 확인 필요 ${T.badBirth}건` : ""}${a.hasReduction ? "" : " · 감면 칸이 없어 감면자는 세지 않았어요"}</p>
+  ${svAll().some(x => x.key === a.key) ? `<p class="err" style="color:var(--warn)">${esc(a.label)} 현황이 이미 있어요. 저장하면 새 파일 기준으로 바뀌어요.</p>` : ""}`;
+}
+function openSvForm() {
+  const a = SV.pending.agg;
+  const y = new Date().getFullYear();
+  const years = [...new Set([a.year, y - 1, y, y + 1])].sort();
+  openSheet(`<form id="svForm" novalidate>
+    <p class="sv-note" style="margin-top:0">${esc(SV.pending.fileName)}</p>
+    <div class="form-grid">
+      <label class="field"><span>연도</span><select id="svYear" name="year">${years.map(x => `<option ${x === a.year ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+      <label class="field"><span>분기</span><select id="svQ" name="q">${[1, 2, 3, 4].map(x => `<option value="${x}" ${x === a.q ? "selected" : ""}>${x}분기</option>`).join("")}</select></label>
+    </div>
+    <div id="svPrev">${svPreview(a)}</div>
+    <div class="acts"><button class="btn btn-ghost" type="button" data-close>취소</button><button class="btn btn-primary" type="submit">현황 저장</button></div>
+  </form>`, "분기 현황 올리기");
+}
+function svRecalc() {
+  const f = $("#svForm"); if (!f || !SV.pending) return;
+  const year = Number(f.year.value), q = Number(f.q.value);
+  SV.pending.agg = aggregate(SV.pending.grid, { fileName: SV.pending.fileName, year, q });
+  $("#svPrev").innerHTML = svPreview(SV.pending.agg);
+}
+async function onStatsSave(f) {
+  if (!SV.pending) return closeSheet();
+  const a = SV.pending.agg;
+  const btn = f.querySelector("button[type=submit]");
+  btn.disabled = true; btn.textContent = "저장하는 중…";
+  try {
+    if (SV.mode === "cloud") await setDoc(doc(db, "stats", a.key), { ...a, uploadedAt: serverTimestamp() });
+    else { SV.cloud = SV.cloud.filter(x => x.key !== a.key).concat({ ...a, uploadedAt: Date.now() }); ls.set("stats", SV.cloud); }
+    SV.sel = a.key; SV.pending = null;
+    closeSheet(); renderStats();
+    toast(`${a.label} 현황을 저장했어요`);
+  } catch (e) {
+    console.warn(e);
+    btn.disabled = false; btn.textContent = "현황 저장";
+    toast("저장하지 못했어요. 잠시 뒤 다시 해 주세요.");
+  }
+}
+function svCsv() {
+  const cur = svAll().find(x => x.key === SV.sel) || svAll()[0]; if (!cur) return;
+  const red = cur.hasReduction;
+  const q = s => `"${String(s).replace(/"/g, '""')}"`;
+  const head = ["강좌", "수강 인원", "65세 이상", "65세 이상 비율(%)", ...(red ? ["감면자", "감면 유형"] : [])];
+  const row = (n, p) => [n, p.enroll, p.senior, p.enroll ? (p.senior / p.enroll * 100).toFixed(1) : "", ...(red ? [p.reduced, svTypes(p.types || p.reducedTypes).map(([k, c]) => `${k} ${c}`).join(" / ")] : [])];
+  const lines = [head, ...cur.programs.map(p => row(p.name, p)), row("합계(강좌별 합)", { ...cur.total, types: cur.total.reducedTypes }),
+    ["실제 인원(중복 제외)", cur.total.people, cur.total.seniorPeople, cur.total.people ? (cur.total.seniorPeople / cur.total.people * 100).toFixed(1) : "", ...(red ? [cur.total.reducedPeople, ""] : [])]];
+  const blob = new Blob(["﻿" + lines.map(r => r.map(q).join(",")).join("\r\n")], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `동춘1동_수강생현황_${cur.key}.csv`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function onStatsClick(e) {
+  const t = e.target;
+  const q = t.closest("[data-svq]");
+  if (q) { SV.sel = q.dataset.svq; renderStats(); return true; }
+  if (t.closest("#svCsv")) { svCsv(); return true; }
+  const del = t.closest("[data-svdel]");
+  if (del) {
+    const key = del.dataset.svdel;
+    const x = svAll().find(y => y.key === key);
+    if (x && confirm(`${x.label} 현황을 지울까요? 되돌릴 수 없어요.`)) {
+      (SV.mode === "cloud" ? deleteDoc(doc(db, "stats", key)) : Promise.resolve(ls.set("stats", SV.cloud = SV.cloud.filter(y => y.key !== key))))
+        .then(() => { SV.sel = ""; renderStats(); toast("현황을 지웠어요"); });
+    }
+    return true;
+  }
+  return false;
 }
 
 /* ================= 공강 제안 ================= */
@@ -1100,6 +1321,7 @@ function buildPrint(f) {
 
 /* ================= 이벤트 ================= */
 document.addEventListener("click", e => {
+  if (onStatsClick(e)) return;
   const t = e.target;
   const tab = t.closest("[data-tab]");
   if (tab) return go(tab.dataset.tab);
@@ -1160,6 +1382,9 @@ document.addEventListener("change", e => {
   if (id === "fStatus") { S.ui.status = e.target.value; render(); }
   if (id === "dTerm") { D.term = e.target.value; renderDash(); }
   if (id === "dTarget") { D.target = e.target.value; renderDash(); }
+  if (id === "svSort") { SV.sort = e.target.value; renderStats(); }
+  if (id === "svFile") { const f = e.target.files?.[0]; e.target.value = ""; if (f) onStatsFile(f); }
+  if (e.target.closest("#svForm") && ["svYear", "svQ"].includes(id)) svRecalc();
   if (id === "fGone") { S.ui.gone = e.target.checked; ls.set("showGone", S.ui.gone); render(); }
   if (id === "fProgram") {
     S.ui.program = e.target.value;
@@ -1174,6 +1399,7 @@ document.addEventListener("submit", e => {
   if (f.id === "loginForm") return onLoginSubmit(e);
   if (f.id === "pwForm") return onPwSubmit(f);
   if (f.id === "propForm") return onPropSubmit(f);
+  if (f.id === "svForm") return onStatsSave(f);
   if (f.id === "printForm") { buildPrint(f); closeSheet(); setTimeout(() => window.print(), 300); return; }
   if (f.id === "hoursForm") {
     const d = Object.fromEntries(new FormData(f));
@@ -1210,7 +1436,7 @@ addEventListener("beforeunload", e => { if ($("#sheet").dataset.dirty === "1") {
 /* ================= 시작 ================= */
 let started = false;
 onAuthStateChanged(auth, async user => {
-  if (!user) { unsub && unsub(); unsub = null; started = false; return showLogin(); }
+  if (!user) { unsub && unsub(); unsub = null; svUnsub && svUnsub(); svUnsub = null; started = false; return showLogin(); }
   $("#login").hidden = true;
   $("#app").hidden = false;
   $("#pw").value = "";
@@ -1220,6 +1446,7 @@ onAuthStateChanged(auth, async user => {
   $("#hello").textContent = (h < 11 ? "좋은 아침이에요" : h < 18 ? "안녕하세요" : "오늘도 수고 많으셨어요") + ", 관리자님";
   await loadData();
   subscribeProposals();
+  subscribeStats();
   go(location.hash.slice(1) || "tt", { push: false });
 });
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
