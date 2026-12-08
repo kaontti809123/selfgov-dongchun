@@ -545,6 +545,10 @@ function segment(p) {
   if (/남성/.test(t)) return "성인 남성";
   return "성인 (낮)";
 }
+/** 신청층 색: 대시보드 모든 패널에서 같은 신청층은 같은 색 */
+const SEG_COLOR = { "성인 (낮)": "var(--blue)", "직장인·저녁": "var(--orange)", "어르신·시니어": "var(--purple)", "어린이": "var(--green)", "청소년": "var(--red)", "부모·가족": "var(--c-digital)", "성인 여성": "var(--c-music)", "성인 남성": "var(--slate-3)" };
+const segColor = k => SEG_COLOR[k] || "var(--slate-3)";
+const catKeyByName = n => Object.keys(CATS).find(k => CATS[k].name === n) || "etc";
 const partOfDay = slots => { if (!slots?.length) return null; const m = toMin(slots[0].start); return m < 12 * 60 ? "오전" : m < 18 * 60 ? "오후" : "저녁"; };
 const feeBand = f => f == null ? null : f === 0 ? "무료" : f < 30000 ? "3만원 미만" : f < 50000 ? "3~5만원" : f < 70000 ? "5~7만원" : "7만원 이상";
 const pctTxt = v => Math.round(v * 100) + "%";
@@ -555,11 +559,12 @@ function agg(rows, keyFn, order) {
   if (order) arr.sort((a, b) => order.indexOf(a.k) - order.indexOf(b.k)); else arr.sort((a, b) => b.rate - a.rate || b.ap - a.ap);
   return arr;
 }
-/** 가로 막대: 한 가지 색(로열), 강조 행만 진하게. 숫자는 글자로 함께 보여 표 역할도 한다 */
-function hbars(rows, { label = r => r.k, value = r => r.rate, valueTxt = r => pctTxt(r.rate), sub = r => `${r.n}개 강좌 · 신청 ${nf.format(r.ap)}명`, hl = () => false, max = 1 } = {}) {
+/** 가로 막대: 기본 블루, color로 행마다 색(분야·신청층), 강조 행만 진하게. 숫자는 글자로 함께 보여 표 역할도 한다 */
+function hbars(rows, { label = r => r.k, value = r => r.rate, valueTxt = r => pctTxt(r.rate), sub = r => `${r.n}개 강좌 · 신청 ${nf.format(r.ap)}명`, hl = () => false, max = 1, color = () => "" } = {}) {
   return `<div class="hbars" role="table">${rows.map(r => {
     const v = Math.max(0, Math.min(1, value(r) / max));
-    return `<div class="hbar ${hl(r) ? "hl" : ""}" role="row" title="${esc(label(r))}: ${esc(valueTxt(r))} · ${esc(sub(r))}">
+    const c = color(r);
+    return `<div class="hbar ${hl(r) ? "hl" : ""}" role="row"${c ? ` style="--bc:${c}"` : ""} title="${esc(label(r))}: ${esc(valueTxt(r))} · ${esc(sub(r))}">
       <span class="hb-l" role="cell">${esc(label(r))}</span>
       <span class="hb-t" role="cell" aria-hidden="true"><i style="width:${(v * 100).toFixed(1)}%"></i></span>
       <span class="hb-v num" role="cell"><b>${esc(valueTxt(r))}</b><small>${esc(sub(r))}</small></span>
@@ -625,50 +630,70 @@ function renderDash() {
     </div>
 
     <div class="dash-grid">
-      <section class="panel span2" aria-labelledby="h-top">
+      <section class="panel span2" style="--pc:var(--blue)" aria-labelledby="h-top">
         <h2 id="h-top">인기 프로그램 TOP 10 <small>신청률 높은 순 · 같으면 신청 인원 많은 순 · 정원보다 많이 받은 강좌는 100%를 넘어요</small></h2>
-        <div class="rows">${top.map(({ p, terms, ap: a, cap: c, rate }, i) => `<div class="rank-row ${p.dong === HOME ? "hl" : ""}">
+        <div class="rows rows-2" style="--rows:${Math.ceil(top.length / 2)}">${top.map(({ p, terms, ap: a, cap: c, rate }, i) => `<div class="rank-row ${p.dong === HOME ? "hl" : ""}">
           <span class="rk num">${i + 1}</span>
           <span class="rn"><b>${esc(shortTitle(p.title))}</b><small>${esc(p.dong)} · ${esc(segment(p))} · ${esc(groupSlots(p.slots) || "")} · ${won(p.fee)}${terms > 1 ? ` · ${terms}개 기수 합산` : ""}</small></span>
           <span class="rv num"><b>${pctTxt(rate)}</b><small>${nf.format(a)}/${nf.format(c)}명</small></span>
         </div>`).join("")}</div>
       </section>
 
-      <section class="panel" aria-labelledby="h-cat">
+      <section class="panel" style="--pc:var(--green)" aria-labelledby="h-cat">
         <h2 id="h-cat">분야별 인기 <small>평균 신청률</small></h2>
-        ${hbars(byCat)}
+        ${hbars(byCat, { color: r => `var(--c-${catKeyByName(r.k)})` })}
       </section>
 
-      <section class="panel" aria-labelledby="h-target">
-        <h2 id="h-target">신청층별 비중 <small>교육대상 + 강좌 이름·시간으로 나눈 신청 인원</small></h2>
-        ${hbars(byTarget.slice().sort((a, b) => b.ap - a.ap), { value: r => r.ap, max: Math.max(...byTarget.map(r => r.ap)), valueTxt: r => pctTxt(ap ? r.ap / ap : 0), sub: r => `${nf.format(r.ap)}명 · 평균 신청률 ${pctTxt(r.rate)}` })}
-      </section>
-
-      <section class="panel" aria-labelledby="h-ct">
+      <section class="panel" style="--pc:var(--purple)" aria-labelledby="h-ct">
         <h2 id="h-ct">분야별 주 신청 대상 <small>신청 인원이 가장 많은 대상</small></h2>
-        <div class="rows">${catTarget.map(({ cat, t }) => `<div class="mini-row"><span class="mr-l">${esc(cat)}</span><span class="mr-v">${t.slice(0, 3).map((x, i) => `<span class="${i ? "" : "lead"}">${esc(x.k)} <small class="num">${pctTxt(x.ap / Math.max(1, t.reduce((a, y) => a + y.ap, 0)))}</small></span>`).join("")}</span></div>`).join("")}</div>
+        <div class="sk-rows" role="table">${catTarget.map(({ cat, t }) => {
+          const tot = Math.max(1, t.reduce((a, y) => a + y.ap, 0));
+          const top3 = t.slice(0, 3);
+          const rest = tot - top3.reduce((a, y) => a + y.ap, 0);
+          return `<div class="sk-row" role="row">
+            <span class="sk-l" role="cell">${esc(cat)}</span>
+            <span class="sk-bar" aria-hidden="true">${top3.map(x => `<i style="width:${(x.ap / tot * 100).toFixed(1)}%;--bc:${segColor(x.k)}"></i>`).join("")}${rest > 0 ? `<i class="rest" style="width:${(rest / tot * 100).toFixed(1)}%"></i>` : ""}</span>
+            <span class="sk-v" role="cell">${top3.map((x, i) => `<span class="${i ? "" : "lead"}" style="--bc:${segColor(x.k)}">${esc(x.k)} <small class="num">${pctTxt(x.ap / tot)}</small></span>`).join("")}</span>
+          </div>`;
+        }).join("")}</div>
       </section>
 
-      <section class="panel" aria-labelledby="h-time">
-        <h2 id="h-time">시간대·요일별 신청률</h2>
-        ${hbars(byPart)}
-        <div style="height:12px"></div>
-        ${hbars(byDay, { sub: r => `${r.n}개 강좌` })}
+      <section class="panel" style="--pc:var(--orange)" aria-labelledby="h-target">
+        <h2 id="h-target">신청층별 비중 <small>교육대상 + 강좌 이름·시간으로 나눈 신청 인원</small></h2>
+        ${hbars(byTarget.slice().sort((a, b) => b.ap - a.ap), { value: r => r.ap, max: Math.max(...byTarget.map(r => r.ap)), valueTxt: r => pctTxt(ap ? r.ap / ap : 0), sub: r => `${nf.format(r.ap)}명 · 평균 신청률 ${pctTxt(r.rate)}`, color: r => segColor(r.k) })}
       </section>
 
-      <section class="panel" aria-labelledby="h-fee">
-        <h2 id="h-fee">수강료별 신청률</h2>
-        ${hbars(byFee)}
-      </section>
-
-      <section class="panel" aria-labelledby="h-dong">
+      <section class="panel rspan2" style="--pc:var(--slate-3)" aria-labelledby="h-dong">
         <h2 id="h-dong">동별 평균 신청률 <small>동춘1동 강조</small></h2>
         ${hbars(byDong, { hl: r => r.k === HOME, sub: r => `${r.n}개 강좌${r.n < 10 ? " (표본 적음)" : ""}` })}
       </section>
 
-      <section class="panel span2" aria-labelledby="h-idea">
+      <section class="panel" style="--pc:var(--red)" aria-labelledby="h-fee">
+        <h2 id="h-fee">수강료별 신청률</h2>
+        ${hbars(byFee)}
+      </section>
+
+      <section class="panel span2" style="--pc:var(--blue)" aria-labelledby="h-time">
+        <h2 id="h-time">시간대·요일별 신청률</h2>
+        <div class="time-wrap">
+          <div class="part-tiles" role="table" aria-label="시간대별 신청률">${byPart.map(r => `<div class="ptile" role="row" title="${esc(r.k)}: ${pctTxt(r.rate)} · ${r.n}개 강좌 · 신청 ${nf.format(r.ap)}명">
+            <span class="pt-l" role="cell">${esc(r.k)}</span>
+            <b class="num" role="cell">${pctTxt(r.rate)}</b>
+            <span class="pt-t" aria-hidden="true"><i style="width:${Math.min(100, r.rate * 100).toFixed(1)}%"></i></span>
+            <small class="num" role="cell">${r.n}개 강좌 · 신청 ${nf.format(r.ap)}명</small>
+          </div>`).join("")}</div>
+          <div class="vbars" role="table" aria-label="요일별 신청률">${byDay.map(r => `<div class="vbar" role="row" title="${esc(r.k)}요일: ${pctTxt(r.rate)} · ${r.n}개 강좌">
+            <b class="num" role="cell">${pctTxt(r.rate)}</b>
+            <span class="vb-t" aria-hidden="true"><i style="height:${Math.min(100, r.rate * 100).toFixed(1)}%"></i></span>
+            <span class="vb-l" role="cell">${esc(r.k)}</span>
+            <small class="num" role="cell">${r.n}개</small>
+          </div>`).join("")}</div>
+        </div>
+      </section>
+
+      <section class="panel span2" style="--pc:var(--green)" aria-labelledby="h-idea">
         <h2 id="h-idea">동춘1동에 없는 인기 프로그램 <small>다른 동에서 신청률이 높은 강좌 · 공강 제안에 바로 쓸 수 있어요</small></h2>
-        ${ideas.length ? `<div class="rows">${ideas.map(g => `<div class="rank-row">
+        ${ideas.length ? `<div class="rows rows-2" style="--rows:${Math.ceil(ideas.length / 2)}">${ideas.map(g => `<div class="rank-row">
           <span class="rn"><b>${esc(g.k)}</b><small>${g.dongs}개 동에서 운영 · ${esc(CATS[catOf(g.sample)].name)} · ${esc(segment(g.sample))} · 예: ${esc(g.sample.dong)} ${esc(groupSlots(g.sample.slots) || "")} ${won(g.sample.fee)}</small></span>
           <span class="rv num"><b>${pctTxt(g.rate)}</b><small>${nf.format(g.ap)}/${nf.format(g.cap)}명</small></span>
           <button class="btn btn-ghost" type="button" data-idea="${esc(JSON.stringify({ title: g.k, category: catOf(g.sample), target: g.sample.target || "일반", fee: g.sample.fee ?? "", capacity: g.sample.capacity || "", reason: `연수구 ${g.dongs}개 동에서 운영, 평균 신청률 ${pctTxt(g.rate)} (${g.ap}/${g.cap}명)` }))}">제안</button>
