@@ -16,9 +16,9 @@
   - 서체 Pretendard(jsDelivr CDN).
 - **Firebase** (CDN 10.12.2, `app.js` 상단에서 import)
   - Auth: 관리자 **공용 계정 하나**(`ADMIN_EMAIL`). 화면에서는 비밀번호만 입력. 첫 로그인 때 `INITIAL_PW_HASH`(SHA-256)와 맞으면 계정을 만든다. 비밀번호는 설정 화면에서 변경.
-  - Firestore: `proposals` 컬렉션(공강 제안)만 사용. 규칙은 `firestore.rules`(로그인한 사람만 읽기·쓰기). 규칙이 막혀 있으면 자동으로 `localStorage`에 저장하는 "이 기기에만" 모드로 바뀐다 (`S.propMode = "local"`).
+  - Firestore: `proposals`(공강 제안), `stats`(분기별 수강생 현황, 인원 수만) 두 컬렉션. 규칙은 `firestore.rules`(로그인한 사람만 읽기·쓰기). 규칙이 막혀 있으면 자동으로 `localStorage`에 저장하는 "이 기기에만" 모드로 바뀐다 (`S.propMode = "local"`).
 - **수집기**: Python 3 (`requests`, `beautifulsoup4`). `scraper/scrape.py`.
-- **자동화·배포**: GitHub Actions(README 기준 `.github/workflows/sync.yml`, `analyze.yml`)가 수집 결과를 `data/`에 커밋하고, 정적 호스팅(GitHub Pages로 추정)으로 서비스한다. ※ 업로드된 사본에는 `.github/` 폴더가 없으니 실제 저장소에서 확인할 것.
+- **자동화·배포**: GitHub Actions `.github/workflows/sync.yml`(매일 동춘1동), `analyze.yml`(매주 전체 동)이 수집 결과를 `data/`에 커밋한다. 사이트는 이 저장소를 정적 호스팅으로 서비스한다.
 - **PWA**: `manifest.webmanifest`, `sw.js`(서비스 워커), `icons/`.
 
 ## 폴더 구조
@@ -26,7 +26,7 @@
 | 경로 | 역할 |
 | --- | --- |
 | `index.html` | 로그인 화면, 앱 뼈대(사이드 메뉴(휴대폰은 서랍)·상단 바·각 view 섹션), 상세 시트, 토스트, 인쇄 영역 |
-| `app.js` | 앱 전체 로직 (약 1,200줄, 아래 "app.js 구성" 참고) |
+| `app.js` | 앱 전체 로직 (약 1,500줄, 아래 "app.js 구성" 참고) |
 | `app.css` | 전체 스타일. 디자인 기준은 `DESIGN.md` |
 | `DESIGN.md` | 디자인 시스템 문서 (색·글자·모양·움직임·화면 구성) |
 | `README.md` | 운영자용 짧은 안내 (재수집, 실패 시 대처) |
@@ -42,8 +42,10 @@
 | `data/stats.json` | 처음 넣어 둔 분기 현황 집계 (인원 수만). 이후 분기는 사이트에서 올려 Firestore `stats/{2026-Q4}`에 저장 |
 | `data/debug/` | 파싱 확인용 원문 (`list_page1.html`, `sample_details.json`) |
 | `icons/` | 파비콘, 앱 아이콘, maskable 아이콘 |
+| `.github/workflows/` | `sync.yml`(매일 수집, 실패 시 낮 12시 재시도), `analyze.yml`(매주 월요일 전체 동 수집) |
+| `.claude/settings.json`, `.impeccable/config.json` | Claude Code 플러그인 설정, impeccable 디자인 검사 제외 설정 |
 
-`data/` 아래 JSON은 **수집기가 만드는 결과물**이다. 손으로 고치지 않는다.
+`data/` 아래 JSON은 **수집기가 만드는 결과물**이다(`data/stats.json`만 예외로 처음 한 번 넣어 둔 집계). 손으로 고치지 않는다.
 
 ### 강좌 데이터 모양 (`programs[]` 한 항목)
 
@@ -77,10 +79,10 @@ python scraper/scrape.py --all  # 연수구 전체 동 → data/all/programs.jso
 ## app.js 구성
 
 - **설정**: `firebaseConfig`, `ADMIN_EMAIL`, `INITIAL_PW_HASH`
-- **상태**: 전역 객체 `S` (`programs`, `removed`, `changes`, `proposals`, `propMode`, `ui`, `hours`). 대시보드 데이터는 `D`(탭을 열 때 `data/all/programs.json`을 늦게 불러옴).
-- **상수**: `DAYS`(월~일), `CATS`(강좌 이름 정규식으로 분류: 운동·예술·어학·디지털·음악·기타), `TABS`(tt, list, dash, propose, log, settings), `STATE_NAME`
+- **상태**: 전역 객체 `S` (`programs`, `removed`, `changes`, `proposals`, `propMode`, `ui`, `hours`). 대시보드 데이터는 `D`(탭을 열 때 `data/all/programs.json`을 늦게 불러옴), 수강생 현황은 `SV`(`data/stats.json` + Firestore `stats`).
+- **상수**: `DAYS`(월~일), `CATS`(강좌 이름 정규식으로 분류: 운동·예술·어학·디지털·음악·기타), `TABS`(tt, list, dash, stats, propose, log, settings), `STATE_NAME`
 - **도우미**: `$`, `esc`(HTML 이스케이프), `toMin`/`hm`(시각↔분), `won`, `catOf`, `isCancelled`, `state(p)`(open/full/closed/gone/cancel)
-- **화면 함수**: `renderTT`(시간표, `dayView`/`weekView`), `renderList`, `renderDash`, `renderPropose`, `renderLog`, `renderSettings`, `detailHTML`, `openSheet`/`closeSheet`, `openPropForm`, `buildPrint`
+- **화면 함수**: `renderTT`(시간표, `dayView`/`weekView`), `renderList`, `renderDash`, `renderStats`(집계는 `stats.js`의 `aggregate`), `renderPropose`, `renderLog`, `renderSettings`, `detailHTML`, `openSheet`/`closeSheet`, `openPropForm`, `buildPrint`
 - **흐름**: `onAuthStateChanged` → `loadData()` → `subscribeProposals()` → `go(탭)`. 탭은 `location.hash`(`#tt`, `#list` …)로 바뀐다. 상세는 `history.pushState`로 열고 뒤로가기로 닫는다.
 - 사용자 설정은 `localStorage`(`theme`, `ttMode`, `showGone`, `hours`, 로컬 제안 `proposals`).
 
@@ -96,7 +98,7 @@ python scraper/scrape.py --all  # 연수구 전체 동 → data/all/programs.jso
 - 접근성: 누르는 요소 44px 이상, `aria-*`·포커스 트랩·`prefers-reduced-motion` 처리를 유지한다.
 - Firebase 웹 설정값(`apiKey` 등)은 공개돼도 되는 값이지만, 비밀번호 평문은 코드에 두지 않는다 (해시만).
 
-## 디자인 시스템 (요약 — 자세한 건 `DESIGN.md`, v16 개편)
+## 디자인 시스템 (요약 — 자세한 건 `DESIGN.md`, v16 개편 · v17 대시보드)
 
 **원칙**: 시간표가 주인공 · 글자는 자르지 않기(줄바꿈 우선) · 모든 메뉴 하나의 체계(선택은 블루 채움 알약) · 손가락 기준(44px) · 디자인 개편 때 기능은 바꾸지 않기.
 
@@ -106,4 +108,5 @@ python scraper/scrape.py --all  # 연수구 전체 동 → data/all/programs.jso
 - 시간표 블록: `--surface-2` 면 + 왼쪽 3px 분야 막대. 마감은 회색 막대·흐린 제목, 제안은 그린 점선. 블록 높이로 제목 줄 수(`--lines`)를 계산하고, 겹친 블록은 `.narrow`.
 - 반경 `--r-s` 8 / `--r-m` 12 / `--r-l` 18 / 알약 999.
 - **반응형**: 900px 미만은 상단 고정 바 + 메뉴 버튼 → 왼쪽 서랍(`#rail`, `.app.nav-open`, `setNav()`), 하단 탭바 없음, 필터는 접기(`#filterMore`). 900px 이상은 왼쪽 사이드 메뉴(접기 가능), 1시간 72px. 1100px 이상 목록+상세 2단.
+- **대시보드(v17)**: 패널 위 짧은 색 막대(`--pc`), 넓은 화면 2단, 막대 색은 분야 색·신청층 색(`SEG_COLOR`)·동별은 회색+동춘1동만 블루. 패널 폭 560px 이하면 컨테이너 쿼리로 쌓는다.
 - **인쇄**: A4 흰 바탕 (화면 디자인과 별개).
