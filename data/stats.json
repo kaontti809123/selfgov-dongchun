@@ -1,0 +1,234 @@
+{
+ "note": "분기별 수강생 현황 집계 (개인정보 없음, 인원 수만). 사이트에서 올린 분기는 Firestore stats 컬렉션에 저장돼요.",
+ "quarters": [
+  {
+   "key": "2026-Q4",
+   "year": 2026,
+   "q": 4,
+   "label": "2026년 4분기",
+   "baseYear": 1961,
+   "hasReduction": false,
+   "fileName": "01.수강생 전체202612.xls",
+   "total": {
+    "rows": 772,
+    "cancelled": 195,
+    "badBirth": 1,
+    "statusCounts": {
+     "결제완료 (신청 및 결제 완료)": 528,
+     "취소 완료 (결제 후 취소)": 97,
+     "자동취소": 48,
+     "신청취소완료 (결제 전 취소)": 38,
+     "신청취소완료": 9,
+     "접수완료": 49,
+     "신청취소요청": 3
+    },
+    "enroll": 577,
+    "senior": 209,
+    "reduced": 0,
+    "people": 499,
+    "seniorPeople": 182,
+    "reducedPeople": 0,
+    "reducedTypes": {}
+   },
+   "programs": [
+    {
+     "name": "근력스트레칭 시니어반",
+     "enroll": 25,
+     "senior": 25,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "신바람 행복 노래교실",
+     "enroll": 26,
+     "senior": 19,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "세대공감 스마트폰 교실",
+     "enroll": 19,
+     "senior": 19,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "라인댄스(초급)",
+     "enroll": 30,
+     "senior": 17,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "사교댄스(자유반)-여성",
+     "enroll": 23,
+     "senior": 16,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "사교댄스(자유반)-남성",
+     "enroll": 20,
+     "senior": 15,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "라인댄스(중급)",
+     "enroll": 23,
+     "senior": 14,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "감성 캘리그라피",
+     "enroll": 20,
+     "senior": 13,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "근력스트레칭",
+     "enroll": 30,
+     "senior": 12,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "보태니컬 아트 - 색연필 꽃그림",
+     "enroll": 14,
+     "senior": 7,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "소도구 필라테스 요가",
+     "enroll": 31,
+     "senior": 6,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "〔신규/야간〕수채화취미반",
+     "enroll": 20,
+     "senior": 6,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "[야간] 캘리그라피 저녁반",
+     "enroll": 14,
+     "senior": 5,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "힐링빈야사요가",
+     "enroll": 29,
+     "senior": 4,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "줌바댄스 A",
+     "enroll": 28,
+     "senior": 4,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "[야간] 힐링요가 저녁반",
+     "enroll": 26,
+     "senior": 4,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "〔신규〕파크골프취미반",
+     "enroll": 18,
+     "senior": 4,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "원어민표현으로 함께하는 생활영어(심화)",
+     "enroll": 10,
+     "senior": 4,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "줌바댄스 B",
+     "enroll": 30,
+     "senior": 3,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "[야간] 줌바댄스 저녁반",
+     "enroll": 25,
+     "senior": 3,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "[야간] 어반스케치 - 풍경스케치",
+     "enroll": 20,
+     "senior": 3,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "〔신규〕타로카드배우기(취미반)",
+     "enroll": 16,
+     "senior": 2,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "원어민표현으로 함께하는 생활영어(중급)",
+     "enroll": 3,
+     "senior": 2,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "원어민표현으로 함께하는 생활영어(초급)",
+     "enroll": 8,
+     "senior": 1,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "부동산경매(심화)",
+     "enroll": 6,
+     "senior": 1,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "[야간] 다이어트댄스저녁반",
+     "enroll": 30,
+     "senior": 0,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "[야간] 줌바댄스화목저녁반",
+     "enroll": 28,
+     "senior": 0,
+     "reduced": 0,
+     "types": {}
+    },
+    {
+     "name": "손뜨개교실",
+     "enroll": 5,
+     "senior": 0,
+     "reduced": 0,
+     "types": {}
+    }
+   ],
+   "uploadedAt": "2026-12-08T16:40:00+09:00"
+  }
+ ]
+}

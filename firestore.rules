@@ -5,5 +5,9 @@ service cloud.firestore {
     match /proposals/{id} {
       allow read, write: if request.auth != null;
     }
+    // 분기별 수강생 현황 (인원 수만, 개인정보 없음)
+    match /stats/{id} {
+      allow read, write: if request.auth != null;
+    }
   }
 }

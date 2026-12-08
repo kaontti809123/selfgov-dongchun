@@ -733,3 +733,48 @@ main{padding:8px 16px calc(32px + env(safe-area-inset-bottom));outline:none}
 .btn-dark{background:var(--surface-3);color:var(--ink)}
 .btn-dark:hover{background:color-mix(in srgb,var(--surface-3) 80%,var(--brand))}
 .legend .lg i.lg-closed{background:var(--surface-3);opacity:1}
+
+/* ---------- 수강생 현황 (65세 이상·감면자) ---------- */
+.sv-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sv-qs{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.sv-qs button{white-space:nowrap}
+.sv-up{cursor:pointer}
+.sv-up:focus-within{outline:2px solid var(--brand);outline-offset:2px}
+.sv-lead{margin:0;color:var(--sub);font-size:14px;line-height:1.6;word-break:keep-all;flex:1 1 280px}
+.sv-note{margin:0 0 14px;color:var(--sub);font-size:13px;line-height:1.6;word-break:keep-all}
+.sv-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+@media (min-width:1100px){.sv-grid{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);align-items:start}}
+.sv-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.sv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sv-head h2{margin:0}
+.sv-head .sel{position:relative}
+.sv-head select{min-height:44px;padding:0 36px 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink);appearance:none;-webkit-appearance:none;font-weight:600;font-size:13px}
+.sv-head .sel::after{content:"";position:absolute;right:15px;top:50%;width:7px;height:7px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sv-table{border-radius:var(--r-m);background:var(--surface-2);overflow:hidden}
+.sv-row{display:grid;grid-template-columns:minmax(0,1fr) 64px 112px;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line)}
+.sv-table:has(.sv-th span:nth-child(4)) .sv-row{grid-template-columns:minmax(0,1fr) 60px 108px 60px}
+.sv-row:last-child{border-bottom:0}
+.sv-row>span:not(.sv-name){text-align:right;font-size:14px}
+.sv-row em{display:none;font-style:normal}
+.sv-th{padding-top:9px;padding-bottom:9px;font-size:12px;font-weight:600;color:var(--sub)}
+.sv-th>span{font-size:12px!important}
+.sv-th>span:first-child{text-align:left!important}
+.sv-name{min-width:0}
+.sv-name b{display:block;font-size:14px;line-height:1.4;word-break:keep-all}
+.sv-name small{display:block;font-size:12px;color:var(--sub);margin-top:4px;word-break:keep-all}
+.sv-track{display:block;height:6px;margin-top:7px;border-radius:999px;background:color-mix(in srgb,var(--sub) 10%,transparent);overflow:hidden}
+.sv-track>i{display:block;height:100%;border-radius:999px;background:color-mix(in srgb,var(--brand) 30%,transparent)}
+.sv-track>i>i{background:var(--brand)}
+.sv-sr b{color:var(--brand);font-size:15px}
+.sv-sr small{font-size:12px;color:var(--sub)}
+.sv-sum{background:var(--brand-soft)}
+.sv-acts{display:flex;gap:8px;flex-wrap:wrap}
+.stats-box.sv-prev{margin:0 0 10px;padding:2px 0 4px;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+@media (max-width:599px){
+  .sv-row,.sv-table:has(.sv-th span:nth-child(4)) .sv-row{grid-template-columns:repeat(3,auto) 1fr;gap:4px 14px}
+  .sv-row .sv-name{grid-column:1/-1}
+  .sv-row>span:not(.sv-name){text-align:left;font-size:13px}
+  .sv-row em{display:inline;color:var(--sub);font-size:12px;margin-right:5px}
+  .sv-th{display:none}
+  .sv-up{width:100%}
+}
