@@ -69,7 +69,7 @@ python scraper/scrape.py --all  # 연수구 전체 동 → data/all/programs.jso
 ```
 
 - 요청 사이 1.2초 쉰다(`DELAY`). 구청 서버 배려이니 줄이지 않는다.
-- 자동 실행: 매일 새벽 3시(KST) 동춘1동, 매주 월요일 새벽 전체 동. GitHub → Actions → "동춘1동 강좌 동기화" → Run workflow로 바로 수집.
+- 자동 실행: 매일 새벽 3시(KST) 동춘1동(그날 성공 기록이 없으면 낮 12시에 한 번 더), 매주 월요일 새벽 전체 동. GitHub → Actions → "동춘1동 강좌 동기화" → Run workflow로 바로 수집.
 - 실패 시 `data/debug/`의 원문으로 사이트 구조 변경 여부를 확인한다.
 
 ## app.js 구성

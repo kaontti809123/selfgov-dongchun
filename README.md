@@ -8,7 +8,7 @@
 | --- | --- |
 | `index.html` | 시간표 · 프로그램 목록 · 변경 기록 화면 |
 | `scraper/scrape.py` | 연수구청 사이트에서 동춘1동 강좌 수집 |
-| `.github/workflows/sync.yml` | 매일 새벽 3시(한국시간) 자동 수집 |
+| `.github/workflows/sync.yml` | 매일 새벽 3시(한국시간) 자동 수집, 실패하면 낮 12시에 한 번 더 |
 | `data/programs.json` | 현재 강좌 데이터 |
 | `data/removed.json` | 최근 120일 안에 사라진(폐지) 강좌 |
 | `data/changes.json` | 날짜별 신규·변경·폐지 기록 |

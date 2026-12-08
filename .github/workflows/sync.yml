@@ -3,10 +3,12 @@ name: 동춘1동 강좌 동기화
 on:
   schedule:
     - cron: "7 18 * * *"   # 매일 새벽 3시 7분 (한국시간)
+    - cron: "7 3 * * *"    # 매일 낮 12시 7분 (한국시간): 그날 수집이 실패했을 때만 다시 시도
   workflow_dispatch:        # Actions 탭에서 'Run workflow'로 바로 실행
 
 permissions:
   contents: write
+  actions: read             # 낮 12시 재시도 때 그날 성공 기록을 확인하려고 필요
 
 concurrency:
   group: sync
@@ -17,19 +19,40 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - name: 낮 12시 재시도가 필요한지 확인
+        id: gate
+        if: github.event.schedule == '7 3 * * *'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # 오늘(한국시간 0시 = UTC 전날 15시) 이후 성공한 실행이 있으면 건너뛴다
+          since=$(date -u -d "$(TZ=Asia/Seoul date +%Y-%m-%d) 00:00 +0900" +%Y-%m-%dT%H:%M:%SZ)
+          ok=$(gh api "repos/${{ github.repository }}/actions/workflows/sync.yml/runs?status=success&created=>=${since}&per_page=1" --jq '.total_count')
+          if [ "${ok:-0}" -gt 0 ]; then
+            echo "오늘 수집이 이미 성공해서 재시도하지 않아요."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "오늘 성공한 수집이 없어서 한 번 더 실행해요."
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.skip != 'true'
 
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != 'true'
         with:
           python-version: "3.12"
 
       - name: 패키지 설치
+        if: steps.gate.outputs.skip != 'true'
         run: pip install requests beautifulsoup4
 
       - name: 연수구 사이트에서 수집
+        if: steps.gate.outputs.skip != 'true'
         run: python scraper/scrape.py
 
       - name: 바뀐 데이터 저장
+        if: steps.gate.outputs.skip != 'true'
         run: |
           git config user.name "dongchun-sync-bot"
           git config user.email "actions@users.noreply.github.com"
