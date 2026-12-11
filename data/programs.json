@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T04:22:58+09:00",
+ "updated_at": "2026-12-12T04:18:55+09:00",
  "source": "https://www.yeonsu.go.kr/edu/sub/apply.asp?team_idx=24",
  "dong": "동춘1동",
  "count": 29,
@@ -264,7 +264,7 @@
   },
   {
    "id": "45307",
-   "title": "원어민표현으로 함께하는 생활영어(중급)(성인)",
+   "title": "원어민표현으로 함께하는 생활영어(중급)",
    "status": "신청마감",
    "target": "일반",
    "term": "2026년 4기",
@@ -272,18 +272,18 @@
    "fee_text": "66,000 원 ( 교재비 6,500원)",
    "counts": {
     "online": {
-     "applied": 4,
+     "applied": 2,
      "capacity": 4
     },
     "visit": {
-     "applied": 1,
+     "applied": 16,
      "capacity": 16
     }
    },
-   "applied": 5,
+   "applied": 18,
    "capacity": 20,
    "apply_start": "2026-10-01",
-   "apply_end": "2026-11-13",
+   "apply_end": "2026-12-12",
    "edu_start": "2026-10-01",
    "edu_end": "2026-12-31",
    "edu_period_text": "2026.10.1 ~ 2026.12.31 (매주 목 12:00-13:50 (법정공휴일 포함 12회))",
