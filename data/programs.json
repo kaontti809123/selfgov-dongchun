@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T04:25:49+09:00",
+ "updated_at": "2026-12-16T04:21:43+09:00",
  "source": "https://www.yeonsu.go.kr/edu/sub/apply.asp?team_idx=24",
  "dong": "동춘1동",
  "count": 29,
@@ -448,11 +448,11 @@
      "capacity": 25
     },
     "visit": {
-     "applied": 7,
+     "applied": 6,
      "capacity": 8
     }
    },
-   "applied": 32,
+   "applied": 31,
    "capacity": 33,
    "apply_start": "2026-10-01",
    "apply_end": "2026-12-11",

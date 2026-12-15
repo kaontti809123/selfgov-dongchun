@@ -1,5 +1,25 @@
 [
  {
+  "date": "2026-12-16T04:21:43+09:00",
+  "count": 29,
+  "changes": [
+   {
+    "type": "변경",
+    "id": "45324",
+    "title": "소도구 필라테스 요가(성인)",
+    "fields": [
+     "applied"
+    ],
+    "before": {
+     "applied": 32
+    },
+    "after": {
+     "applied": 31
+    }
+   }
+  ]
+ },
+ {
   "date": "2026-12-12T04:18:55+09:00",
   "count": 29,
   "changes": [
