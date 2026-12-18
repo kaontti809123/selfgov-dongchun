@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T03:42:46+09:00",
+ "updated_at": "2026-12-19T03:45:00+09:00",
  "source": "https://www.yeonsu.go.kr/edu/sub/apply.asp?team_idx=24",
  "dong": "동춘1동",
  "count": 29,
@@ -186,15 +186,15 @@
    "fee_text": "66,000 원 ( 신규 재료비 35,000원)",
    "counts": {
     "online": {
-     "applied": 5,
-     "capacity": 5
+     "applied": 10,
+     "capacity": 10
     },
     "visit": {
      "applied": 9,
-     "capacity": 15
+     "capacity": 10
     }
    },
-   "applied": 14,
+   "applied": 19,
    "capacity": 20,
    "apply_start": "2026-10-01",
    "apply_end": "2026-12-11",

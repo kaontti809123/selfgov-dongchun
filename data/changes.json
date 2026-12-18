@@ -1,5 +1,25 @@
 [
  {
+  "date": "2026-12-19T03:45:00+09:00",
+  "count": 29,
+  "changes": [
+   {
+    "type": "변경",
+    "id": "45318",
+    "title": "[야간] 캘리그라피 저녁반(성인)",
+    "fields": [
+     "applied"
+    ],
+    "before": {
+     "applied": 14
+    },
+    "after": {
+     "applied": 19
+    }
+   }
+  ]
+ },
+ {
   "date": "2026-12-16T04:21:43+09:00",
   "count": 29,
   "changes": [
