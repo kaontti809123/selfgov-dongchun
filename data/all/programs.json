@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T05:27:35+09:00",
+ "updated_at": "2026-12-21T04:51:38+09:00",
  "keep_days": 200,
  "dongs": [
   "옥련1동",
@@ -6072,7 +6072,7 @@
    "target": "일반",
    "term": "2026년 4기",
    "fee": 54000,
-   "applied": 14,
+   "applied": 15,
    "capacity": 25,
    "counts": {
     "online": {
@@ -6080,7 +6080,7 @@
      "capacity": 4
     },
     "visit": {
-     "applied": 10,
+     "applied": 11,
      "capacity": 21
     }
    },
@@ -9219,19 +9219,19 @@
    "id": "46186",
    "dong": "연수1동",
    "title": "[신규] 야간 사교댄스(자유반)(성인)",
-   "status": "신청마감",
+   "status": "방문접수중",
    "target": "일반",
    "term": "2027년 1기",
    "fee": 72000,
-   "applied": 16,
-   "capacity": 16,
+   "applied": 13,
+   "capacity": 14,
    "counts": {
     "online": {
-     "applied": 5,
-     "capacity": 5
+     "applied": 3,
+     "capacity": 3
     },
     "visit": {
-     "applied": 11,
+     "applied": 10,
      "capacity": 11
     }
    },
@@ -9258,25 +9258,25 @@
   {
    "id": "46185",
    "dong": "연수1동",
-   "title": "[신규] 야간 댄스스포츠 (모던반)",
-   "status": "",
+   "title": "[신규] 야간 댄스스포츠 (모던반)(성인)",
+   "status": "방문접수중",
    "target": "일반",
    "term": "2027년 1기",
    "fee": 72000,
-   "applied": 8,
+   "applied": 10,
    "capacity": 16,
    "counts": {
     "online": {
      "applied": 4,
-     "capacity": 8
+     "capacity": 4
     },
     "visit": {
-     "applied": 4,
-     "capacity": 8
+     "applied": 6,
+     "capacity": 12
     }
    },
-   "apply_start": "2026-12-05",
-   "apply_end": "2027-03-31",
+   "apply_start": "2026-12-15",
+   "apply_end": "2027-03-27",
    "edu_start": "2027-10-04",
    "edu_end": "2027-03-24",
    "slots": [
@@ -9969,7 +9969,7 @@
    "id": "45438",
    "dong": "연수2동",
    "title": "마음을담은캘리그라피(연수2동)(성인)",
-   "status": "방문접수중",
+   "status": "신청마감",
    "target": "일반",
    "term": "2026년 4기",
    "fee": 66000,
@@ -22795,7 +22795,7 @@
    "target": "일반",
    "term": "2026년 4기",
    "fee": 90000,
-   "applied": 32,
+   "applied": 31,
    "capacity": 33,
    "counts": {
     "online": {
@@ -22803,7 +22803,7 @@
      "capacity": 25
     },
     "visit": {
-     "applied": 7,
+     "applied": 6,
      "capacity": 8
     }
    },
@@ -22955,16 +22955,16 @@
    "target": "일반",
    "term": "2026년 4기",
    "fee": 66000,
-   "applied": 14,
+   "applied": 19,
    "capacity": 20,
    "counts": {
     "online": {
-     "applied": 5,
-     "capacity": 5
+     "applied": 10,
+     "capacity": 10
     },
     "visit": {
      "applied": 9,
-     "capacity": 15
+     "capacity": 10
     }
    },
    "apply_start": "2026-10-01",
@@ -29458,16 +29458,16 @@
    "capacity": 25,
    "counts": {
     "online": {
-     "applied": 12,
-     "capacity": 12
+     "applied": 10,
+     "capacity": 10
     },
     "visit": {
-     "applied": 13,
-     "capacity": 13
+     "applied": 15,
+     "capacity": 15
     }
    },
    "apply_start": "2026-09-15",
-   "apply_end": "2026-10-30",
+   "apply_end": "2026-12-31",
    "edu_start": "2026-10-01",
    "edu_end": "2026-12-31",
    "slots": [
