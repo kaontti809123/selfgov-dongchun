@@ -642,6 +642,21 @@ main{padding:8px 16px calc(32px + env(safe-area-inset-bottom));outline:none}
 .g-seg:hover{transform:translateY(-1px);box-shadow:var(--shadow);z-index:3}
 .g-day{position:sticky;left:0;z-index:4;background:var(--surface);align-self:stretch;display:flex;align-items:center;justify-content:center}
 @media (hover:none){.g-free:hover{background:transparent;border-color:color-mix(in srgb,var(--sub) 50%,transparent);color:var(--sub)}.g-free:hover span::before{content:none}}
+/* 공강 제안 v19: 칸 높이를 키우고 강좌 이름은 최대 4줄로 줄바꿈, 강좌 칸은 분야 막대 */
+.g-track{height:66px}
+.g-seg{top:4px;bottom:4px;border-radius:8px}
+.g-busy{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--cc,var(--brand));padding:0 6px 0 7px;justify-content:flex-start}
+[data-theme="dark"] .g-busy{background:var(--surface-3);border-color:transparent;border-left-color:var(--cc,var(--brand))}
+.g-busy span{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.2;font-size:11px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;text-overflow:clip}
+.g-busy.s-full,.g-busy.s-closed{background:var(--surface-2);border-color:var(--line);border-left-color:var(--muted-2,var(--muted))}
+[data-theme="dark"] .g-busy.s-full,[data-theme="dark"] .g-busy.s-closed{background:color-mix(in srgb,var(--surface-3) 55%,var(--surface-2));border-color:transparent;border-left-color:var(--muted-2,var(--muted))}
+.g-busy.s-full span,.g-busy.s-closed span{color:var(--sub)}
+.g-prop span{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.2;font-size:11px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.g-axis .g-track{height:16px}
+/* 제안 목록: 상태별 왼쪽 막대 */
+.prow{border-left:3px solid var(--sc,var(--brand))}
+.prow[data-state="채택"]{--sc:var(--green)}
+.prow[data-state="보류"]{--sc:var(--muted)}
 /* 주간 시간표: 내부 세로 스크롤 없이 페이지 전체로 */
 .tt-wrap{max-height:none;overflow-x:auto;overflow-y:hidden}
 @media (min-width:900px){
@@ -691,7 +706,7 @@ main{padding:8px 16px calc(32px + env(safe-area-inset-bottom));outline:none}
 .legend .lg i.lg-closed{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--muted-2),inset 0 0 0 1px var(--line);opacity:.7}
 .legend .lg i.lg-prop{background:color-mix(in srgb,var(--lime) 25%,transparent);border:1.5px dashed var(--accent-line)}
 .legend .lg i.lg-free{background:transparent;border:1.5px dashed color-mix(in srgb,var(--sub) 55%,transparent)}
-.legend .lg i.lg-busy{background:color-mix(in srgb,var(--brand) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--brand) 30%,transparent)}
+.legend .lg i.lg-busy{background:var(--surface-3);border:1px solid var(--line);border-left:3px solid var(--brand)}
 
 /* 휴대폰: 필터 접기 */
 .filter-more{grid-column:1/-1}
@@ -728,7 +743,7 @@ main{padding:8px 16px calc(32px + env(safe-area-inset-bottom));outline:none}
 .hb-l{white-space:normal;word-break:keep-all;line-height:1.3}
 @media (min-width:700px){.filters:not(:has(#fProgram)):not(.dash-filters){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .stats-box .stat b{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
-@media (max-width:899px){.gantt{min-width:880px}}
+@media (max-width:899px){.gantt{min-width:1080px}}
 .card .seg,.panel .seg{background:var(--surface-2)}
 .btn-dark{background:var(--surface-3);color:var(--ink)}
 .btn-dark:hover{background:color-mix(in srgb,var(--surface-3) 80%,var(--brand))}

@@ -7,7 +7,7 @@ import {
 import {
   getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp, setDoc,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { aggregate, expandSpans } from "./stats.js?v=18";
+import { aggregate, expandSpans } from "./stats.js?v=19";
 
 /* ================= 설정 ================= */
 const firebaseConfig = {
@@ -936,7 +936,7 @@ function renderPropose() {
   html += `<h2 class="section-title">제안한 프로그램 <span class="chip num">${props.length}</span></h2>`;
   html += props.length ? `<div class="rows">${props.map(p => {
     const cf = p.day ? conflicts(p.day, p.start, p.end, p.place, p.id) : [];
-    return `<article class="prow">
+    return `<article class="prow" data-state="${esc(p.state || "검토중")}">
       <h3>${esc(p.title)} <span class="state-pill ${p.state === "채택" ? "on" : ""}">${esc(p.state || "검토중")}</span>${p.priority === "높음" ? `<span class="state-pill">우선</span>` : ""}</h3>
       <p class="num">${p.day ? `${esc(p.day)} ${esc(p.start)}~${esc(p.end)}` : "시간 미정"} · ${esc(p.place || "장소 미정")} · ${esc([CATS[p.category]?.name, p.target, p.fee !== "" && p.fee != null ? won(p.fee) : "", p.capacity ? p.capacity + "명" : ""].filter(Boolean).join(" · "))}</p>
       ${p.reason ? `<p>${esc(p.reason)}</p>` : ""}
@@ -988,7 +988,7 @@ function freeVizHTML() {
       const frees = list.filter(s => s.d === d);
       h += `<div class="g-row"><span class="g-day">${d}</span><div class="g-track" style="background-size:${(60 / span * 100).toFixed(3)}% 100%;background-position:${x(hours[0])}% 0">
         ${frees.map(f => `<button type="button" class="g-seg g-free" style="left:${x(f.a)}%;width:${w(f.a, f.b)}%" data-propose="${d}|${hm(f.a)}|${hm(Math.min(f.b, f.a + 110))}|${esc(r)}" title="${d} ${hm(f.a)}~${hm(f.b)} · ${dur(f.b - f.a)} 비어 있음 · 눌러서 제안" aria-label="${esc(r)} ${d}요일 ${hm(f.a)}부터 ${hm(f.b)}까지 비어 있음, 제안하기"><span>${dur(f.b - f.a)}</span></button>`).join("")}
-        ${busy.map(o => `<button type="button" class="g-seg g-busy s-${state(o.p)}" style="left:${x(o.a)}%;width:${w(o.a, o.b)}%" data-open="${esc(o.p.id)}" title="${esc(shortTitle(o.p.title))} · ${hm(o.a)}~${hm(o.b)}"><span>${esc(shortTitle(o.p.title))}</span></button>`).join("")}
+        ${busy.map(o => `<button type="button" class="g-seg g-busy s-${state(o.p)} cat-${catOf(o.p)}" style="left:${x(o.a)}%;width:${w(o.a, o.b)}%" data-open="${esc(o.p.id)}" title="${esc(shortTitle(o.p.title))} · ${hm(o.a)}~${hm(o.b)}"><span>${esc(shortTitle(o.p.title))}</span></button>`).join("")}
         ${props.map(p => `<button type="button" class="g-seg g-prop" style="left:${x(toMin(p.start))}%;width:${w(toMin(p.start), toMin(p.end))}%" data-editprop="${esc(p.id)}" title="제안: ${esc(p.title)} · ${esc(p.start)}~${esc(p.end)}"><span>${esc(p.title)}</span></button>`).join("")}
       </div></div>`;
     });
