@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T04:51:38+09:00",
+ "updated_at": "2026-12-28T04:52:03+09:00",
  "keep_days": 200,
  "dongs": [
   "옥련1동",
@@ -18,7 +18,7 @@
   "송도4동",
   "송도5동"
  ],
- "count": 856,
+ "count": 855,
  "programs": [
   {
    "id": "45722",
@@ -7050,41 +7050,6 @@
    "limit_method": "선착순"
   },
   {
-   "id": "44330",
-   "dong": "선학동",
-   "title": "(특강) 찾아가는 자원순환교실",
-   "status": "신청마감",
-   "target": "일반",
-   "term": "2026년 2기",
-   "fee": 0,
-   "applied": 20,
-   "capacity": 20,
-   "counts": {
-    "online": {
-     "applied": 8,
-     "capacity": 8
-    },
-    "visit": {
-     "applied": 12,
-     "capacity": 12
-    }
-   },
-   "apply_start": "2026-05-29",
-   "apply_end": "2026-06-09",
-   "edu_start": "2026-06-09",
-   "edu_end": "2026-06-09",
-   "slots": [
-    {
-     "day": "화",
-     "start": "13:00",
-     "end": "14:00"
-    }
-   ],
-   "sessions": 1,
-   "place": "주민자치센터2층 다목적실",
-   "limit_method": "선착순"
-  },
-  {
    "id": "44231",
    "dong": "선학동",
    "title": "근력스트레칭B",
@@ -9263,7 +9228,7 @@
    "target": "일반",
    "term": "2027년 1기",
    "fee": 72000,
-   "applied": 10,
+   "applied": 11,
    "capacity": 16,
    "counts": {
     "online": {
@@ -9271,7 +9236,7 @@
      "capacity": 4
     },
     "visit": {
-     "applied": 6,
+     "applied": 7,
      "capacity": 12
     }
    },
